@@ -1,0 +1,92 @@
+(function(){
+  var d=document,C=window.SAAR_CONFIG||{};
+  d.documentElement.classList.remove('no-js');
+  /* nav */
+  var nav=d.querySelector('.nav'),btn=d.querySelector('.menu-btn'),menu=d.getElementById('menu');
+  if(btn){btn.addEventListener('click',function(){var o=menu.classList.toggle('open');btn.setAttribute('aria-expanded',o)});}
+  var onS=function(){nav&&nav.classList.toggle('scrolled',scrollY>8)};addEventListener('scroll',onS,{passive:true});onS();
+  /* reveal */
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');if(e.target.dataset.count!=null)count(e.target);io.unobserve(e.target)}})},{threshold:.15}):null;
+  d.querySelectorAll('.reveal,.flow,.tl,[data-count]').forEach(function(el){io?io.observe(el):el.classList.add('in')});
+  function count(el){
+    var to=parseFloat(el.dataset.count),suf=el.dataset.suffix||'',pre=el.dataset.prefix||'',t0=null,dur=1300;
+    if(isNaN(to)){el.textContent=el.dataset.count;return}
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=pre+to+suf;return}
+    function f(t){t0=t0||t;var p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3);el.textContent=pre+Math.round(to*e)+suf;if(p<1)requestAnimationFrame(f)}
+    requestAnimationFrame(f);
+  }
+  if(!io)d.querySelectorAll('[data-count]').forEach(count);
+  /* achievement board */
+  var board=d.getElementById('board');
+  if(board&&C.board){
+    var B=C.board,keys=['evaluated','companies','projects','team','partners'];
+    function setYear(y){
+      var v=B[y],tgt=y!=='2026';
+      board.querySelectorAll('.tab').forEach(function(t){t.setAttribute('aria-selected',t.dataset.year===y)});
+      board.querySelector('.board-note').textContent=v.note;
+      board.querySelectorAll('[data-m]').forEach(function(el){
+        var m=el.dataset.m,val=v[m];
+        if(m==='valuation'){el.removeAttribute('data-count');el.textContent=val||'To be set';return}
+        el.dataset.suffix=(tgt||m==='partners'||m==='reach')?'+':'';
+        el.dataset.count=val;count(el);
+      });
+      board.querySelectorAll('[data-n]').forEach(function(el){var t=v[el.dataset.n];if(t)el.textContent=t});
+      var vl=board.querySelector('[data-vlabel]');if(vl)vl.textContent=tgt?'Group valuation (target not published)':'Total group valuation';
+      var max={evaluated:100,companies:4,team:30,partners:50};
+      board.querySelectorAll('.bar-row').forEach(function(r){var m=r.dataset.bar;
+        r.querySelector('.bar-a').style.width=(B['2026'][m]/Math.max(B['2027'][m],B['2026'][m])*100)+'%';
+        r.querySelector('.bar-b').style.width='100%';
+        r.querySelector('b').textContent=B['2026'][m]+' → '+B['2027'][m]+'+';});
+    }
+    board.querySelectorAll('.tab').forEach(function(t){t.addEventListener('click',function(){setYear(t.dataset.year)})});
+    var started=false,ob=io?new IntersectionObserver(function(es){if(es[0].isIntersecting&&!started){started=true;setYear('2026')}},{threshold:.2}):null;
+    ob?ob.observe(board):setYear('2026');
+  }
+  /* pathway chooser */
+  d.querySelectorAll('.choice').forEach(function(c){c.addEventListener('click',function(){
+    d.querySelectorAll('.choice').forEach(function(x){x.setAttribute('aria-pressed',x===c)});
+    var a=d.getElementById('answer');a.hidden=false;a.querySelector('p').innerHTML=c.dataset.answer;var l=a.querySelector('a');l.href=c.dataset.href;
+  })});
+  /* Asif photo */
+  if(C.asifPhoto){var ap=d.getElementById('asif-pic');if(ap){ap.innerHTML='<img src="'+C.asifPhoto+'" alt="Asif Raza, Director and Co-founder of SAAR Holdings Ltd" loading="lazy">'}}
+  /* enquiry form */
+  var form=d.getElementById('enquiry');
+  if(form){
+    var step=1,steps=form.querySelectorAll('[data-step]'),prog=d.querySelectorAll('.progress li');
+    var q=new URLSearchParams(location.search);
+    if(q.get('company')){var c=form.querySelector('input[name=company][value="'+q.get('company')+'"]');if(c)c.checked=true}
+    if(q.get('purpose')){var s=form.querySelector('#purpose');if(s)s.value=q.get('purpose')}
+    function show(n){step=n;steps.forEach(function(s){s.hidden=+s.dataset.step!==n});prog.forEach(function(p,i){p.classList.toggle('on',i<n)});
+      var top=form.getBoundingClientRect().top+scrollY-110;if(scrollY>top)scrollTo({top:top,behavior:'smooth'});}
+    function err(f,m){var w=form.querySelector('[data-f='+f+']');w.classList.toggle('bad',!!m);w.querySelector('.err').textContent=m||''}
+    function v1(){var ok=!!form.querySelector('input[name=company]:checked');form.querySelector('#e-company').textContent=ok?'':'Please choose a company.';return ok}
+    function v2(){var ok=true,g=function(n){return form.elements[n].value.trim()};
+      if(g('name').length<2){err('name','Please enter your name.');ok=false}else err('name');
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(g('email'))){err('email','Please enter a valid email.');ok=false}else err('email');
+      if(g('phone')&&!/^[+()\d\s-]{7,20}$/.test(g('phone'))){err('phone','Please check the phone number.');ok=false}else err('phone');
+      if(!g('purpose')){err('purpose','Please choose a purpose.');ok=false}else err('purpose');
+      if(g('message').length<10){err('message','Please add a few words about your enquiry.');ok=false}else err('message');
+      return ok}
+    function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+    function fillReview(){var e=form.elements,rows=[['Company',form.querySelector('input[name=company]:checked').value],['Name',e.name.value],['Email',e.email.value],['Phone',e.phone.value||'Not given'],['Purpose',e.purpose.value],['Message',e.message.value]];
+      form.querySelector('.review').innerHTML=rows.map(function(r){return '<div><dt>'+r[0]+'</dt><dd>'+esc(r[1].trim())+'</dd></div>'}).join('')}
+    form.addEventListener('click',function(ev){var b=ev.target.closest('[data-go]');if(!b)return;var to=+b.dataset.go;
+      if(to>step){if(step===1&&!v1())return;if(step===2&&!v2())return}
+      if(to===3)fillReview();show(to)});
+    form.addEventListener('submit',function(ev){ev.preventDefault();if(!v1()||!v2()){show(!v1()?1:2);return}
+      var e=form.elements,sub=form.querySelector('[type=submit]'),box=form.querySelector('.form-error');box.hidden=true;
+      if(e._honey.value)return;
+      var company=form.querySelector('input[name=company]:checked').value;
+      var data={name:e.name.value.trim(),email:e.email.value.trim(),phone:e.phone.value.trim(),company:company,purpose:e.purpose.value,message:e.message.value.trim(),
+        _subject:'New website enquiry: '+e.purpose.value+' ('+company+')',_cc:C.form.cc,_replyto:e.email.value.trim(),_template:'table',_autoresponse:C.form.autoresponse};
+      sub.disabled=true;sub.textContent='Sending…';
+      fetch(C.form.endpoint,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)})
+      .then(function(r){return r.json()}).then(function(j){
+        if(String(j.success)==='true'){show(4);prog.forEach(function(p){p.classList.add('on')})}
+        else throw new Error(j.message||'error')})
+      .catch(function(){box.hidden=false;box.innerHTML='Sorry, your enquiry could not be sent just now. Please email <a href="mailto:director@saarholdings.co.uk">director@saarholdings.co.uk</a> or call <a href="tel:+447359574175">+44 7359 574175</a>.';sub.disabled=false;sub.textContent='Submit enquiry'});
+    });
+    show(1);
+  }
+  var y=d.getElementById('yr');if(y)y.textContent=new Date().getFullYear();
+})();

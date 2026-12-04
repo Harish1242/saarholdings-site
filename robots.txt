@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://saarholdings.co.uk/sitemap.xml
