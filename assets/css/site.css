@@ -249,6 +249,7 @@ p{text-wrap:pretty}
 .leader{display:grid;grid-template-columns:300px 1fr;gap:0;padding:0;overflow:hidden}
 .leader .pic{background:var(--tint2);min-height:360px;position:relative}
 .leader .pic img{width:100%;height:100%;object-fit:cover;object-position:top;position:absolute;inset:0}
+.leader .pic img.asif-photo{object-position:50% 33%}
 .initials{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(circle at 30% 20%,#F1F1F4,#EEEEF2)}
 .initials span{width:150px;height:150px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:#FF3300;font:600 3.4rem var(--serif);box-shadow:var(--sh2);letter-spacing:.04em}
 .leader .body{padding:clamp(24px,3.4vw,40px);display:flex;flex-direction:column;gap:12px}

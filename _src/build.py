@@ -103,7 +103,7 @@ def page(fname, title, desc, body, extra_head=''):
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=6">
+<link rel="stylesheet" href="assets/css/site.css?v=7">
 {extra_head}</head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -350,7 +350,7 @@ board_body = f'''
 <div class="cta-row" style="margin-top:12px"><a class="btn btn-sm" href="https://harishmanderna.com" rel="noopener">Visit harishmanderna.com {ic("arrow","ic ic-sm")}</a><a class="btn btn-sm btn-ghost" href="https://www.linkedin.com/in/harishmanderna" target="_blank" rel="noopener">LinkedIn</a></div>
 </div></article>
 <article class="card leader reveal" id="asif">
-<div class="pic" id="asif-pic"><picture><source srcset="assets/img/asif-raza.webp" type="image/webp"><img src="assets/img/asif-raza.jpg" alt="Asif Raza, Director &amp; Co-Founder, SAAR Holdings" width="600" height="829" loading="lazy"></picture></div>
+<div class="pic" id="asif-pic"><picture><source srcset="assets/img/asif-raza-v2.webp" type="image/webp"><img class="asif-photo" src="assets/img/asif-raza-v2.jpg" alt="Asif Raza, Director &amp; Co-Founder, SAAR Holdings" width="1200" height="1658" loading="lazy"></picture></div>
 <div class="body"><p class="role">Director &amp; Co-founder</p><h2>Mr Asif Raza</h2>
 <p class="muted">Asif co-founded SAAR and leads day-to-day operations across the group. He oversees store operations, supplier and franchise relationships, and the teams that run our businesses on the ground.</p>
 <div class="chips"><span class="chip">{ic("store")}Retail operations</span><span class="chip">{ic("users")}Team leadership</span><span class="chip">{ic("handshake")}Partner relationships</span></div>
