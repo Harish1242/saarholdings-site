@@ -103,14 +103,14 @@ def page(fname, title, desc, body, extra_head=''):
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=4">
+<link rel="stylesheet" href="assets/css/site.css?v=5">
 {extra_head}</head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav"><div class="wrap nav-in">
 <a class="brand" href="index.html" aria-label="SAAR Holdings Ltd home"><img src="assets/img/logo.svg" alt="SAAR" width="114" height="30"></a>
 <button class="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i></button>
-<nav id="menu" aria-label="Main">{links}{login_nav()}<a class="btn btn-sm" href="enquiry.html"{enq_cur}>Enquiry</a></nav>
+<nav id="menu" aria-label="Main">{links}<a class="btn btn-sm" href="enquiry.html"{enq_cur}>Enquiry</a>{login_nav()}</nav>
 </div></header>
 <main id="main">
 {body}
@@ -132,8 +132,8 @@ def page(fname, title, desc, body, extra_head=''):
 </div>
 <div class="reg"><div><span>&copy; <span id="yr">2026</span> SAAR Holdings Ltd</span><span>Registered in Scotland, UK</span></div><div><a href="https://harishmanderna.com" rel="noopener">harishmanderna.com</a></div></div>
 </div></footer>
-<script src="assets/js/config.js?v=4"></script>
-<script src="assets/js/site.js?v=4" defer></script>
+<script src="assets/js/config.js?v=5"></script>
+<script src="assets/js/site.js?v=5" defer></script>
 </body>
 </html>
 '''

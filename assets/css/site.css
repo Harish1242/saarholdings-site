@@ -64,7 +64,7 @@ p{text-wrap:pretty}
 .login.open .btn-login .chev,.btn-login[aria-expanded=true] .chev{transform:rotate(180deg)}
 .btn-login:hover,.btn-login:focus-visible,.login.open .btn-login{background:#FFF8E6;border-color:var(--gold);color:var(--goldt);box-shadow:0 10px 22px -14px rgba(15,27,45,.35)}
 .login-label{display:none}
-.login-panel{position:absolute;top:calc(100% + 12px);right:0;width:min(340px,calc(100vw - 32px));padding:8px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh2);opacity:0;visibility:hidden;transform:translateY(-8px);pointer-events:none;transition:opacity .2s,transform .2s,visibility .2s;z-index:60}
+.login-panel{position:absolute;top:calc(100% + 12px);right:0;left:auto;width:min(340px,calc(100vw - 32px));max-width:calc(100vw - 32px);padding:8px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh2);opacity:0;visibility:hidden;transform:translateY(-8px);pointer-events:none;transition:opacity .2s,transform .2s,visibility .2s;z-index:60}
 .login-panel::before{content:"";position:absolute;left:0;right:0;top:-14px;height:14px}
 .login.open .login-panel,.no-js .login:hover .login-panel{opacity:1;visibility:visible;transform:none;pointer-events:auto}
 .login-item{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;text-decoration:none;color:var(--ink);transition:background .2s}
@@ -73,7 +73,7 @@ p{text-wrap:pretty}
 .login-item b{display:block;font:600 .92rem var(--sans);letter-spacing:-.01em}
 .login-item small{display:block;font:400 .8rem/1.35 var(--sans);color:var(--mut)}
 @media (max-width:1060px){
- .login{width:100%;margin-top:8px;padding-top:14px;border-top:1px solid var(--line)}
+ .login{width:100%;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
  .btn-login{display:none}
  .login-label{display:block;font:600 .74rem var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--goldt);margin:0 0 10px}
  .login-panel,.login.open .login-panel,.no-js .login:hover .login-panel{position:static;width:auto;opacity:1;visibility:visible;transform:none;pointer-events:auto;box-shadow:none;border:0;background:transparent;padding:0;transition:none}
