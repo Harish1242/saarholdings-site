@@ -7,6 +7,7 @@ LINKEDIN = 'https://www.linkedin.com/company/saar-holdings-uk-ltd/'
 INSTAGRAM = 'https://www.instagram.com/saarholdings/'
 
 I = {  # Lucide-style icon paths (ISC licence)
+ 'chev':'<path d="m6 9 6 6 6-6"/>',
  'arrow':'<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
  'store':'<path d="M3 9 4.5 4h15L21 9"/><path d="M3 9h18v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0Z"/><path d="M5 13v7h14v-7"/><path d="M10 20v-5h4v5"/>',
  'heart':'<path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/><path d="M3.2 12h4.3l1.5-3 3 6 1.5-3h4.3"/>',
@@ -60,6 +61,20 @@ def ic(n, cls='ic'):
 LI_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>'
 IG_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.64.07-4.85.07s-3.58-.01-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85C2.38 3.92 3.9 2.38 7.15 2.23 8.42 2.17 8.8 2.16 12 2.16ZM12 0C8.74 0 8.33.01 7.05.07 2.7.27.27 2.69.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.2 4.36 2.62 6.78 6.98 6.98C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c4.35-.2 6.78-2.62 6.98-6.98.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95C23.73 2.7 21.31.27 16.95.07 15.67.01 15.26 0 12 0Zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32ZM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm6.41-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88Z"/></svg>'
 
+
+LOGIN = [
+  ('https://os.saarholdings.co.uk/login','SAAR OS','Group operating system'),
+  ('https://store.saarholdings.co.uk/login','SAAR Convenience','Store operations'),
+  ('https://commerce.saarholdings.co.uk/login','DENPAD','Commerce &amp; warehouse'),
+]
+S_ICO = '<svg class="login-s" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0F1B2D"/><path d="M47 18H23Q15 18 15 26Q15 32 23 32H41Q49 32 49 39Q49 46 41 46H14" fill="none" stroke="#FBF8F2" stroke-width="6.5"/><path fill="#C9A23F" d="M8 55C26 54 46 45 59 29C50 47 32 57 10 59Z"/></svg>'
+def login_nav():
+    items=''.join(f'<a class="login-item" role="menuitem" href="{u}"><span>{S_ICO}</span><span><b>{t}</b><small>{s}</small></span></a>' for u,t,s in LOGIN)
+    return ('<div class="login" id="login">'
+            '<p class="login-label">Login</p>'
+            f'<button class="btn-login" type="button" id="login-btn" aria-expanded="false" aria-haspopup="menu" aria-controls="login-menu">Login {ic("chev","ic chev")}</button>'
+            f'<div class="login-panel" id="login-menu" role="menu" aria-labelledby="login-btn">{items}</div></div>')
+
 NAV = [('index.html','Home'),('pathways.html','Value Pathways'),('holdings.html','Holdings'),('partners.html','Partner Network'),('board.html','Board &amp; Leadership')]
 
 def page(fname, title, desc, body, extra_head=''):
@@ -88,14 +103,14 @@ def page(fname, title, desc, body, extra_head=''):
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=3">
+<link rel="stylesheet" href="assets/css/site.css?v=4">
 {extra_head}</head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav"><div class="wrap nav-in">
 <a class="brand" href="index.html" aria-label="SAAR Holdings Ltd home"><img src="assets/img/logo.svg" alt="SAAR" width="114" height="30"></a>
 <button class="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i></button>
-<nav id="menu" aria-label="Main">{links}<a class="btn btn-sm" href="enquiry.html"{enq_cur}>Enquiry</a></nav>
+<nav id="menu" aria-label="Main">{links}{login_nav()}<a class="btn btn-sm" href="enquiry.html"{enq_cur}>Enquiry</a></nav>
 </div></header>
 <main id="main">
 {body}
@@ -117,8 +132,8 @@ def page(fname, title, desc, body, extra_head=''):
 </div>
 <div class="reg"><div><span>&copy; <span id="yr">2026</span> SAAR Holdings Ltd</span><span>Registered in Scotland, UK</span></div><div><a href="https://harishmanderna.com" rel="noopener">harishmanderna.com</a></div></div>
 </div></footer>
-<script src="assets/js/config.js?v=3"></script>
-<script src="assets/js/site.js?v=3" defer></script>
+<script src="assets/js/config.js?v=4"></script>
+<script src="assets/js/site.js?v=4" defer></script>
 </body>
 </html>
 '''

@@ -41,9 +41,9 @@ p{text-wrap:pretty}
 .nav-in{display:flex;align-items:center;justify-content:space-between;gap:24px;height:76px}
 .brand{display:flex;align-items:center;flex:none}.brand img{height:30px;width:auto}
 #menu{display:flex;align-items:center;gap:22px;white-space:nowrap}
-#menu a:not(.btn){color:var(--ink2);text-decoration:none;font-size:.92rem;position:relative;padding:6px 0}
-#menu a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;background:var(--gold);transform:scaleX(0);transition:transform .3s;transform-origin:left}
-#menu a:not(.btn):hover::after,#menu a[aria-current]::after{transform:scaleX(1)}
+#menu > a:not(.btn){color:var(--ink2);text-decoration:none;font-size:.92rem;position:relative;padding:6px 0}
+#menu > a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;background:var(--gold);transform:scaleX(0);transition:transform .3s;transform-origin:left}
+#menu > a:not(.btn):hover::after,#menu a[aria-current]::after{transform:scaleX(1)}
 #menu a[aria-current]:not(.btn){color:var(--ink);font-weight:600}
 #menu .btn{color:#fff}
 .menu-btn{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer;position:relative;flex:none}
@@ -53,9 +53,34 @@ p{text-wrap:pretty}
  .menu-btn{display:block}
  #menu{position:fixed;inset:76px 0 auto 0;flex-direction:column;align-items:stretch;gap:0;background:var(--bg);padding:12px 24px 28px;border-bottom:1px solid var(--line);box-shadow:0 30px 40px -30px rgba(15,27,45,.35);transform:translateY(-8px);opacity:0;visibility:hidden;transition:.25s}
  #menu.open{transform:none;opacity:1;visibility:visible}
- #menu a:not(.btn){padding:14px 0;border-bottom:1px solid var(--line);font-size:1.05rem}
+ #menu > a:not(.btn){padding:14px 0;border-bottom:1px solid var(--line);font-size:1.05rem}
  #menu .btn{margin-top:16px}
 }
+
+/* login dropdown */
+.login{position:relative;flex:none}
+.btn-login{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:8px 16px 8px 18px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font:600 .88rem var(--sans);cursor:pointer;text-decoration:none;transition:background .2s,border-color .2s,color .2s,box-shadow .2s}
+.btn-login .chev{width:16px;height:16px;transition:transform .25s}
+.login.open .btn-login .chev,.btn-login[aria-expanded=true] .chev{transform:rotate(180deg)}
+.btn-login:hover,.btn-login:focus-visible,.login.open .btn-login{background:#FFF8E6;border-color:var(--gold);color:var(--goldt);box-shadow:0 10px 22px -14px rgba(15,27,45,.35)}
+.login-label{display:none}
+.login-panel{position:absolute;top:calc(100% + 12px);right:0;width:min(340px,calc(100vw - 32px));padding:8px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh2);opacity:0;visibility:hidden;transform:translateY(-8px);pointer-events:none;transition:opacity .2s,transform .2s,visibility .2s;z-index:60}
+.login-panel::before{content:"";position:absolute;left:0;right:0;top:-14px;height:14px}
+.login.open .login-panel,.no-js .login:hover .login-panel{opacity:1;visibility:visible;transform:none;pointer-events:auto}
+.login-item{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;text-decoration:none;color:var(--ink);transition:background .2s}
+.login-item:hover,.login-item:focus-visible{background:var(--tint);outline:none}
+.login-s{width:36px;height:36px;flex:none;border-radius:10px;display:block}
+.login-item b{display:block;font:600 .92rem var(--sans);letter-spacing:-.01em}
+.login-item small{display:block;font:400 .8rem/1.35 var(--sans);color:var(--mut)}
+@media (max-width:1060px){
+ .login{width:100%;margin-top:8px;padding-top:14px;border-top:1px solid var(--line)}
+ .btn-login{display:none}
+ .login-label{display:block;font:600 .74rem var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--goldt);margin:0 0 10px}
+ .login-panel,.login.open .login-panel,.no-js .login:hover .login-panel{position:static;width:auto;opacity:1;visibility:visible;transform:none;pointer-events:auto;box-shadow:none;border:0;background:transparent;padding:0;transition:none}
+ .login-panel::before{display:none}
+ .login-item{padding:12px 4px;border-radius:12px}
+}
+@media (prefers-reduced-motion:reduce){.btn-login .chev,.login-panel{transition:none}}
 /* hero */
 .hero{position:relative;padding:clamp(70px,11vw,140px) 0 clamp(60px,8vw,100px);overflow:hidden;isolation:isolate}
 .hero-media{position:absolute;inset:0;z-index:-1;overflow:hidden}
