@@ -350,11 +350,11 @@ board_body = f'''
 <div class="cta-row" style="margin-top:12px"><a class="btn btn-sm" href="https://harishmanderna.com" rel="noopener">Visit harishmanderna.com {ic("arrow","ic ic-sm")}</a><a class="btn btn-sm btn-ghost" href="https://www.linkedin.com/in/harishmanderna" target="_blank" rel="noopener">LinkedIn</a></div>
 </div></article>
 <article class="card leader reveal" id="asif">
-<!-- Asif Raza photo: set asifPhoto in assets/js/config.js -->
-<div class="pic" id="asif-pic"><div class="initials" role="img" aria-label="Asif Raza"><span>AR</span></div></div>
+<div class="pic" id="asif-pic"><picture><source srcset="assets/img/asif-raza.webp" type="image/webp"><img src="assets/img/asif-raza.jpg" alt="Asif Raza, Director &amp; Co-Founder, SAAR Holdings" width="600" height="829" loading="lazy"></picture></div>
 <div class="body"><p class="role">Director &amp; Co-founder</p><h2>Mr Asif Raza</h2>
 <p class="muted">Asif co-founded SAAR and leads day-to-day operations across the group. He oversees store operations, supplier and franchise relationships, and the teams that run our businesses on the ground.</p>
 <div class="chips"><span class="chip">{ic("store")}Retail operations</span><span class="chip">{ic("users")}Team leadership</span><span class="chip">{ic("handshake")}Partner relationships</span></div>
+<div class="cta-row" style="margin-top:12px"><a class="btn btn-sm btn-ghost" href="https://www.linkedin.com/in/asif-raza-291035102/" target="_blank" rel="noopener">LinkedIn</a></div>
 </div></article>
 </div></section>
 {band('Speak to a director','Both directors read every enquiry.','enquiry.html','Make an enquiry')}
