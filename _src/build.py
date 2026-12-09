@@ -417,7 +417,10 @@ PAGES = [
 ]
 for f,t,d,b,x in PAGES:
     t = t.replace('&','&amp;')
-    open(os.path.join(OUT,f),'w').write(page(f,t,d,b,x))
+    h = page(f,t,d,b,x)
+    if f == '404.html':  # served for any missing path (e.g. /a/b/c), so make assets and links absolute
+        h = h.replace('<head>','<head>\n<base href="/">',1).replace('<a class="skip" href="#main">Skip to content</a>','')
+    open(os.path.join(OUT,f),'w').write(h)
 # redirects for old URLs (treasury intentionally removed)
 REDIR = {'people.html':'board.html','contact.html':'enquiry.html','operations.html':'pathways.html#operational','acquisitions.html':'pathways.html#acquisitions','services.html':'pathways.html'}
 for o,n in REDIR.items():
