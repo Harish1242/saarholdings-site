@@ -103,7 +103,7 @@ def page(fname, title, desc, body, extra_head=''):
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=8">
+<link rel="stylesheet" href="assets/css/site.css?v=9">
 {extra_head}</head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -354,7 +354,7 @@ board_body = f'''
 <div class="body"><p class="role">Director &amp; Co-founder</p><h2>Mr Asif Raza</h2>
 <p class="muted">Asif co-founded SAAR and leads day-to-day operations across the group. He oversees store operations, supplier and franchise relationships, and the teams that run our businesses on the ground.</p>
 <div class="chips"><span class="chip">{ic("store")}Retail operations</span><span class="chip">{ic("users")}Team leadership</span><span class="chip">{ic("handshake")}Partner relationships</span></div>
-<div class="cta-row" style="margin-top:12px"><a class="btn btn-sm btn-ghost" href="https://www.linkedin.com/in/asif-raza-291035102/" target="_blank" rel="noopener">LinkedIn</a></div>
+<div class="cta-row" style="margin-top:12px"><a class="btn btn-sm btn-ghost" href="https://www.linkedin.com/in/asif-raza-291035102" target="_blank" rel="noopener">LinkedIn</a></div>
 </div></article>
 </div></section>
 {band('Speak to a director','Both directors read every enquiry.','enquiry.html','Make an enquiry')}
