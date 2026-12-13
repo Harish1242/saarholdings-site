@@ -54,6 +54,7 @@ I = {  # Lucide-style icon paths (ISC licence)
  'eye':'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',
  'link':'<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>',
  'swap':'<path d="M7 16V4M3 8l4-4 4 4"/><path d="M17 8v12M21 16l-4 4-4-4"/>',
+ 'x':'<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
  'flag':'<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1Z"/><path d="M4 22v-7"/>',
 }
 def ic(n, cls='ic'):
@@ -103,7 +104,7 @@ def page(fname, title, desc, body, extra_head=''):
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=9">
+<link rel="stylesheet" href="assets/css/site.css?v=10">
 {extra_head}</head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -133,7 +134,7 @@ def page(fname, title, desc, body, extra_head=''):
 <div class="reg"><div><span>&copy; <span id="yr">2026</span> SAAR Holdings Ltd</span><span>Registered in Scotland, UK</span></div><div><a href="https://harishmanderna.com" rel="noopener">harishmanderna.com</a></div></div>
 </div></footer>
 <script src="assets/js/config.js?v=5"></script>
-<script src="assets/js/site.js?v=5" defer></script>
+<script src="assets/js/site.js?v=6" defer></script>
 </body>
 </html>
 '''
@@ -308,6 +309,62 @@ hold_body = f'''
 
 # ---------------- PARTNERS ----------------
 COUNTS = [('scale',5,'Law firms','Leases, TUPE and licensing'),('calc',2,'Accounting firms','Tax, accounts and audit'),('bank',3,'Finance providers','Acquisition and working capital'),('stetho',6,'Healthcare professionals','Care-sector compliance'),('wrench',20,'Industry specialists','Operations, systems, logistics'),('compass',5,'Consultants','Strategy and turnaround')]
+
+# How SAAR and its portfolio companies PAY partners (partners never pay SAAR). Source: Strategic Partnership Prospectus, section 5.
+WAYS = [
+ dict(key='assignment', n='01', icon='file', model='Model A', title='Per assignment',
+  card='We pay for each defined piece of work: audits, diligence sprints and contract work, at your standard rates.',
+  lead='SAAR or one of our portfolio companies pays you for each specific task or project. It suits specialists who prefer a defined scope: you agree the work and your fee up front, and there is no ongoing commitment on either side.',
+  points=['Single, defined engagements','Paid at your standard rates','No ongoing commitment','Ideal for specialist advisory'],
+  facts=[('Revenue','Variable'),('Commitment','None'),('Deal access','Standard')],
+  eg='Audits, diligence sprints and contract work.'),
+ dict(key='retainer', n='02', icon='clock', model='Model B', title='Monthly retainer',
+  card='A fixed monthly fee from us for standing support across the portfolio, with priority response.',
+  lead='We pay you a fixed monthly fee for ongoing support across our portfolio companies. It gives you predictable income and priority access to new deals, and gives us a dependable specialist on call.',
+  points=['Predictable monthly revenue','Priority access to new deals','Bundled service packages','Long-term relationship'],
+  facts=[('Revenue','Fixed'),('Commitment','Defined term'),('Deal access','Priority')],
+  eg='Annual accounts, compliance reviews and legal updates for portfolio companies.'),
+ dict(key='equity', n='03', icon='pie', model='Model C', title='Profit share / equity',
+  card='A share in the upside when you are embedded in a long-term programme, alongside your fees.',
+  lead='You take a stake in a portfolio company you support, so your reward grows with the business. It usually sits alongside your professional fees. Each arrangement is agreed individually after full due diligence, and any co-investment is optional, specific to one deal and never a charge for joining.',
+  points=['Equity participation','Profit share arrangements','Capital appreciation potential','Strategic partner status'],
+  facts=[('Revenue','Variable plus capital'),('Commitment','Investment horizon'),('Deal access','Exclusive')],
+  eg='A specialist who supports a business we acquire and earns service fees plus an equity share.'),
+]
+def way_card(w):
+    return (f'<button type="button" class="card way reveal" data-way="{w["key"]}" aria-haspopup="dialog" aria-controls="way-{w["key"]}">'
+            f'<span class="n">{w["n"]}</span><span class="icb">{ic(w["icon"])}</span><h3>{w["title"]}</h3><p>{w["card"]}</p>'
+            f'<span class="link-arrow">What this means {ic("arrow","ic ic-sm")}</span></button>')
+def way_dialog(w):
+    pts = ''.join(f'<li>{ic("check","ic ic-sm")}<span>{p}</span></li>' for p in w['points'])
+    facts = ''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a,b in w['facts'])
+    k = w['key']
+    return (f'<dialog class="wdlg" id="way-{k}" aria-labelledby="way-{k}-t" aria-describedby="way-{k}-d">'
+            f'<div class="wd-card">'
+            f'<button class="wd-x" type="button" data-close aria-label="Close">{ic("x","ic ic-sm")}</button>'
+            f'<div class="wd-head"><span class="icb">{ic(w["icon"])}</span><div><p class="eyebrow">{w["model"]} · how we pay you</p><h3 id="way-{k}-t">{w["title"]}</h3></div></div>'
+            f'<p class="wd-lead" id="way-{k}-d">{w["lead"]}</p>'
+            f'<ul class="wd-list">{pts}</ul>'
+            f'<dl class="wd-facts">{facts}</dl>'
+            f'<p class="wd-eg"><b>For example:</b> {w["eg"]}</p>'
+            f'<p class="wd-free">{ic("shield","ic")}<span><b>Joining the network is free.</b> Partners never pay SAAR. This is how SAAR and our portfolio companies pay you. Prefer a referral or revenue share? We are happy to discuss that too.</span></p>'
+            f'<div class="wd-cta"><a class="btn btn-sm" href="enquiry.html?purpose=Partnership">Become a partner {ic("arrow","ic ic-sm")}</a><button class="btn btn-sm btn-ghost" type="button" data-close>Close</button></div>'
+            f'</div></dialog>')
+
+# "Why partner with SAAR Holdings?" comparison, from the prospectus (section 3).
+VS = [('tag','Expensive marketing costs','Zero marketing spend required'),
+      ('target','Unpredictable lead quality','Vetted, real businesses'),
+      ('link','One-off project work','Long-term relationships'),
+      ('shield','Chasing invoices','Reliable payment'),
+      ('pie','No investment access','Exclusive co-investment')]
+OKSVG = '<svg class="vs-ok" viewBox="0 0 24 24" aria-hidden="true"><circle class="vs-ring" cx="12" cy="12" r="11"/><path class="vs-tick" pathLength="1" d="M7 12.5l3.3 3.3L17 9"/></svg>'
+NOSVG = '<svg class="vs-no" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7"/></svg>'
+vs_rows = ''.join(
+  f'<li class="vs-row" style="--i:{i}"><div class="vs-old">{NOSVG}<span class="vs-tag">Traditional</span><span class="vs-t"><span class="sr">Traditional: </span>{a}</span></div>'
+  f'<div class="vs-mid" aria-hidden="true">{ic("arrow","ic ic-sm")}</div>'
+  f'<div class="vs-new"><span class="icb">{ic(ic_)}</span>{OKSVG}<span class="vs-tag">With SAAR</span><span class="vs-t"><span class="sr">With SAAR: </span>{b}</span></div></li>'
+  for i,(ic_,a,b) in enumerate(VS))
+
 part_body = f'''
 <section class="phero">{mesh()}<div class="wrap split">
 <div><p class="eyebrow anim">Partner network</p><h1 class="anim d1">Experts who <em>build with us</em></h1><p class="lede anim d2">A trusted bench of professionals who work on our deals and our companies.</p><div class="cta-row anim d3"><a class="btn" href="enquiry.html?purpose=Partnership">Become a partner {ic("arrow","ic ic-sm")}</a></div></div>
@@ -320,18 +377,30 @@ part_body = f'''
 <p class="total">{ic("users")}<b data-count="41">41</b> partners across six disciplines</p>
 </div></section>
 
-<section class="sec sec-tint"><div class="wrap">
-<div class="sec-head c"><p class="eyebrow">Join us</p><h2>Three ways <em>to work together</em></h2></div>
+<section class="sec sec-tint" id="how-we-pay"><div class="wrap">
+<div class="sec-head c"><p class="eyebrow">How we pay partners</p><h2>Free to join.<br><em>Three ways we pay you.</em></h2>
+<p class="muted">Joining the network costs nothing. These are the ways SAAR and our portfolio companies pay partners for their work. Select a card to see what each one means.</p></div>
 <div class="grid g3">
-<article class="card way reveal"><span class="n">01</span><span class="icb">{ic("file")}</span><h3>Per assignment</h3><p>Fixed-scope work billed by milestone: audits, diligence sprints and contract work.</p></article>
-<article class="card way reveal"><span class="n">02</span><span class="icb">{ic("clock")}</span><h3>Monthly retainer</h3><p>Standing support across the portfolio, with priority response.</p></article>
-<article class="card way reveal"><span class="n">03</span><span class="icb">{ic("pie")}</span><h3>Profit share / equity</h3><p>Share in the upside when you are embedded in a long-term programme.</p></article>
-</div></div></section>
-
-<section class="sec"><div class="wrap split">
-<figure class="photo reveal" style="aspect-ratio:4/3">{img('glasgow','Glasgow at dusk with the River Clyde')}<figcaption>Based in Glasgow, working UK-wide</figcaption></figure>
-<div class="reveal"><p class="eyebrow">Why partner with SAAR</p><h2>Real deals. <em>Real work.</em></h2><ul class="mini" style="font-size:1rem;gap:10px;margin-top:14px"><li>Steady flow of live acquisitions and turnarounds</li><li>Clear scopes and prompt decisions</li><li>Long-term relationships across the group</li></ul><div class="cta-row"><a class="btn" href="enquiry.html?purpose=Partnership">Apply to partner {ic("arrow","ic ic-sm")}</a></div></div>
+{''.join(way_card(w) for w in WAYS)}
+</div>
+<p class="way-note reveal">{ic("shield","ic ic-sm")}<span>Partners never pay SAAR. Prefer a referral or revenue-share arrangement? <a href="enquiry.html?purpose=Partnership">Talk to us</a> and we will discuss it.</span></p>
 </div></section>
+
+<section class="sec why" id="why-partner"><div class="wrap">
+<div class="sec-head c"><p class="eyebrow">Why partner with SAAR Holdings?</p><h2>Better clients, <em>less chasing</em></h2>
+<p class="muted">Every business we lease, manage or acquire needs professional services. Here is how working with us compares with winning clients the traditional way.</p></div>
+<div class="vs reveal" id="vs">
+<div class="vs-head" aria-hidden="true"><div class="vs-hold">Traditional client acquisition</div><div class="vs-hmid"></div><div class="vs-hsaar"><img src="assets/img/logo.svg" alt="" width="76" height="20"><span>Strategic partnership</span></div></div>
+<ul class="vs-rows">{vs_rows}</ul>
+</div>
+<div class="grid g3 why-trio">
+<article class="card reveal"><span class="icb">{ic("trend")}</span><h3>Steady live deal flow</h3><p>A steady flow of live acquisitions and turnarounds that need expert support.</p></article>
+<article class="card reveal"><span class="icb">{ic("check")}</span><h3>Clear scopes, prompt decisions</h3><p>You know what is needed, who decides and when, so work starts without delay.</p></article>
+<article class="card reveal"><span class="icb">{ic("handshake")}</span><h3>Long-term relationships</h3><p>Portfolio companies need ongoing support, which turns one project into recurring work.</p></article>
+</div>
+<div class="cta-row" style="justify-content:center"><a class="btn" href="enquiry.html?purpose=Partnership">Apply to partner {ic("arrow","ic ic-sm")}</a></div>
+</div></section>
+{''.join(way_dialog(w) for w in WAYS)}
 '''
 
 # ---------------- BOARD ----------------
