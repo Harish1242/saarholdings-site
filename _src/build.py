@@ -104,7 +104,7 @@ def page(fname, title, desc, body, extra_head=''):
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=10">
+<link rel="stylesheet" href="assets/css/site.css?v=11">
 {extra_head}</head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -347,7 +347,6 @@ def way_dialog(w):
             f'<ul class="wd-list">{pts}</ul>'
             f'<dl class="wd-facts">{facts}</dl>'
             f'<p class="wd-eg"><b>For example:</b> {w["eg"]}</p>'
-            f'<p class="wd-free">{ic("shield","ic")}<span><b>Joining the network is free.</b> Partners never pay SAAR. This is how SAAR and our portfolio companies pay you. Prefer a referral or revenue share? We are happy to discuss that too.</span></p>'
             f'<div class="wd-cta"><a class="btn btn-sm" href="enquiry.html?purpose=Partnership">Become a partner {ic("arrow","ic ic-sm")}</a><button class="btn btn-sm btn-ghost" type="button" data-close>Close</button></div>'
             f'</div></dialog>')
 
@@ -377,16 +376,7 @@ part_body = f'''
 <p class="total">{ic("users")}<b data-count="41">41</b> partners across six disciplines</p>
 </div></section>
 
-<section class="sec sec-tint" id="how-we-pay"><div class="wrap">
-<div class="sec-head c"><p class="eyebrow">How we pay partners</p><h2>Free to join.<br><em>Three ways we pay you.</em></h2>
-<p class="muted">Joining the network costs nothing. These are the ways SAAR and our portfolio companies pay partners for their work. Select a card to see what each one means.</p></div>
-<div class="grid g3">
-{''.join(way_card(w) for w in WAYS)}
-</div>
-<p class="way-note reveal">{ic("shield","ic ic-sm")}<span>Partners never pay SAAR. Prefer a referral or revenue-share arrangement? <a href="enquiry.html?purpose=Partnership">Talk to us</a> and we will discuss it.</span></p>
-</div></section>
-
-<section class="sec why" id="why-partner"><div class="wrap">
+<section class="sec sec-tint why" id="why-partner"><div class="wrap">
 <div class="sec-head c"><p class="eyebrow">Why partner with SAAR Holdings?</p><h2>Better clients, <em>less chasing</em></h2>
 <p class="muted">Every business we lease, manage or acquire needs professional services. Here is how working with us compares with winning clients the traditional way.</p></div>
 <div class="vs reveal" id="vs">
@@ -400,6 +390,15 @@ part_body = f'''
 </div>
 <div class="cta-row" style="justify-content:center"><a class="btn" href="enquiry.html?purpose=Partnership">Apply to partner {ic("arrow","ic ic-sm")}</a></div>
 </div></section>
+<section class="sec" id="how-we-pay"><div class="wrap">
+<div class="sec-head c"><p class="eyebrow">How we pay partners</p><h2>Free to join.<br><em>Three ways we pay you.</em></h2>
+<p class="muted">Joining the network costs nothing. These are the ways SAAR and our portfolio companies pay partners for their work. Select a card to see what each one means.</p></div>
+<div class="grid g3">
+{''.join(way_card(w) for w in WAYS)}
+</div>
+<p class="way-note reveal">{ic("shield","ic ic-sm")}<span>Partners never pay SAAR. Prefer a referral or revenue-share arrangement? <a href="enquiry.html?purpose=Partnership">Talk to us</a> and we will discuss it.</span></p>
+</div></section>
+
 {''.join(way_dialog(w) for w in WAYS)}
 '''
 

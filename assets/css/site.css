@@ -458,3 +458,6 @@ html.wd-lock{overflow:hidden}
 }
 .no-js .vs .vs-old,.no-js .vs .vs-new,.no-js .vs .vs-mid{opacity:1;transform:none}
 .no-js .vs-tick{stroke-dashoffset:0}
+
+/* partner page round 2 (13 Dec 2026): note on one line at desktop widths */
+@media (min-width:900px){.way-note{max-width:none;white-space:nowrap;font-size:.95rem}}
