@@ -378,7 +378,7 @@ part_body = f'''
 
 <section class="sec sec-tint why" id="why-partner"><div class="wrap">
 <div class="sec-head c"><p class="eyebrow">Why partner with SAAR Holdings?</p><h2>Better clients, <em>less chasing</em></h2>
-<p class="muted">Every business we lease, manage or acquire needs professional services. Here is how working with us compares with winning clients the traditional way.</p></div>
+<p class="muted">Every business we manage or acquire needs professional services. Here is how working with us compares with winning clients the traditional way.</p></div>
 <div class="vs reveal" id="vs">
 <div class="vs-head" aria-hidden="true"><div class="vs-hold">Traditional client acquisition</div><div class="vs-hmid"></div><div class="vs-hsaar"><img src="assets/img/logo.svg" alt="" width="76" height="20"><span>Strategic partnership</span></div></div>
 <ul class="vs-rows">{vs_rows}</ul>
