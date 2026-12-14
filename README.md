@@ -12,7 +12,7 @@ Old URLs (`people`, `contact`, `operations`, `acquisitions`, `services`) redirec
   - `asifPhoto`: path to Asif Raza's photo (initials avatar until set)
   - `board`: Achievement Board figures; **2027 targets need Harish's confirmation**
   - `form`: enquiry form backend (FormSubmit.co)
-- Social links (LinkedIn, Instagram) are the `LINKEDIN` / `INSTAGRAM` constants at the top of `_src/build.py`.
+- Social links (LinkedIn, X) are the `LINKEDIN` / `X_URL` constants at the top of `_src/build.py`.
 
 ## Enquiry form: one-time activation
 The form posts to FormSubmit.co (free): director@saarholdings.co.uk gets each enquiry, operations@saarholdings.co.uk is copied (`_cc`), and the enquirer gets an automatic confirmation (`_autoresponse`).
