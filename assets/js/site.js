@@ -71,6 +71,66 @@
     board.querySelectorAll('.tab').forEach(function(t){t.addEventListener('click',function(){setYear(t.dataset.year)})});
     var started=false,ob=io?new IntersectionObserver(function(es){if(es[0].isIntersecting&&!started){started=true;setYear('2026')}},{threshold:.2}):null;
     ob?ob.observe(board):setYear('2026');
+    var metrics=[].slice.call(board.querySelectorAll('.metric'));
+    var bars=[].slice.call(board.querySelectorAll('.bar-row'));
+    var reach=board.querySelector('.reach');
+    var pinned=null;
+    var canHover=window.matchMedia('(hover:hover) and (pointer:fine)');
+    board.querySelectorAll('[data-path]').forEach(function(el){
+      var k=el.dataset.path,a=B['2026'][k],b=B['2027'][k];
+      if(typeof a==='number'&&typeof b==='number'){el.hidden=false;el.textContent='Growth path: '+a+' in 2026, toward '+b+'+ in 2027.';}
+    });
+    function syncPin(){
+      metrics.forEach(function(m){
+        var on=m.dataset.metric===pinned;
+        m.classList.toggle('is-on',on);
+        var btn=m.querySelector('.metric-toggle');
+        if(btn)btn.setAttribute('aria-expanded',on?'true':'false');
+        var det=m.querySelector('.metric-detail');
+        if(det)det.inert=!on;
+      });
+      bars.forEach(function(b){b.setAttribute('aria-pressed',pinned&&b.dataset.bar===pinned?'true':'false')});
+    }
+    function light(key){
+      board.classList.toggle('is-linked',!!key);
+      metrics.forEach(function(m){m.classList.toggle('is-lit',!!key&&m.dataset.metric===key)});
+      bars.forEach(function(b){b.classList.toggle('is-lit',!!key&&b.dataset.bar===key)});
+      if(reach)reach.classList.toggle('is-lit',key==='reach');
+    }
+    function pin(key){
+      pinned=pinned===key?null:key;
+      syncPin();
+      light(pinned);
+    }
+    function inView(el){var r=el.getBoundingClientRect();return r.top>=72&&r.bottom<=innerHeight-8}
+    metrics.forEach(function(m){
+      var key=m.dataset.metric,btn=m.querySelector('.metric-toggle'),det=m.querySelector('.metric-detail');
+      if(det)det.inert=true;
+      if(!btn)return;
+      btn.addEventListener('click',function(){pin(key)});
+      m.addEventListener('mouseenter',function(){if(canHover.matches)light(key)});
+      m.addEventListener('mouseleave',function(){if(canHover.matches)light(pinned)});
+    });
+    bars.forEach(function(b){
+      var key=b.dataset.bar;
+      b.addEventListener('click',function(){
+        pin(key);
+        var card=d.getElementById('metric-'+key);
+        if(card&&pinned===key&&!inView(card))card.scrollIntoView({behavior:'smooth',block:'nearest'});
+      });
+      b.addEventListener('mouseenter',function(){if(canHover.matches)light(key)});
+      b.addEventListener('mouseleave',function(){if(canHover.matches)light(pinned)});
+    });
+    if(reach){
+      reach.addEventListener('mouseenter',function(){if(canHover.matches)light('reach')});
+      reach.addEventListener('mouseleave',function(){if(canHover.matches)light(pinned)});
+    }
+    d.addEventListener('keydown',function(e){
+      if(e.key!=='Escape'||!pinned)return;
+      var btn=board.querySelector('[data-metric="'+pinned+'"] .metric-toggle');
+      pinned=null;syncPin();light(null);
+      if(btn)btn.focus();
+    });
   }
   /* partner network: "how we pay" popups */
   (function(){
@@ -110,7 +170,8 @@
     var q=new URLSearchParams(location.search);
     if(q.get('company')){var c=form.querySelector('input[name=company][value="'+q.get('company')+'"]');if(c)c.checked=true}
     if(q.get('purpose')){var s=form.querySelector('#purpose');if(s)s.value=q.get('purpose')}
-    function show(n){step=n;steps.forEach(function(s){s.hidden=+s.dataset.step!==n});prog.forEach(function(p,i){p.classList.toggle('on',i<n)});
+    function show(n, scroll){step=n;steps.forEach(function(s){s.hidden=+s.dataset.step!==n});prog.forEach(function(p,i){p.classList.toggle('on',i<n)});
+      if(scroll===false)return;
       var top=form.getBoundingClientRect().top+scrollY-110;if(scrollY>top)scrollTo({top:top,behavior:'smooth'});}
     function err(f,m){var w=form.querySelector('[data-f='+f+']');w.classList.toggle('bad',!!m);w.querySelector('.err').textContent=m||''}
     function v1(){var ok=!!form.querySelector('input[name=company]:checked');form.querySelector('#e-company').textContent=ok?'':'Please choose a company.';return ok}
@@ -140,7 +201,7 @@
         else throw new Error(j.message||'error')})
       .catch(function(){box.hidden=false;box.innerHTML='Sorry, your enquiry could not be sent just now. Please email <a href="mailto:director@saarholdings.co.uk">director@saarholdings.co.uk</a> or call <a href="tel:+447359574175">+44 7359 574175</a>.';sub.disabled=false;sub.textContent='Submit enquiry'});
     });
-    show(1);
+    show(1,false);
   }
   var y=d.getElementById('yr');if(y)y.textContent=new Date().getFullYear();
 })();

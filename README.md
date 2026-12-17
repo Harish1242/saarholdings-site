@@ -26,9 +26,26 @@ python3 -m http.server 8000
 
 ## Credits
 - Hero video: "Scenic Drone Flight Over Glasgow's River Clyde" by Ben Summers on Pexels (Pexels License).
-- Project, store, boardroom and city imagery: SAAR's own concept images (from the SAAR Kimi mock-up). DENPAD illustration: original SVG.
+- Homepage, pathways, holdings and partner photographs of Glasgow are real photographs from Wikimedia Commons, credited below. Earlier concept images (store, boardroom, kitchen, generated city and brand mock-ups) are no longer used on these cards. DENPAD illustration: original SVG.
+- Buchanan Street shopping (day): "A Glasgow Monday (5)" by Daniel, CC BY 2.0. https://commons.wikimedia.org/wiki/File:A_Glasgow_Monday_(5)_(37855041382).jpg
+- Buchanan Galleries and the Royal Concert Hall: "A Glasgow Monday (15)" by Daniel, CC BY 2.0. https://commons.wikimedia.org/wiki/File:A_Glasgow_Monday_(15)_(37165957443).jpg
+- Buchanan Street at dusk: Ralf Roletschek, GFDL 1.2. https://commons.wikimedia.org/wiki/File:16-11-15-Stra%C3%9Fenszene_Glasgow-RR2_7200.jpg
+- St Vincent Street from Hope Street: Mike McCreery, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:St_Vincent_Street,_Glasgow_east_from_Hope_Street_MMC3618(2).jpg
+- 130–136 St Vincent Street: Crowsus, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Glasgow_City_-_130-136_St_Vincent_Street_-_20240928181031.jpg
+- St Vincent Street façades: Michal Klajban, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Buidlings_at_St_Vincent_Street,_Glasgow,_Scotland_01.jpg
+- 24 George Square: Stinglehammer, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:24_George_Square,_Glasgow.jpg
+- Finnieston Crane, Clyde Arc and rowing: Gillfoto, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Glasgow_City_-_Finnieston_Crane_-_20240518042953.jpg
+- Finnieston Crane, Armadillo and the Hydro: Rosser1954, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:The_Finnieston_Clydeport_Crane_and_the_Clyde,_Glasgow.jpg
+- Café Gandolfi, Albion Street: Kirsty S. Ross, CC BY 4.0. https://commons.wikimedia.org/wiki/File:Cafe_Gandolfi,_64_Albion_Street,_Glasgow.jpg
+- Once Upon a Tart, King Street: Barbara Carr, CC BY-SA 2.0. https://commons.wikimedia.org/wiki/File:%22Once_upon_a_Tart%22,_45_King_Street_-_geograph.org.uk_-_3666273.jpg
+- Sarti, Wellington Street and West George Street: Ralf Roletschek, GFDL 1.2. https://commons.wikimedia.org/wiki/File:16-11-16-Glasgow_street_scene-RR2_7270.jpg
+- La Bonne Auberge: Ralf Roletschek, GFDL 1.2. https://commons.wikimedia.org/wiki/File:16-11-16-Glasgow_street_scene-RR2_7286.jpg
+- Copperbox Coffee Bar: Neil Theasby, CC BY-SA 2.0. https://commons.wikimedia.org/wiki/File:Copperbox_Coffee_Bar,_Glasgow_(geograph_7807636).jpg
+- Pollok Café: Anthony O'Neil, CC BY-SA 2.0. https://commons.wikimedia.org/wiki/File:Pollok_Caf%C3%A9_-_geograph.org.uk_-_4116700.jpg
+- New Anand, Nithsdale Drive: Dbrooke1829, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Glasgow_City_-_95_Nithsdale_Drive_-_20230223202831.jpg
+- Empire Coffee police box: Bewahrerderwerte, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:2018_07_19_Schottland_(29).jpg
 - Icons: Lucide-style SVG (ISC). Fonts: Cormorant Garamond and Inter (SIL OFL 1.1).
-- Sector card photographs. Food, retail and professional services reuse SAAR concept images (`kitchen.webp`, `store.webp`, `boardroom.webp`). The rest are free-licence stock, optimised to WebP. Pexels License and Unsplash License both allow commercial use; attribution is not required.
+- Other sector card photographs are free-licence stock, optimised to WebP. Pexels License and Unsplash License both allow commercial use; attribution is not required.
   - Healthcare: Pexels photo 7579831 (Pexels License). https://www.pexels.com/photo/7579831/
   - Property: Unsplash `photo-1460317442991-0ec209397118` (Unsplash License).
   - Logistics: Pexels photo 6169668 (Pexels License). https://www.pexels.com/photo/6169668/
@@ -36,7 +53,7 @@ python3 -m http.server 8000
   - Transportation: Unsplash `photo-1494515843206-f3117d3f51b7` (Unsplash License).
   - Trading and shipping: Pexels photo 262353 (Pexels License). https://www.pexels.com/photo/262353/
   - E-commerce: Unsplash `photo-1563013544-824ae1b704d3` (Unsplash License).
-- Partner bench photographs. Healthcare reuses `sectors/healthcare.webp`, industry specialists reuse `sectors/logistics.webp`, and consultants reuse `boardroom.webp`. The other three are free-licence stock, optimised to WebP. Unsplash License allows commercial use; attribution is not required.
+- Partner bench photographs. Healthcare reuses `sectors/healthcare.webp` and industry specialists reuse `sectors/logistics.webp`. Consultants use the St Vincent Street façade credited above. The other three are free-licence stock, optimised to WebP. Unsplash License allows commercial use; attribution is not required.
   - Law firms: Unsplash `photo-1589829545856-d10d557cf95f` (Unsplash License).
   - Accounting firms: Unsplash `photo-1460925895917-afdab827c52f` (Unsplash License).
   - Finance providers: Unsplash `photo-1486406146926-c627a92ad1ab` (Unsplash License).

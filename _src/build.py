@@ -59,7 +59,7 @@ I = {  # Lucide-style icon paths (ISC licence)
 }
 def ic(n, cls='ic'):
     return f'<svg class="{cls}" viewBox="0 0 24 24" aria-hidden="true">{I[n]}</svg>'
-LI_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>'
+LI_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56Z"/></svg>'
 X_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.45-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77Z"/></svg>'
 
 
@@ -104,7 +104,7 @@ def page(fname, title, desc, body, extra_head=''):
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=11">
+<link rel="stylesheet" href="assets/css/site.css?v=13">
 {extra_head}</head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -119,22 +119,22 @@ def page(fname, title, desc, body, extra_head=''):
 <footer class="foot"><div class="wrap">
 <div class="foot-grid">
 <div><img class="logo-w" src="assets/img/logo.svg" alt="SAAR" width="114" height="30"><p class="tagline">We build. We hold. We grow.</p><p style="margin-top:10px;font-size:.9rem">SAAR Holdings Ltd is a Glasgow holding company that acquires, operates and grows UK businesses.</p>
-<div class="social"><a href="{LINKEDIN}" target="_blank" rel="noopener" aria-label="SAAR Holdings on LinkedIn">{LI_SVG}</a><a href="{X_URL}" target="_blank" rel="noopener" aria-label="SAAR Holdings on X">{X_SVG}</a></div></div>
+<div class="social"><a class="social-in" href="{LINKEDIN}" target="_blank" rel="noopener noreferrer" aria-label="SAAR Holdings on LinkedIn">{LI_SVG}</a><a class="social-x" href="{X_URL}" target="_blank" rel="noopener noreferrer" aria-label="SAAR Holdings on X">{X_SVG}</a></div></div>
 <div><h4>Explore</h4><ul>{foot_nav}</ul></div>
 <div><h4>Contact</h4><ul>
 <li><a href="mailto:director@saarholdings.co.uk">director@saarholdings.co.uk</a></li>
 <li><a href="mailto:operations@saarholdings.co.uk">operations@saarholdings.co.uk</a></li>
 <li><a href="tel:+447359574175">+44 7359 574175</a></li>
 <li>Monday to Sunday, 24/7</li><li>Glasgow, UK</li></ul></div>
-<div><h4>Group companies</h4><ul>
-<li>SAAR Holdings Ltd<br><small>Company no. SC878352</small></li>
-<li>SAAR Convenience Store Ltd<br><small>Company no. SC890711</small></li>
-<li>DENPAD Ltd<br><small>Portfolio company</small></li></ul></div>
+<div><h4>Group companies</h4><ul class="companies">
+<li><a href="https://find-and-update.company-information.service.gov.uk/company/SC878352" target="_blank" rel="noopener noreferrer">SAAR Holdings Ltd<small>Company no. SC878352</small></a></li>
+<li><a href="https://find-and-update.company-information.service.gov.uk/company/SC890711" target="_blank" rel="noopener noreferrer">SAAR Convenience Store Ltd<small>Company no. SC890711</small></a></li>
+<li><a href="https://find-and-update.company-information.service.gov.uk/company/15634953" target="_blank" rel="noopener noreferrer">DENPAD Ltd<small>Portfolio company</small></a></li></ul></div>
 </div>
 <div class="reg"><div><span>&copy; <span id="yr">2026</span> SAAR Holdings Ltd</span><span>Registered in Scotland, UK</span></div><div><a href="https://harishmanderna.com" rel="noopener">harishmanderna.com</a></div></div>
 </div></footer>
 <script src="assets/js/config.js?v=5"></script>
-<script src="assets/js/site.js?v=6" defer></script>
+<script src="assets/js/site.js?v=7" defer></script>
 </body>
 </html>
 '''
@@ -150,19 +150,29 @@ def band(title, text, href, label):
 # ---------------- HOME ----------------
 # icon, title, lines, image (under assets/img/), icon tone
 SECTORS = [
- ('store','Food &amp; Hospitality',['Branded convenience stores','Bakery and café','Wraps and quick-service food','Food manufacturing'],'kitchen.webp','food'),
+ ('store','Food &amp; Hospitality',['Branded convenience stores','Bakery and café','Wraps and quick-service food','Food manufacturing'],'places/cafe-gandolfi.webp','food'),
  ('heart','Healthcare &amp; Care',['Care homes and home care','Healthcare staffing','Clinics and pharmacy-adjacent services'],'sectors/healthcare.webp','care'),
  ('home','Property &amp; Lettings',['Commercial and retail property','Residential lettings','Lease-to-own structures'],'sectors/property.webp','property'),
  ('truck','Logistics &amp; Q-Commerce',['Last-mile and rapid delivery','Dark-store fulfilment','Group distribution'],'sectors/logistics.webp','logistics'),
- ('brief','Professional Services',['Lease negotiation','Deal finance','Due diligence'],'boardroom.webp','pro'),
+ ('brief','Professional Services',['Lease negotiation','Deal finance','Due diligence'],'places/george-square.webp','pro'),
  ('factory','Manufacturing',['Food','Cardboard and paper','Toilet tissue rolls'],'sectors/manufacturing.webp','mfg'),
  ('bus','Transportation',['Passenger and goods transport','Fleet operations'],'sectors/transport.webp','transport'),
  ('ship','Trading &amp; Shipping',['Import and export trading','Freight and shipping services'],'sectors/shipping.webp','ship'),
- ('bag','Retail Stores',['High-street and neighbourhood retail','Franchise formats'],'store.webp','retail'),
+ ('bag','Retail Stores',['High-street and neighbourhood retail','Franchise formats'],'places/buchanan-street.webp','retail'),
  ('cart','E-commerce / Online Selling',['Online retail brands','Marketplace selling'],'sectors/ecommerce.webp','ecom'),
 ]
-def metric(key, label, sub_attr, icon, feature=False, sub=''):
-    return f'''<div class="metric{' feature' if feature else ''}">{ic(icon)}<div class="k" data-m="{key}">0</div><div class="l"{' data-vlabel' if key=='valuation' else ''}>{label}</div><div class="s"{(' data-n="'+sub_attr+'"') if sub_attr else ''}>{sub}</div></div>'''
+def metric(key, label, sub_attr, icon, tone, feature=False, sub='', detail='', href='', hlabel=''):
+    link = f'<a class="metric-go" href="{href}">{hlabel} {ic("arrow","ic ic-sm")}</a>' if href else ''
+    path = f'<p class="metric-path" data-path="{key}" hidden></p>' if key != 'valuation' else ''
+    vlabel = ' data-vlabel' if key=='valuation' else ''
+    note = f' data-n="{sub_attr}"' if sub_attr else ''
+    return (
+      f'<article class="metric{" feature" if feature else ""}" id="metric-{key}" data-metric="{key}">'
+      f'<button type="button" class="metric-toggle" aria-expanded="false" aria-controls="md-{key}">'
+      f'<span class="metric-top"><span class="icb {tone}">{ic(icon)}</span><span class="metric-chev" aria-hidden="true">{ic("chev")}</span></span>'
+      f'<span class="k" data-m="{key}">0</span><span class="l"{vlabel}>{label}</span><span class="s"{note}>{sub}</span></button>'
+      f'<div class="metric-detail" id="md-{key}"><div class="metric-detail-in">{path}<p>{detail}</p>{link}</div></div></article>'
+    )
 
 home_body = f'''
 <section class="hero">
@@ -172,7 +182,7 @@ home_body = f'''
 <h1 class="anim d1">We build. We hold. <em>We grow.</em></h1>
 <p class="lede anim d2">A Glasgow holding company that acquires, operates and grows UK businesses, from convenience retail to e-commerce.</p>
 <div class="cta-row anim d3"><a class="btn" href="pathways.html">Explore our pathways {ic("arrow","ic ic-sm")}</a><a class="btn btn-ghost" href="enquiry.html">Make an enquiry</a></div>
-<div class="chips anim d4"><span class="chip" tabindex="0">{ic("search")}Acquire</span><span class="chip" tabindex="0">{ic("cpu")}Operate</span><span class="chip" tabindex="0">{ic("trend")}Grow</span><span class="chip" tabindex="0">{ic("pin")}Glasgow, UK</span></div>
+<div class="chips anim d4"><a class="chip t-red" href="pathways.html#acquire">{ic("search")}Acquire</a><a class="chip t-navy" href="pathways.html#operate">{ic("cpu")}Operate</a><a class="chip t-green" href="pathways.html#grow">{ic("trend")}Grow</a><a class="chip t-teal" href="enquiry.html#contact">{ic("pin")}Glasgow, UK</a></div>
 </div></section>
 
 <section class="sec" id="achievements"><div class="wrap">
@@ -180,22 +190,22 @@ home_body = f'''
 <div class="board reveal" id="board">
 <div class="board-top"><div class="tabs" role="tablist" aria-label="Year"><button class="tab" role="tab" data-year="2026" aria-selected="true">2026</button><button class="tab" role="tab" data-year="2027" aria-selected="false">2027 Targets</button></div><p class="board-note">Position at December 2026</p></div>
 <div class="metrics">
-{metric('evaluated','Businesses evaluated','', 'search', sub='UK businesses screened and assessed')}
-{metric('companies','Active companies','companiesNote','building', sub='SAAR Convenience Store Ltd and DENPAD Ltd')}
-{metric('projects','Running projects','projectsNote','rocket', sub='Wrap Republic and Morning Crumbs, plus SAAR Intelligence in development')}
-{metric('team','People across the group','', 'users', sub='Directors, operators and specialists')}
-{metric('partners','Allied partners','', 'handshake', sub='Law, accounting, finance, healthcare and industry')}
-<div class="metric">{ic("globe")}<div class="k" data-m="reach">0</div><div class="l">Countries of reach</div><div class="s">Through our operations and allied firms</div></div>
-{metric('valuation','Total group valuation','', 'pie', feature=True, sub='Combined valuation of the SAAR group')}
+{metric('evaluated','Businesses evaluated','','search','tone-eval', sub='UK businesses screened and assessed', detail='Screened for acquisition, management or growth.', href='pathways.html#acquire', hlabel='See how we acquire')}
+{metric('companies','Active companies','companiesNote','building','tone-co', sub='SAAR Convenience Store Ltd and DENPAD Ltd', detail='The companies trading in the group today.', href='holdings.html#active', hlabel='See active companies')}
+{metric('projects','Running projects','projectsNote','rocket','tone-proj', sub='Wrap Republic and Morning Crumbs, plus SAAR Intelligence in development', detail='Brands and software we are building beside the trading companies.', href='holdings.html#projects', hlabel='See running projects')}
+{metric('team','People across the group','','users','tone-team', sub='Directors, operators and specialists', detail='The people who run SAAR and its companies.', href='board.html', hlabel='Meet the board')}
+{metric('partners','Allied partners','','handshake','tone-part', sub='Law, accounting, finance, healthcare and industry', detail='Law, accounting, finance, healthcare and industry, alongside the group.', href='partners.html', hlabel='Meet the network')}
+{metric('reach','Countries of reach','','globe','tone-reach', sub='Through our operations and allied firms', detail='Countries reached through our operations and allied firms. The reach panel shows the same figure.')}
+{metric('valuation','Total group valuation','','pie','tone-val', feature=True, sub='Combined valuation of the SAAR group', detail='Combined valuation of the SAAR group. A 2027 target is not published.')}
 </div>
 <div class="board-foot">
 <div class="chart-box"><h3>Growth path: 2026 to 2027 target</h3><div class="bars">
-<div class="bar-row" data-bar="evaluated"><span>Evaluated</span><div class="bar-track"><span class="bar-b"></span><span class="bar-a"></span><b></b></div></div>
-<div class="bar-row" data-bar="companies"><span>Companies</span><div class="bar-track"><span class="bar-b"></span><span class="bar-a"></span><b></b></div></div>
-<div class="bar-row" data-bar="team"><span>Team</span><div class="bar-track"><span class="bar-b"></span><span class="bar-a"></span><b></b></div></div>
-<div class="bar-row" data-bar="partners"><span>Partners</span><div class="bar-track"><span class="bar-b"></span><span class="bar-a"></span><b></b></div></div>
-</div><div class="legend"><span><i style="background:#0F1B2D"></i>2026</span><span><i style="background:rgba(201,162,63,.45)"></i>2027 target</span></div></div>
-<div class="reach"><h3>Reach</h3><div class="big"><span data-count="30" data-suffix="+">30+</span></div><p class="muted" style="font-size:.9rem">countries connected to the group</p><ul><li>{ic("globe")}Countries covered by our network</li><li>{ic("layers")}Operations across UK sectors</li><li>{ic("handshake")}Allied firms on call</li></ul><svg class="globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".6">{I["globe"]}</svg></div>
+<button type="button" class="bar-row" data-bar="evaluated" aria-controls="metric-evaluated" aria-pressed="false"><span>Evaluated</span><span class="bar-track"><span class="bar-b"></span><span class="bar-a"></span><b></b></span></button>
+<button type="button" class="bar-row" data-bar="companies" aria-controls="metric-companies" aria-pressed="false"><span>Companies</span><span class="bar-track"><span class="bar-b"></span><span class="bar-a"></span><b></b></span></button>
+<button type="button" class="bar-row" data-bar="team" aria-controls="metric-team" aria-pressed="false"><span>Team</span><span class="bar-track"><span class="bar-b"></span><span class="bar-a"></span><b></b></span></button>
+<button type="button" class="bar-row" data-bar="partners" aria-controls="metric-partners" aria-pressed="false"><span>Partners</span><span class="bar-track"><span class="bar-b"></span><span class="bar-a"></span><b></b></span></button>
+</div><div class="legend"><span><i class="lg-now"></i>2026</span><span><i class="lg-next"></i>2027 target</span></div><p class="chart-hint">Select a card or a bar to trace that figure.</p></div>
+<div class="reach" id="reach-panel"><h3>Reach</h3><div class="big"><span data-m="reach">30+</span></div><p class="muted" style="font-size:.9rem">countries connected to the group</p><ul><li>{ic("globe")}Countries covered by our network</li><li>{ic("layers")}Operations across UK sectors</li><li>{ic("handshake")}Allied firms on call</li></ul><svg class="globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".6">{I["globe"]}</svg></div>
 </div></div>
 </div></section>
 
@@ -208,9 +218,9 @@ home_body = f'''
 <section class="sec"><div class="wrap">
 <div class="sec-head"><p class="eyebrow">Work with us</p><h2>Two pathways, <em>one partner</em></h2></div>
 <div class="grid g3">
-<a class="card teaser reveal" href="pathways.html#operational"><div class="photo">{img('store','Bright UK convenience store aisle')}</div><div class="body"><span class="badge">Pathway 1</span><h3>Operational Management</h3><p>Keep your business. We run it for you, from staff to systems to accounts.</p><span class="link-arrow">See how it works {ic("arrow","ic ic-sm")}</span></div></a>
-<a class="card teaser reveal" href="pathways.html#acquisitions"><div class="photo">{img('boardroom','Boardroom overlooking Glasgow at dusk')}</div><div class="body"><span class="badge">Pathway 2</span><h3>Strategic Acquisitions</h3><p>Ready to sell? A clean buyout, usually completed in 30 to 90 days.</p><span class="link-arrow">See the timeline {ic("arrow","ic ic-sm")}</span></div></a>
-<a class="card teaser reveal" href="partners.html"><div class="photo">{img('glasgow','Glasgow skyline and the River Clyde at night')}</div><div class="body"><span class="badge">Network</span><h3>Partner Network</h3><p>Lawyers, accountants, financiers and specialists who work alongside us.</p><span class="link-arrow">Meet the network {ic("arrow","ic ic-sm")}</span></div></a>
+<a class="card teaser reveal" href="pathways.html#operational"><div class="photo">{img('places/st-vincent','St Vincent Street commercial buildings in Glasgow')}</div><div class="body"><span class="badge">Pathway 1</span><h3>Operational Management</h3><p>Keep your business. We run it for you, from staff to systems to accounts.</p><span class="link-arrow">See how it works {ic("arrow","ic ic-sm")}</span></div></a>
+<a class="card teaser reveal" href="pathways.html#acquisitions"><div class="photo">{img('places/st-vincent-corner','Sandstone commercial building on St Vincent Street, Glasgow')}</div><div class="body"><span class="badge">Pathway 2</span><h3>Strategic Acquisitions</h3><p>Ready to sell? A clean buyout, usually completed in 30 to 90 days.</p><span class="link-arrow">See the timeline {ic("arrow","ic ic-sm")}</span></div></a>
+<a class="card teaser reveal" href="partners.html"><div class="photo">{img('places/finnieston-crane','The Finnieston Crane and the Clyde Arc in Glasgow')}</div><div class="body"><span class="badge">Network</span><h3>Partner Network</h3><p>Lawyers, accountants, financiers and specialists who work alongside us.</p><span class="link-arrow">Meet the network {ic("arrow","ic ic-sm")}</span></div></a>
 </div></div></section>
 {band('Have a business, a deal or an idea?','Tell us in three quick steps. A director replies within one working day.','enquiry.html','Start an enquiry')}
 '''
@@ -218,7 +228,12 @@ org_ld = {"@context":"https://schema.org","@type":"Organization","name":"SAAR Ho
 home_ld = '<script type="application/ld+json">'+json.dumps(org_ld)+'</script>\n'
 
 # ---------------- PATHWAYS ----------------
-OP_FLOW = [('search','Assess','We review the business, its people and its numbers.'),('file','Agree','Sign a Management Services Agreement with clear terms.'),('key','Take command','SAAR runs operations, staff, systems and filings.'),('trend','Turn around','We fix what is broken and grow what works.'),('swap','Review &amp; renew','12 to 36 months, rolling. You stay the owner.')]
+OP_FLOW = [('search','Assess','We review the business, its people and its numbers.',''),('file','Agree','Sign a Management Services Agreement with clear terms.',''),('key','Take command','SAAR runs operations, staff, systems and filings.',''),('trend','Turn around','We fix what is broken and grow what works.','grow'),('swap','Review &amp; renew','12 to 36 months, rolling. You stay the owner.','')]
+def flow_item(icon, title, text, anchor):
+    kicker = '<p class="step-kicker">Grow</p>' if anchor == 'grow' else ''
+    ident = f' id="{anchor}"' if anchor else ''
+    return f'<li{ident}><div class="node">{ic(icon)}</div><div>{kicker}<h4>{title}</h4><p>{text}</p></div></li>'
+OP_HTML = ''.join(flow_item(*step) for step in OP_FLOW)
 ACQ = [('Valuation','Week 1','An independent view of what the business is worth.'),('Deal structuring','Week 1–2','The right mix of terms for seller and buyer.'),('Heads of terms','Week 2–3','Key terms agreed in writing before diligence starts.'),('Due diligence','Week 3–8','Financial, legal and operational checks with our partners.'),('Completion','Week 6–12','Contracts signed and ownership transferred.'),('Takeover &amp; TUPE','Day one','Staff transfer under TUPE, with a smooth handover.')]
 path_body = f'''
 <section class="phero">{mesh()}<div class="wrap">
@@ -232,11 +247,11 @@ path_body = f'''
 </div></section>
 
 <section class="sec" id="operational"><div class="wrap">
-<div class="split" style="margin-bottom:56px"><div class="reveal"><p class="eyebrow">Pathway 1</p><h2>Operational <em>Management</em></h2><p class="muted">For owners who want to keep their asset but need professional command, or who want to step back or retire. SAAR takes over management under a Management Services Agreement and runs everything.</p>
+<div class="split" id="operate" style="margin-bottom:56px"><div class="reveal"><p class="eyebrow">Pathway 1</p><h2>Operational <em>Management</em></h2><p class="muted">For owners who want to keep their asset but need professional command, or who want to step back or retire. SAAR takes over management under a Management Services Agreement and runs everything.</p>
 <div class="take">
 <div>{ic("users")}Operations &amp; staff</div><div>{ic("cpu")}Systems</div><div>{ic("file")}Filing accounts</div><div>{ic("trend")}Turnaround</div></div></div>
-<figure class="photo reveal" style="aspect-ratio:4/3">{img('store','Convenience store run by SAAR')}<figcaption>You own it. We run it.</figcaption></figure></div>
-<ol class="flow">{''.join(f'<li><div class="node">{ic(i)}</div><div><h4>{t}</h4><p>{p}</p></div></li>' for i,t,p in OP_FLOW)}</ol>
+<figure class="photo reveal" style="aspect-ratio:4/3">{img('places/sarti','Sarti restaurant on a Glasgow street corner')}<figcaption>You own it. We run it.</figcaption></figure></div>
+<ol class="flow">{OP_HTML}</ol>
 <div class="facts">
 <div class="fact reveal"><span class="icb b-amber">{ic("pie")}</span><div><b>Fee + performance share</b><span>We earn more only when you do.</span></div></div>
 <div class="fact reveal"><span class="icb b-green">{ic("shield")}</span><div><b>Minimal or no equity</b><span>Ownership stays with you.</span></div></div>
@@ -246,7 +261,7 @@ path_body = f'''
 </div></section>
 
 <section class="sec sec-tint" id="acquisitions"><div class="wrap">
-<div class="sec-head c"><p class="eyebrow">Pathway 2</p><h2>Strategic <em>Acquisitions</em></h2><p class="muted">A full buyout, handled end to end with our legal and finance partners.</p></div>
+<div class="sec-head c" id="acquire"><p class="eyebrow">Pathway 2</p><h2>Strategic <em>Acquisitions</em></h2><p class="muted">A full buyout, handled end to end with our legal and finance partners.</p></div>
 <ol class="tl"><span class="fill" aria-hidden="true"></span>{''.join(f'<li class="reveal"><span class="dot">{n}</span><div class="card"><h4>{t}<small>{w}</small></h4><p>{p}</p></div></li>' for n,(t,w,p) in enumerate(ACQ,1))}</ol>
 <div class="clock reveal"><div class="k">30–90</div><p><b style="color:#fff">days to completion, typically.</b><br>Every deal is different; we agree the timetable with you at heads of terms.</p></div>
 <div class="cta-row" style="justify-content:center"><a class="btn" href="enquiry.html?purpose=Strategic%20Acquisition%20%2F%20sell%20my%20business">Talk about selling {ic("arrow","ic ic-sm")}</a></div>
@@ -259,13 +274,13 @@ hold_body = f'''
 <section class="phero">{mesh()}<div class="wrap">
 <p class="eyebrow anim">Holdings</p><h1 class="anim d1">A Portfolio Built <em>to Compound</em></h1>
 <p class="lede anim d2">Operating companies, a technology engine, new food brands and a clear pipeline.</p>
-<div class="chips anim d3"><a class="chip" href="#active">{ic("building")}Active companies</a><a class="chip" href="#intelligence">{ic("cpu")}SAAR Intelligence</a><a class="chip" href="#projects">{ic("rocket")}Projects</a><a class="chip" href="#pipeline">{ic("flag")}Pipeline</a></div>
+<div class="chips anim d3"><a class="chip t-navy" href="#active">{ic("building")}Active companies</a><a class="chip t-indigo" href="#intelligence">{ic("cpu")}SAAR Intelligence</a><a class="chip t-amber" href="#projects">{ic("rocket")}Projects</a><a class="chip t-green" href="#pipeline">{ic("flag")}Pipeline</a></div>
 </div></section>
 
 <section class="sec" id="active"><div class="wrap">
 <div class="sec-head"><p class="eyebrow">Active companies</p><h2>Trading <em>today</em></h2></div>
 <div class="grid g2">
-<article class="card hold reveal"><div class="photo">{img('store','Modern convenience store interior')}</div><div class="body"><span class="badge live">Active</span><h3>SAAR Convenience Store Ltd</h3><p>UK convenience retail under the Morrisons Daily franchise: groceries, fresh and chilled food, bakery, household essentials and everyday services for local communities.</p><div class="meta"><span>Subsidiary</span><span>Convenience retail</span><span>Company no. SC890711</span></div></div></article>
+<article class="card hold reveal"><div class="photo">{img('places/buchanan-galleries','Shops beside the Royal Concert Hall on Buchanan Street, Glasgow')}</div><div class="body"><span class="badge live">Active</span><h3>SAAR Convenience Store Ltd</h3><p>UK convenience retail under the Morrisons Daily franchise: groceries, fresh and chilled food, bakery, household essentials and everyday services for local communities.</p><div class="meta"><span>Subsidiary</span><span>Convenience retail</span><span>Company no. SC890711</span></div></div></article>
 <article class="card hold reveal"><div class="photo"><img src="assets/img/ecommerce.svg" alt="Illustration of an online store with parcels ready to ship" loading="lazy"></div><div class="body"><span class="badge live">Active</span><h3>DENPAD Ltd</h3><p>A UK e-commerce and online retail business. SAAR is a minority shareholder and works alongside its directors on growth, range and operations.</p><div class="meta"><span>Portfolio company</span><span>E-commerce</span><span>Minority stake</span></div></div></article>
 </div></div></section>
 
@@ -273,13 +288,13 @@ hold_body = f'''
 <div class="dark reveal"><div class="body"><p class="eyebrow">SAAR Intelligence</p><h2>The operating brain</h2><p>Proprietary EPOS and store-intelligence software we are building for our convenience stores: one system that sees stock, prices and demand in real time.</p>
 <div class="modules"><div class="mod">{ic("trend")}Demand</div><div class="mod">{ic("box")}Procurement</div><div class="mod">{ic("tag")}Pricing</div><div class="mod">{ic("cart")}Basket</div><div class="mod">{ic("truck")}Delivery</div><div class="mod">{ic("chart")}KPIs</div></div>
 <span class="badge dev" style="margin-top:6px">In development</span></div>
-<div class="photo">{img('intelligence','Data network visualisation for SAAR Intelligence')}</div></div>
+<div class="photo">{img('places/buchanan-evening','Buchanan Street and the Royal Concert Hall at dusk')}</div></div>
 </div></section>
 
 <section class="sec sec-tint" id="projects"><div class="wrap">
 <div class="sec-head"><p class="eyebrow">Projects</p><h2>New brands in <em>the making</em></h2><p class="muted">Both are at concept stage.</p></div>
 <div class="proj reveal">
-<div class="gal"><figure class="photo">{img('wrap-storefront','Wrap Republic storefront concept with neon signage')}</figure><figure class="photo">{img('wrap-interior','Wrap Republic interior concept with brick walls')}</figure><figure class="photo">{img('kitchen','Chef grilling a wrap over open flame')}</figure></div>
+<div class="gal"><figure class="photo">{img('places/cafe-tart','Once Upon a Tart on King Street, Glasgow')}</figure><figure class="photo">{img('places/cafe-auberge','La Bonne Auberge on a Glasgow street')}</figure><figure class="photo">{img('places/cafe-copperbox','Copperbox coffee bar in a Glasgow police box')}</figure></div>
 <div><span class="badge">Concept stage</span><h2 style="margin-top:12px">Wrap Republic</h2><p class="muted">Bold flavours, global roots. A street-food wrap brand designed for high-street sites and delivery.</p>
 <div class="lines">
 <div class="line">{ic("flame")}<div><b>Wrap Republic Original</b><span>Grilled wraps, loaded boxes and house sauces.</span></div></div>
@@ -288,7 +303,7 @@ hold_body = f'''
 </div><div class="swatches"><span class="sw"><i style="background:#C8321E"></i>Fire red</span><span class="sw"><i style="background:#F2B233"></i>Saffron</span><span class="sw"><i style="background:#1E2433"></i>Charcoal</span></div></div>
 </div>
 <div class="proj rev reveal">
-<div class="gal"><figure class="photo">{img('mc-brand','Morning Crumbs branded packaging and coffee')}</figure><figure class="photo">{img('mc-menu','Morning Crumbs pink menu card')}</figure><figure class="photo">{img('mc-street','Morning Crumbs takeaway coffee')}</figure></div>
+<div class="gal"><figure class="photo">{img('places/cafe-pollok','Pollok Café in Glasgow')}</figure><figure class="photo">{img('places/cafe-nithsdale','New Anand restaurant in Glasgow')}</figure><figure class="photo">{img('places/cafe-merchant','Empire Coffee in a Glasgow police box')}</figure></div>
 <div><span class="badge">Concept stage</span><h2 style="margin-top:12px">Morning Crumbs</h2><p class="muted">An artisan buns-and-coffee concept for morning commuters, with its own illustrated mascot, loyalty card and takeaway packaging.</p>
 <div class="lines">
 <div class="line">{ic("coffee")}<div><b>Coffee &amp; buns</b><span>Fresh bakes and speciality coffee to go.</span></div></div>
@@ -316,7 +331,7 @@ COUNTS = [
  ('bank',3,'Finance providers',['Acquisition finance','Working capital','Asset finance','Invoice finance','Commercial mortgages'],'partners/finance.webp','finance'),
  ('stetho',6,'Healthcare professionals',['Care-sector compliance','Care specialists','Clinical consultants','Healthcare acquisitions'],'sectors/healthcare.webp','care'),
  ('wrench',20,'Industry specialists',['Operations','Systems','Logistics','Hospitality and food service','Manufacturing and transport'],'sectors/logistics.webp','ops'),
- ('compass',5,'Consultants',['Strategy','Turnaround','M&amp;A advice','Business sales and valuation'],'boardroom.webp','consult'),
+ ('compass',5,'Consultants',['Strategy','Turnaround','M&amp;A advice','Business sales and valuation'],'places/st-vincent-facade.webp','consult'),
 ]
 
 # How SAAR and its portfolio companies PAY partners (partners never pay SAAR). Source: Strategic Partnership Prospectus, section 5.
@@ -376,7 +391,7 @@ vs_rows = ''.join(
 part_body = f'''
 <section class="phero">{mesh()}<div class="wrap split">
 <div><p class="eyebrow anim">Partner network</p><h1 class="anim d1">Experts who <em>build with us</em></h1><p class="lede anim d2">A trusted bench of professionals who work on our deals and our companies.</p><div class="cta-row anim d3"><a class="btn" href="enquiry.html?purpose=Partnership">Become a partner {ic("arrow","ic ic-sm")}</a></div></div>
-<figure class="photo anim d2" style="aspect-ratio:4/3">{img('boardroom','Boardroom meeting space overlooking Glasgow',True)}</figure>
+<figure class="photo anim d2" style="aspect-ratio:4/3">{img('places/clyde-crane','The Clyde and the Finnieston Crane in Glasgow',True)}</figure>
 </div></section>
 
 <section class="sec"><div class="wrap">
@@ -446,7 +461,7 @@ enq_body = f'''
 <p class="lede anim d2">Three quick steps. Free, no obligation. A director replies within one working day.</p>
 </div></section>
 <section class="sec"><div class="wrap enq">
-<aside class="card contact-card reveal"><h3>Contact the directors</h3><p>Prefer email or a call? Reach us any day.</p>
+<aside class="card contact-card reveal" id="contact"><h3>Contact the directors</h3><p>Prefer email or a call? Reach us any day.</p>
 <ul class="cl">
 <li>{ic("mail")}<div><small>Directors</small><a href="mailto:director@saarholdings.co.uk">director@saarholdings.co.uk</a></div></li>
 <li>{ic("mail")}<div><small>Operations</small><a href="mailto:operations@saarholdings.co.uk">operations@saarholdings.co.uk</a></div></li>
