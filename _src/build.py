@@ -104,7 +104,7 @@ def page(fname, title, desc, body, extra_head=''):
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=13">
+<link rel="stylesheet" href="assets/css/site.css?v=14">
 {extra_head}</head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -148,9 +148,9 @@ def band(title, text, href, label):
     return f'''<section class="sec" style="padding-top:0"><div class="wrap"><div class="band reveal"><span class="icb b-navy">{ic("handshake")}</span><div><h2 style="font-size:clamp(1.6rem,2.6vw,2.2rem)">{title}</h2><p>{text}</p></div><a class="btn" href="{href}">{label} {ic("arrow","ic ic-sm")}</a></div></div></section>'''
 
 # ---------------- HOME ----------------
-# icon, title, lines, image (under assets/img/), icon tone
+# icon, title, lines, image (under assets/img/), icon tone, optional alt
 SECTORS = [
- ('store','Food &amp; Hospitality',['Branded convenience stores','Bakery and café','Wraps and quick-service food','Food manufacturing'],'places/cafe-gandolfi.webp','food'),
+ ('store','Food &amp; Hospitality',['Branded convenience stores','Bakery and café','Wraps and quick-service food','Food manufacturing'],'sector-food-hospitality.jpg','food','Artisan café counter with bread, pastries and wraps'),
  ('heart','Healthcare &amp; Care',['Care homes and home care','Healthcare staffing','Clinics and pharmacy-adjacent services'],'sectors/healthcare.webp','care'),
  ('home','Property &amp; Lettings',['Commercial and retail property','Residential lettings','Lease-to-own structures'],'sectors/property.webp','property'),
  ('truck','Logistics &amp; Q-Commerce',['Last-mile and rapid delivery','Dark-store fulfilment','Group distribution'],'sectors/logistics.webp','logistics'),
@@ -161,6 +161,10 @@ SECTORS = [
  ('bag','Retail Stores',['High-street and neighbourhood retail','Franchise formats'],'places/buchanan-street.webp','retail'),
  ('cart','E-commerce / Online Selling',['Online retail brands','Marketplace selling'],'sectors/ecommerce.webp','ecom'),
 ]
+def sector_card(icon, title, lines, image, tone, alt=''):
+    items = ''.join(f'<li>{line}</li>' for line in lines)
+    return f'<article class="card sector reveal s-{tone}"><div class="sector-photo"><img src="assets/img/{image}" alt="{alt}"></div><div class="sector-body"><span class="icb tone-{tone}">{ic(icon)}</span><h3>{title}</h3><ul class="mini">{items}</ul></div></article>'
+
 def metric(key, label, sub_attr, icon, tone, feature=False, sub='', detail='', href='', hlabel=''):
     link = f'<a class="metric-go" href="{href}">{hlabel} {ic("arrow","ic ic-sm")}</a>' if href else ''
     path = f'<p class="metric-path" data-path="{key}" hidden></p>' if key != 'valuation' else ''
@@ -212,7 +216,7 @@ home_body = f'''
 <section class="sec sec-tint"><div class="wrap">
 <div class="sec-head"><p class="eyebrow">Sectors</p><h2>Where we <em>build value</em></h2><p class="muted">Ten sectors we acquire into, operate in or support through our partner network.</p></div>
 <div class="grid g5">
-{''.join(f'<article class="card sector reveal s-{tone}"><div class="sector-photo"><img src="assets/img/{img}" alt=""></div><div class="sector-body"><span class="icb tone-{tone}">{ic(i)}</span><h3>{t}</h3><ul class="mini">{"".join("<li>"+x+"</li>" for x in l)}</ul></div></article>' for i,t,l,img,tone in SECTORS)}
+{''.join(sector_card(*row) for row in SECTORS)}
 </div></div></section>
 
 <section class="sec"><div class="wrap">
@@ -280,7 +284,7 @@ hold_body = f'''
 <section class="sec" id="active"><div class="wrap">
 <div class="sec-head"><p class="eyebrow">Active companies</p><h2>Trading <em>today</em></h2></div>
 <div class="grid g2">
-<article class="card hold reveal"><div class="photo">{img('places/buchanan-galleries','Shops beside the Royal Concert Hall on Buchanan Street, Glasgow')}</div><div class="body"><span class="badge live">Active</span><h3>SAAR Convenience Store Ltd</h3><p>UK convenience retail under the Morrisons Daily franchise: groceries, fresh and chilled food, bakery, household essentials and everyday services for local communities.</p><div class="meta"><span>Subsidiary</span><span>Convenience retail</span><span>Company no. SC890711</span></div></div></article>
+<article class="card hold hold-shop reveal"><div class="photo"><img src="assets/img/saar-groceries-shopfront.jpg" alt="SAAR Groceries shopfront" loading="lazy" decoding="async"></div><div class="body"><span class="badge live">Active</span><h3>SAAR Convenience Store Ltd</h3><p>UK convenience retail under the Morrisons Daily franchise: groceries, fresh and chilled food, bakery, household essentials and everyday services for local communities.</p><div class="meta"><span>Subsidiary</span><span>Convenience retail</span><span>Company no. SC890711</span></div></div></article>
 <article class="card hold reveal"><div class="photo"><img src="assets/img/ecommerce.svg" alt="Illustration of an online store with parcels ready to ship" loading="lazy"></div><div class="body"><span class="badge live">Active</span><h3>DENPAD Ltd</h3><p>A UK e-commerce and online retail business. SAAR is a minority shareholder and works alongside its directors on growth, range and operations.</p><div class="meta"><span>Portfolio company</span><span>E-commerce</span><span>Minority stake</span></div></div></article>
 </div></div></section>
 
@@ -288,13 +292,13 @@ hold_body = f'''
 <div class="dark reveal"><div class="body"><p class="eyebrow">SAAR Intelligence</p><h2>The operating brain</h2><p>Proprietary EPOS and store-intelligence software we are building for our convenience stores: one system that sees stock, prices and demand in real time.</p>
 <div class="modules"><div class="mod">{ic("trend")}Demand</div><div class="mod">{ic("box")}Procurement</div><div class="mod">{ic("tag")}Pricing</div><div class="mod">{ic("cart")}Basket</div><div class="mod">{ic("truck")}Delivery</div><div class="mod">{ic("chart")}KPIs</div></div>
 <span class="badge dev" style="margin-top:6px">In development</span></div>
-<div class="photo">{img('places/buchanan-evening','Buchanan Street and the Royal Concert Hall at dusk')}</div></div>
+<div class="photo"><img src="assets/img/saar-intelligence.jpg" alt="SAAR AI engine visual" loading="lazy" decoding="async"></div></div>
 </div></section>
 
 <section class="sec sec-tint" id="projects"><div class="wrap">
 <div class="sec-head"><p class="eyebrow">Projects</p><h2>New brands in <em>the making</em></h2><p class="muted">Both are at concept stage.</p></div>
 <div class="proj reveal">
-<div class="gal"><figure class="photo">{img('places/cafe-tart','Once Upon a Tart on King Street, Glasgow')}</figure><figure class="photo">{img('places/cafe-auberge','La Bonne Auberge on a Glasgow street')}</figure><figure class="photo">{img('places/cafe-copperbox','Copperbox coffee bar in a Glasgow police box')}</figure></div>
+<div class="gal"><figure class="photo">{img('wrap-storefront','Wrap Republic storefront concept with neon signage')}</figure><figure class="photo">{img('wrap-interior','Wrap Republic interior concept with brick walls')}</figure><figure class="photo">{img('kitchen','Chef grilling a wrap over open flame')}</figure></div>
 <div><span class="badge">Concept stage</span><h2 style="margin-top:12px">Wrap Republic</h2><p class="muted">Bold flavours, global roots. A street-food wrap brand designed for high-street sites and delivery.</p>
 <div class="lines">
 <div class="line">{ic("flame")}<div><b>Wrap Republic Original</b><span>Grilled wraps, loaded boxes and house sauces.</span></div></div>
@@ -303,7 +307,7 @@ hold_body = f'''
 </div><div class="swatches"><span class="sw"><i style="background:#C8321E"></i>Fire red</span><span class="sw"><i style="background:#F2B233"></i>Saffron</span><span class="sw"><i style="background:#1E2433"></i>Charcoal</span></div></div>
 </div>
 <div class="proj rev reveal">
-<div class="gal"><figure class="photo">{img('places/cafe-pollok','Pollok Café in Glasgow')}</figure><figure class="photo">{img('places/cafe-nithsdale','New Anand restaurant in Glasgow')}</figure><figure class="photo">{img('places/cafe-merchant','Empire Coffee in a Glasgow police box')}</figure></div>
+<div class="gal"><figure class="photo">{img('mc-brand','Morning Crumbs branded packaging and coffee')}</figure><figure class="photo">{img('mc-menu','Morning Crumbs pink menu card')}</figure><figure class="photo">{img('mc-street','Morning Crumbs takeaway coffee')}</figure></div>
 <div><span class="badge">Concept stage</span><h2 style="margin-top:12px">Morning Crumbs</h2><p class="muted">An artisan buns-and-coffee concept for morning commuters, with its own illustrated mascot, loyalty card and takeaway packaging.</p>
 <div class="lines">
 <div class="line">{ic("coffee")}<div><b>Coffee &amp; buns</b><span>Fresh bakes and speciality coffee to go.</span></div></div>

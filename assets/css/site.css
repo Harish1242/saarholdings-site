@@ -254,7 +254,7 @@ a.chip,a.chip:hover,a.chip:focus,a.chip:focus-visible,a.chip:active,a.chip:visit
 .sector .tone-ship{background:#0E7490}
 .sector .tone-retail{background:#BE123C}
 .sector .tone-ecom{background:#6D28D9}
-.s-food .sector-photo img{object-position:center 62%}
+.s-food .sector-photo img{object-position:center}
 .s-care .sector-photo img{object-position:center 42%}
 .s-ship .sector-photo img{object-position:28% 42%}
 .s-ecom .sector-photo img{object-position:center 58%}
@@ -307,6 +307,9 @@ a.chip,a.chip:hover,a.chip:focus,a.chip:focus-visible,a.chip:active,a.chip:visit
 /* holdings */
 .hold{display:grid;grid-template-columns:1fr 1fr;gap:0;padding:0;overflow:hidden}
 .hold .photo{border-radius:0;box-shadow:none;min-height:300px}
+.hold.hold-shop{grid-template-columns:1fr}
+.hold.hold-shop .photo{aspect-ratio:4/3;min-height:0}
+.hold.hold-shop .photo img{object-position:center}
 .hold .body{padding:32px;display:flex;flex-direction:column;gap:12px}
 .meta{display:flex;flex-wrap:wrap;gap:8px;font-size:.78rem;color:var(--mut)}
 .meta span{background:var(--tint);border-radius:999px;padding:4px 10px}
