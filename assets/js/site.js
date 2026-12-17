@@ -195,11 +195,25 @@
       var data={name:e.name.value.trim(),email:e.email.value.trim(),phone:e.phone.value.trim(),company:company,purpose:e.purpose.value,message:e.message.value.trim(),
         _subject:'New website enquiry: '+e.purpose.value+' ('+company+')',_cc:C.form.cc,_replyto:e.email.value.trim(),_template:'table',_autoresponse:C.form.autoresponse};
       sub.disabled=true;sub.textContent='Sending…';
-      fetch(C.form.endpoint,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)})
-      .then(function(r){return r.json()}).then(function(j){
-        if(String(j.success)==='true'){show(4);prog.forEach(function(p){p.classList.add('on')})}
-        else throw new Error(j.message||'error')})
-      .catch(function(){box.hidden=false;box.innerHTML='Sorry, your enquiry could not be sent just now. Please email <a href="mailto:director@saarholdings.co.uk">director@saarholdings.co.uk</a> or call <a href="tel:+447359574175">+44 7359 574175</a>.';sub.disabled=false;sub.textContent='Submit enquiry'});
+      var signal=(typeof AbortSignal!=='undefined'&&AbortSignal.timeout)?AbortSignal.timeout(20000):undefined;
+      fetch(C.form.endpoint,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data),signal:signal})
+      .then(function(r){return r.text().then(function(text){
+        var j=null;try{j=JSON.parse(text)}catch(e){}
+        if(!j){
+          if(r.status===403||/just a moment|challenge-platform|cf-browser-verification/i.test(text))throw new Error('blocked');
+          throw new Error('bad');
+        }
+        if(String(j.success)==='true'){show(4);prog.forEach(function(p){p.classList.add('on')});return}
+        throw new Error(j.message||'error');
+      })})
+      .catch(function(err){
+        var msg=(err&&err.message)||'';
+        var html;
+        if(/activ/i.test(msg))html='This form still needs a one-time activation. Open the activation email sent to <a href="mailto:director@saarholdings.co.uk">director@saarholdings.co.uk</a>, click Activate, then submit this enquiry again.';
+        else if(msg==='blocked'||/Failed to fetch|NetworkError|Load failed|aborted|Timeout|timed out/i.test(msg))html='The form service did not accept the submission, so no email was sent. Please email <a href="mailto:director@saarholdings.co.uk">director@saarholdings.co.uk</a> or call <a href="tel:+447359574175">+44 7359 574175</a>.';
+        else html='Sorry, your enquiry could not be sent just now'+(msg&&msg!=='error'&&msg!=='bad'?' ('+esc(msg)+')':'')+'. Please email <a href="mailto:director@saarholdings.co.uk">director@saarholdings.co.uk</a> or call <a href="tel:+447359574175">+44 7359 574175</a>.';
+        box.hidden=false;box.innerHTML=html;sub.disabled=false;sub.textContent='Submit enquiry';
+      });
     });
     show(1,false);
   }

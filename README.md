@@ -14,9 +14,12 @@ Old URLs (`people`, `contact`, `operations`, `acquisitions`, `services`) redirec
   - `form`: enquiry form backend (FormSubmit.co)
 - Social links (LinkedIn, X) are the `LINKEDIN` / `X_URL` constants at the top of `_src/build.py`.
 
-## Enquiry form: one-time activation
-The form posts to FormSubmit.co (free): director@saarholdings.co.uk gets each enquiry, operations@saarholdings.co.uk is copied (`_cc`), and the enquirer gets an automatic confirmation (`_autoresponse`).
-FormSubmit needs a one-time activation: submit one test enquiry on the live site, then open the "Activate Form" email sent to director@saarholdings.co.uk and click **Activate**. Enquiries are delivered after that.
+## Enquiry form
+The form posts with `fetch` to `https://formsubmit.co/ajax/director@saarholdings.co.uk`. On a normal reply, director@saarholdings.co.uk gets the enquiry, operations@saarholdings.co.uk is copied (`_cc`), and the enquirer gets `_autoresponse`.
+
+FormSubmit is behind Cloudflare. A browser `POST` of JSON sends a CORS preflight (`OPTIONS`). That preflight is currently answered with **HTTP 403**, header `cf-mitigated: challenge`, and an HTML “Just a moment…” page (observed ray `a6b8c7d68b6339aa`). The challenge page has no CORS headers, so the browser cancels the POST (`net::ERR_FAILED`) and FormSubmit never receives the enquiry. No notification and no confirmation email are sent. A full-page POST to `https://formsubmit.co/director@saarholdings.co.uk` stops on the same Cloudflare check (ray `a6b8c995efb07cb1`).
+
+That block is on FormSubmit’s Cloudflare zone, not in this repository. Their operators need to let `OPTIONS` and `POST` to `/ajax/*` through without a managed challenge, and answer the preflight with `Access-Control-Allow-Origin`, `Access-Control-Allow-Methods: POST, OPTIONS`, and `Access-Control-Allow-Headers: content-type, accept`. After the first request that actually reaches FormSubmit, director@saarholdings.co.uk gets one “Activate Form” email. Click **Activate** once. Later enquiries, the copy, and the confirmation are delivered only after that.
 
 ## Preview locally
 ```
