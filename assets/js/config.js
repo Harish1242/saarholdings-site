@@ -6,14 +6,11 @@ window.SAAR_CONFIG = {
      e.g. "assets/img/asif-raza.webp". Leave "" to show the initials avatar. */
   asifPhoto: "",
 
-  /* Enquiry form backend (FormSubmit.co, free).
-     Notifications go to `to` and are copied to `cc`; the enquirer gets `autoresponse`.
-     One-time step: the first submission sends an "Activate Form" email to director@;
-     click it once and every later enquiry is delivered. */
+  /* Enquiry form. JSON or standard form fields are posted to the SAAR OS
+     public enquiry endpoint. The server emails director@saarholdings.co.uk,
+     copies operations@saarholdings.co.uk, and sends the confirmation. */
   form: {
-    endpoint: "https://formsubmit.co/ajax/director@saarholdings.co.uk",
-    cc: "operations@saarholdings.co.uk",
-    autoresponse: "Thank you for contacting SAAR Holdings Ltd. We have received your enquiry and a director will reply within one working day. If it is urgent, call +44 7359 574175. We build. We hold. We grow."
+    endpoint: "https://os.saarholdings.co.uk/api/public/enquiry"
   },
 
   /* Achievement Board.

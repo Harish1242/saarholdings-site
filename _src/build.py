@@ -133,8 +133,8 @@ def page(fname, title, desc, body, extra_head=''):
 </div>
 <div class="reg"><div><span>&copy; <span id="yr">2026</span> SAAR Holdings Ltd</span><span>Registered in Scotland, UK</span></div><div><a href="https://harishmanderna.com" rel="noopener">harishmanderna.com</a></div></div>
 </div></footer>
-<script src="assets/js/config.js?v=5"></script>
-<script src="assets/js/site.js?v=8" defer></script>
+<script src="assets/js/config.js?v=6"></script>
+<script src="assets/js/site.js?v=9" defer></script>
 </body>
 </html>
 '''
@@ -471,10 +471,10 @@ enq_body = f'''
 </ul></aside>
 <div class="card form-card reveal">
 <ol class="progress" aria-label="Progress"><li class="on">1. Company</li><li>2. Your details</li><li>3. Review</li></ol>
-<form id="enquiry" novalidate>
+<form id="enquiry" method="post" action="https://os.saarholdings.co.uk/api/public/enquiry" novalidate>
 <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
 <div data-step="1"><h3 style="margin-bottom:14px">Which company is your enquiry for?</h3>
-<div class="tiles">{''.join(f'<label class="tile"><input type="radio" name="company" value="{n}"{" checked" if i==0 else ""}><span class="in"><span class="icb {["b-navy","b-red","b-violet"][i]}" style="width:42px;height:42px">{ic(["building","store","cart"][i])}</span><b>{n}</b><span>{d}</span></span></label>' for i,(n,d) in enumerate(COMP))}</div>
+<div class="tiles">{''.join(f'<label class="tile"><input type="radio" name="organisation" value="{n}"{" checked" if i==0 else ""}><span class="in"><span class="icb {["b-navy","b-red","b-violet"][i]}" style="width:42px;height:42px">{ic(["building","store","cart"][i])}</span><b>{n}</b><span>{d}</span></span></label>' for i,(n,d) in enumerate(COMP))}</div>
 <p class="err" id="e-company" style="color:#A33A2B;font-size:.82rem;margin-top:8px"></p>
 <div class="step-actions"><span></span><button type="button" class="btn" data-go="2">Continue {ic("arrow","ic ic-sm")}</button></div></div>
 <div data-step="2" hidden><h3 style="margin-bottom:14px">Your details</h3>
@@ -490,7 +490,7 @@ enq_body = f'''
 <p class="notice">By submitting, you agree that SAAR Holdings Ltd may contact you about this enquiry. You will receive a confirmation email.</p>
 <div class="form-error" hidden></div>
 <div class="step-actions"><button type="button" class="btn btn-ghost" data-go="2">Edit</button><button type="submit" class="btn">Submit enquiry</button></div></div>
-<div data-step="4" hidden><div class="thanks"><div class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></div><h2>Thank you</h2><p class="muted">Your enquiry is with our directors. A confirmation email is on its way, and we will reply within one working day.</p><div class="cta-row" style="justify-content:center"><a class="btn btn-ghost" href="index.html">Back to home</a></div></div></div>
+<div data-step="4" hidden><div class="thanks"><div class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></div><h2>Thank you</h2><p class="muted">Your enquiry has been received and a confirmation email has been sent. A director will reply within one working day.</p><div class="cta-row" style="justify-content:center"><a class="btn btn-ghost" href="index.html">Back to home</a></div></div></div>
 </form>
 </div>
 </div></section>

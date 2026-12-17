@@ -168,13 +168,14 @@
   if(form){
     var step=1,steps=form.querySelectorAll('[data-step]'),prog=d.querySelectorAll('.progress li');
     var q=new URLSearchParams(location.search);
-    if(q.get('company')){var c=form.querySelector('input[name=company][value="'+q.get('company')+'"]');if(c)c.checked=true}
+    var picked=q.get('organisation')||q.get('company');
+    if(picked){var c=form.querySelector('input[name=organisation][value="'+picked+'"]');if(c)c.checked=true}
     if(q.get('purpose')){var s=form.querySelector('#purpose');if(s)s.value=q.get('purpose')}
     function show(n, scroll){step=n;steps.forEach(function(s){s.hidden=+s.dataset.step!==n});prog.forEach(function(p,i){p.classList.toggle('on',i<n)});
       if(scroll===false)return;
       var top=form.getBoundingClientRect().top+scrollY-110;if(scrollY>top)scrollTo({top:top,behavior:'smooth'});}
     function err(f,m){var w=form.querySelector('[data-f='+f+']');w.classList.toggle('bad',!!m);w.querySelector('.err').textContent=m||''}
-    function v1(){var ok=!!form.querySelector('input[name=company]:checked');form.querySelector('#e-company').textContent=ok?'':'Please choose a company.';return ok}
+    function v1(){var ok=!!form.querySelector('input[name=organisation]:checked');form.querySelector('#e-company').textContent=ok?'':'Please choose a company.';return ok}
     function v2(){var ok=true,g=function(n){return form.elements[n].value.trim()};
       if(g('name').length<2){err('name','Please enter your name.');ok=false}else err('name');
       if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(g('email'))){err('email','Please enter a valid email.');ok=false}else err('email');
@@ -183,7 +184,7 @@
       if(g('message').length<10){err('message','Please add a few words about your enquiry.');ok=false}else err('message');
       return ok}
     function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-    function fillReview(){var e=form.elements,rows=[['Company',form.querySelector('input[name=company]:checked').value],['Name',e.name.value],['Email',e.email.value],['Phone',e.phone.value||'Not given'],['Purpose',e.purpose.value],['Message',e.message.value]];
+    function fillReview(){var e=form.elements,rows=[['Company',form.querySelector('input[name=organisation]:checked').value],['Name',e.name.value],['Email',e.email.value],['Phone',e.phone.value||'Not given'],['Purpose',e.purpose.value],['Message',e.message.value]];
       form.querySelector('.review').innerHTML=rows.map(function(r){return '<div><dt>'+r[0]+'</dt><dd>'+esc(r[1].trim())+'</dd></div>'}).join('')}
     form.addEventListener('click',function(ev){var b=ev.target.closest('[data-go]');if(!b)return;var to=+b.dataset.go;
       if(to>step){if(step===1&&!v1())return;if(step===2&&!v2())return}
@@ -191,27 +192,23 @@
     form.addEventListener('submit',function(ev){ev.preventDefault();if(!v1()||!v2()){show(!v1()?1:2);return}
       var e=form.elements,sub=form.querySelector('[type=submit]'),box=form.querySelector('.form-error');box.hidden=true;
       if(e._honey.value)return;
-      var company=form.querySelector('input[name=company]:checked').value;
-      var data={name:e.name.value.trim(),email:e.email.value.trim(),phone:e.phone.value.trim(),company:company,purpose:e.purpose.value,message:e.message.value.trim(),
-        _subject:'New website enquiry: '+e.purpose.value+' ('+company+')',_cc:C.form.cc,_replyto:e.email.value.trim(),_template:'table',_autoresponse:C.form.autoresponse};
+      var organisation=form.querySelector('input[name=organisation]:checked').value;
+      var data={name:e.name.value.trim(),email:e.email.value.trim(),phone:e.phone.value.trim(),organisation:organisation,purpose:e.purpose.value,message:e.message.value.trim(),_honey:''};
       sub.disabled=true;sub.textContent='Sending…';
+      var endpoint=(C.form&&C.form.endpoint)||'https://os.saarholdings.co.uk/api/public/enquiry';
       var signal=(typeof AbortSignal!=='undefined'&&AbortSignal.timeout)?AbortSignal.timeout(20000):undefined;
-      fetch(C.form.endpoint,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data),signal:signal})
+      fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data),signal:signal})
       .then(function(r){return r.text().then(function(text){
         var j=null;try{j=JSON.parse(text)}catch(e){}
-        if(!j){
-          if(r.status===403||/just a moment|challenge-platform|cf-browser-verification/i.test(text))throw new Error('blocked');
-          throw new Error('bad');
-        }
-        if(String(j.success)==='true'){show(4);prog.forEach(function(p){p.classList.add('on')});return}
-        throw new Error(j.message||'error');
+        if(j&&(j.ok===true||j.success===true||String(j.ok)==='true'||String(j.success)==='true')){show(4);prog.forEach(function(p){p.classList.add('on')});return}
+        throw new Error((j&&j.message)||'error');
       })})
       .catch(function(err){
         var msg=(err&&err.message)||'';
-        var html;
-        if(/activ/i.test(msg))html='This form still needs a one-time activation. Open the activation email sent to <a href="mailto:director@saarholdings.co.uk">director@saarholdings.co.uk</a>, click Activate, then submit this enquiry again.';
-        else if(msg==='blocked'||/Failed to fetch|NetworkError|Load failed|aborted|Timeout|timed out/i.test(msg))html='The form service did not accept the submission, so no email was sent. Please email <a href="mailto:director@saarholdings.co.uk">director@saarholdings.co.uk</a> or call <a href="tel:+447359574175">+44 7359 574175</a>.';
-        else html='Sorry, your enquiry could not be sent just now'+(msg&&msg!=='error'&&msg!=='bad'?' ('+esc(msg)+')':'')+'. Please email <a href="mailto:director@saarholdings.co.uk">director@saarholdings.co.uk</a> or call <a href="tel:+447359574175">+44 7359 574175</a>.';
+        var offline=/Failed to fetch|NetworkError|Load failed|aborted|Timeout|timed out/i.test(msg);
+        var html=offline
+          ?'Your enquiry could not be sent just now, so no confirmation email was sent. Please email <a href="mailto:director@saarholdings.co.uk">director@saarholdings.co.uk</a> or call <a href="tel:+447359574175">+44 7359 574175</a>.'
+          :'Sorry, your enquiry could not be sent just now'+(msg&&msg!=='error'?' ('+esc(msg)+')':'')+'. Please email <a href="mailto:director@saarholdings.co.uk">director@saarholdings.co.uk</a> or call <a href="tel:+447359574175">+44 7359 574175</a>.';
         box.hidden=false;box.innerHTML=html;sub.disabled=false;sub.textContent='Submit enquiry';
       });
     });
