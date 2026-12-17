@@ -264,16 +264,17 @@ p{text-wrap:pretty}
 .sw i{width:22px;height:22px;border-radius:50%;border:1px solid rgba(0,0,0,.08)}
 .pipe{padding:26px;border-style:dashed;background:rgba(255,255,255,.6)}
 .pipe .icb{background:#FEFEFF}
-/* partners: same photo band as the sector cards, content still centred */
-.counts{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
-.count{text-align:center;padding:0;gap:0;overflow:hidden;background:#FEFEFF}
+/* partners: same photo band and left-aligned stack as the sector cards */
+.counts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.count{text-align:left;padding:0;gap:0;overflow:hidden;background:#FEFEFF}
 .count-photo{position:relative;aspect-ratio:16/9;overflow:hidden;flex:none;background:var(--tint2)}
 .count-photo img{width:100%;height:100%;object-fit:cover;object-position:center 42%;transform:scale(1.03);transition:transform .7s cubic-bezier(.2,.7,.2,1)}
 .count-photo::after{content:"";position:absolute;left:0;right:0;bottom:0;height:46px;background:linear-gradient(180deg,rgba(254,254,255,0),#FEFEFF);pointer-events:none}
-.count-body{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:-30px;padding:0 12px 18px}
-.count .icb{margin:0 0 2px;color:#fff;border:0;box-shadow:0 10px 18px -12px rgba(17,17,20,.55)}
-.count .k{font-family:var(--serif);font-weight:600;font-size:2.6rem;line-height:1}
-.count .l{font-weight:600;font-size:.9rem}.count p{font-size:.82rem;color:var(--ink2)}
+.count-body{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin-top:-30px;padding:0 20px 22px}
+.count .icb{margin:0;color:#fff;border:0;box-shadow:0 10px 18px -12px rgba(17,17,20,.55)}
+.count .k{font-family:var(--serif);font-weight:600;font-size:2.4rem;line-height:1}
+.count h3{font-size:1.2rem}
+.count .mini{margin-top:2px;width:100%}
 .c-law .icb{background:#1E3A5F}
 .c-accounts .icb{background:#0E7490}
 .c-finance .icb{background:#B45309}
@@ -375,7 +376,7 @@ p{text-wrap:pretty}
 }
 @media (max-width:640px){
  .g2,.g3,.g4,.g5,.chooser,.tiles,.fields{grid-template-columns:1fr}
- .counts{grid-template-columns:1fr 1fr}
+ .counts{grid-template-columns:1fr}
  .metric.feature{grid-column:span 2}
  .bar-row{grid-template-columns:96px 1fr;font-size:.78rem}
  .foot-grid{grid-template-columns:1fr}
