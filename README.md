@@ -28,3 +28,11 @@ python3 -m http.server 8000
 - Hero video: "Scenic Drone Flight Over Glasgow's River Clyde" by Ben Summers on Pexels (Pexels License).
 - Project, store, boardroom and city imagery: SAAR's own concept images (from the SAAR Kimi mock-up). DENPAD illustration: original SVG.
 - Icons: Lucide-style SVG (ISC). Fonts: Cormorant Garamond and Inter (SIL OFL 1.1).
+- Sector card photographs. Food, retail and professional services reuse SAAR concept images (`kitchen.webp`, `store.webp`, `boardroom.webp`). The rest are free-licence stock, optimised to WebP. Pexels License and Unsplash License both allow commercial use; attribution is not required.
+  - Healthcare: Pexels photo 7579831 (Pexels License). https://www.pexels.com/photo/7579831/
+  - Property: Unsplash `photo-1460317442991-0ec209397118` (Unsplash License).
+  - Logistics: Pexels photo 6169668 (Pexels License). https://www.pexels.com/photo/6169668/
+  - Manufacturing: Unsplash `photo-1504328345606-18bbc8c9d7d1` (Unsplash License).
+  - Transportation: Unsplash `photo-1494515843206-f3117d3f51b7` (Unsplash License).
+  - Trading and shipping: Pexels photo 262353 (Pexels License). https://www.pexels.com/photo/262353/
+  - E-commerce: Unsplash `photo-1563013544-824ae1b704d3` (Unsplash License).

@@ -148,17 +148,18 @@ def band(title, text, href, label):
     return f'''<section class="sec" style="padding-top:0"><div class="wrap"><div class="band reveal"><span class="icb">{ic("handshake")}</span><div><h2 style="font-size:clamp(1.6rem,2.6vw,2.2rem)">{title}</h2><p>{text}</p></div><a class="btn" href="{href}">{label} {ic("arrow","ic ic-sm")}</a></div></div></section>'''
 
 # ---------------- HOME ----------------
+# icon, title, lines, image (under assets/img/), icon tone
 SECTORS = [
- ('store','Food &amp; Hospitality',['Convenience stores (Morrisons Daily franchise)','Bakery and café','Wraps and quick-service food','Food manufacturing']),
- ('heart','Healthcare &amp; Care',['Care homes and home care','Healthcare staffing','Clinics and pharmacy-adjacent services']),
- ('home','Property &amp; Lettings',['Commercial and retail property','Residential lettings','Lease-to-own structures']),
- ('truck','Logistics &amp; Q-Commerce',['Last-mile and rapid delivery','Dark-store fulfilment','Group distribution']),
- ('brief','Professional Services',['Lease negotiation','Deal finance','Due diligence']),
- ('factory','Manufacturing',['Food','Cardboard and paper','Toilet tissue rolls']),
- ('bus','Transportation',['Passenger and goods transport','Fleet operations']),
- ('ship','Trading &amp; Shipping',['Import and export trading','Freight and shipping services']),
- ('bag','Retail Stores',['High-street and neighbourhood retail','Franchise formats']),
- ('cart','E-commerce / Online Selling',['Online retail brands','Marketplace selling']),
+ ('store','Food &amp; Hospitality',['Branded convenience stores','Bakery and café','Wraps and quick-service food','Food manufacturing'],'kitchen.webp','food'),
+ ('heart','Healthcare &amp; Care',['Care homes and home care','Healthcare staffing','Clinics and pharmacy-adjacent services'],'sectors/healthcare.webp','care'),
+ ('home','Property &amp; Lettings',['Commercial and retail property','Residential lettings','Lease-to-own structures'],'sectors/property.webp','property'),
+ ('truck','Logistics &amp; Q-Commerce',['Last-mile and rapid delivery','Dark-store fulfilment','Group distribution'],'sectors/logistics.webp','logistics'),
+ ('brief','Professional Services',['Lease negotiation','Deal finance','Due diligence'],'boardroom.webp','pro'),
+ ('factory','Manufacturing',['Food','Cardboard and paper','Toilet tissue rolls'],'sectors/manufacturing.webp','mfg'),
+ ('bus','Transportation',['Passenger and goods transport','Fleet operations'],'sectors/transport.webp','transport'),
+ ('ship','Trading &amp; Shipping',['Import and export trading','Freight and shipping services'],'sectors/shipping.webp','ship'),
+ ('bag','Retail Stores',['High-street and neighbourhood retail','Franchise formats'],'store.webp','retail'),
+ ('cart','E-commerce / Online Selling',['Online retail brands','Marketplace selling'],'sectors/ecommerce.webp','ecom'),
 ]
 def metric(key, label, sub_attr, icon, feature=False, sub=''):
     return f'''<div class="metric{' feature' if feature else ''}">{ic(icon)}<div class="k" data-m="{key}">0</div><div class="l"{' data-vlabel' if key=='valuation' else ''}>{label}</div><div class="s"{(' data-n="'+sub_attr+'"') if sub_attr else ''}>{sub}</div></div>'''
@@ -171,7 +172,7 @@ home_body = f'''
 <h1 class="anim d1">We build. We hold. <em>We grow.</em></h1>
 <p class="lede anim d2">A Glasgow holding company that acquires, operates and grows UK businesses, from convenience retail to e-commerce.</p>
 <div class="cta-row anim d3"><a class="btn" href="pathways.html">Explore our pathways {ic("arrow","ic ic-sm")}</a><a class="btn btn-ghost" href="enquiry.html">Make an enquiry</a></div>
-<div class="chips anim d4"><span class="chip">{ic("search")}Acquire</span><span class="chip">{ic("cpu")}Operate</span><span class="chip">{ic("trend")}Grow</span><span class="chip">{ic("pin")}Glasgow, UK</span></div>
+<div class="chips anim d4"><span class="chip" tabindex="0">{ic("search")}Acquire</span><span class="chip" tabindex="0">{ic("cpu")}Operate</span><span class="chip" tabindex="0">{ic("trend")}Grow</span><span class="chip" tabindex="0">{ic("pin")}Glasgow, UK</span></div>
 </div></section>
 
 <section class="sec" id="achievements"><div class="wrap">
@@ -201,7 +202,7 @@ home_body = f'''
 <section class="sec sec-tint"><div class="wrap">
 <div class="sec-head"><p class="eyebrow">Sectors</p><h2>Where we <em>build value</em></h2><p class="muted">Ten sectors we acquire into, operate in or support through our partner network.</p></div>
 <div class="grid g5">
-{''.join(f'<article class="card sector reveal"><span class="icb">{ic(i)}</span><h3>{t}</h3><ul class="mini">{"".join("<li>"+x+"</li>" for x in l)}</ul></article>' for i,t,l in SECTORS)}
+{''.join(f'<article class="card sector reveal s-{tone}"><div class="sector-photo"><img src="assets/img/{img}" alt=""></div><div class="sector-body"><span class="icb tone-{tone}">{ic(i)}</span><h3>{t}</h3><ul class="mini">{"".join("<li>"+x+"</li>" for x in l)}</ul></div></article>' for i,t,l,img,tone in SECTORS)}
 </div></div></section>
 
 <section class="sec"><div class="wrap">

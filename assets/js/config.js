@@ -24,7 +24,7 @@ window.SAAR_CONFIG = {
       evaluated: 56, companies: 2, projects: 2, team: 13, partners: 30, reach: 30,
       projectsNote: "Wrap Republic and Morning Crumbs, plus SAAR Intelligence in development",
       companiesNote: "SAAR Convenience Store Ltd and DENPAD Ltd",
-      valuation: "£300k"
+      valuation: "£370k"
     },
     "2027": {
       note: "Targets for 2027 (to be confirmed by the board)",
