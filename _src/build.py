@@ -70,8 +70,15 @@ LOGIN = [
 ]
 S_ICO = '<svg class="login-s" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0F1B2D"/><path d="M47 18H23Q15 18 15 26Q15 32 23 32H41Q49 32 49 39Q49 46 41 46H14" fill="none" stroke="#FBF8F2" stroke-width="6.5"/><path fill="#C9A23F" d="M8 55C26 54 46 45 59 29C50 47 32 57 10 59Z"/></svg>'
 GROC_ICO = '<img class="login-s" src="assets/img/saar-groceries-icon.svg" alt="" width="36" height="36">'
+DENPAD_ICO = '<img class="login-s" src="assets/img/denpad-icon.svg" alt="" width="36" height="36">'
+def login_ico(url):
+    if url.startswith('https://store.'):
+        return GROC_ICO
+    if url.startswith('https://commerce.'):
+        return DENPAD_ICO
+    return S_ICO
 def login_nav():
-    items=''.join(f'<a class="login-item" role="menuitem" href="{u}"><span>{GROC_ICO if u.startswith("https://store.") else S_ICO}</span><span><b>{t}</b><small>{s}</small></span></a>' for u,t,s in LOGIN)
+    items=''.join(f'<a class="login-item" role="menuitem" href="{u}"><span>{login_ico(u)}</span><span><b>{t}</b><small>{s}</small></span></a>' for u,t,s in LOGIN)
     return ('<div class="login" id="login">'
             '<p class="login-label">Login</p>'
             f'<button class="btn-login" type="button" id="login-btn" aria-expanded="false" aria-haspopup="menu" aria-controls="login-menu">Login {ic("chev","ic chev")}</button>'
