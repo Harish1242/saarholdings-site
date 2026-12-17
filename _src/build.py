@@ -202,7 +202,7 @@ home_body = f'''
 <section class="sec sec-tint"><div class="wrap">
 <div class="sec-head"><p class="eyebrow">Sectors</p><h2>Where we <em>build value</em></h2><p class="muted">Ten sectors we acquire into, operate in or support through our partner network.</p></div>
 <div class="grid g5">
-{''.join(f'<article class="card sector reveal s-{tone}"><img class="sector-bg" src="assets/img/{img}" alt=""><span class="icb tone-{tone}">{ic(i)}</span><h3>{t}</h3><ul class="mini">{"".join("<li>"+x+"</li>" for x in l)}</ul></article>' for i,t,l,img,tone in SECTORS)}
+{''.join(f'<article class="card sector reveal s-{tone}"><div class="sector-photo"><img src="assets/img/{img}" alt=""></div><div class="sector-body"><span class="icb tone-{tone}">{ic(i)}</span><h3>{t}</h3><ul class="mini">{"".join("<li>"+x+"</li>" for x in l)}</ul></div></article>' for i,t,l,img,tone in SECTORS)}
 </div></div></section>
 
 <section class="sec"><div class="wrap">
