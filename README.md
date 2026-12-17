@@ -11,15 +11,13 @@ Old URLs (`people`, `contact`, `operations`, `acquisitions`, `services`) redirec
 - `assets/js/config.js` holds the settings you are most likely to change:
   - `asifPhoto`: path to Asif Raza's photo (initials avatar until set)
   - `board`: Achievement Board figures; **2027 targets need Harish's confirmation**
-  - `form`: enquiry form backend (FormSubmit.co)
+  - `form`: enquiry form endpoint (`https://os.saarholdings.co.uk/api/public/enquiry`)
 - Social links (LinkedIn, X) are the `LINKEDIN` / `X_URL` constants at the top of `_src/build.py`.
 
 ## Enquiry form
-The form posts with `fetch` to `https://formsubmit.co/ajax/director@saarholdings.co.uk`. On a normal reply, director@saarholdings.co.uk gets the enquiry, operations@saarholdings.co.uk is copied (`_cc`), and the enquirer gets `_autoresponse`.
+The form posts JSON with `fetch` to `https://os.saarholdings.co.uk/api/public/enquiry`. The same endpoint accepts a standard form body. Fields are `name`, `email`, `phone`, `organisation` (the group company chosen on step 1), `purpose`, `message`, and the honeypot `_honey`.
 
-FormSubmit is behind Cloudflare. A browser `POST` of JSON sends a CORS preflight (`OPTIONS`). That preflight is currently answered with **HTTP 403**, header `cf-mitigated: challenge`, and an HTML “Just a moment…” page (observed ray `a6b8c7d68b6339aa`). The challenge page has no CORS headers, so the browser cancels the POST (`net::ERR_FAILED`) and FormSubmit never receives the enquiry. No notification and no confirmation email are sent. A full-page POST to `https://formsubmit.co/director@saarholdings.co.uk` stops on the same Cloudflare check (ray `a6b8c995efb07cb1`).
-
-That block is on FormSubmit’s Cloudflare zone, not in this repository. Their operators need to let `OPTIONS` and `POST` to `/ajax/*` through without a managed challenge, and answer the preflight with `Access-Control-Allow-Origin`, `Access-Control-Allow-Methods: POST, OPTIONS`, and `Access-Control-Allow-Headers: content-type, accept`. After the first request that actually reaches FormSubmit, director@saarholdings.co.uk gets one “Activate Form” email. Click **Activate** once. Later enquiries, the copy, and the confirmation are delivered only after that.
+SAAR OS emails the enquiry to director@saarholdings.co.uk and copies operations@saarholdings.co.uk, then sends a confirmation from director@saarholdings.co.uk to the person who submitted the form. A successful reply is HTTP 200 with `{"ok": true, "success": true, "message": "Thank you. Your enquiry has been received."}`. The page then tells the visitor that the enquiry has been received and that a confirmation email has been sent.
 
 ## Preview locally
 ```
