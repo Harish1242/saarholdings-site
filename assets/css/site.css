@@ -172,14 +172,13 @@ p{text-wrap:pretty}
 .reach ul{list-style:none;display:grid;gap:10px;margin-top:14px}
 .reach li{display:flex;gap:10px;align-items:center;font-size:.9rem;color:var(--ink2)}.reach li .ic{color:var(--goldt);width:20px;height:20px}
 .globe{position:absolute;right:-40px;bottom:-40px;width:180px;height:180px;opacity:.18;color:var(--goldt)}
-/* sectors: same icon / title / list stack, with a photo band like the pathway cards */
-.sector{padding:0;gap:0;overflow:hidden;background:#FEFEFF}
-.sector-photo{position:relative;aspect-ratio:16/9;overflow:hidden;flex:none;background:var(--tint2)}
-.sector-photo img{width:100%;height:100%;object-fit:cover;object-position:center 42%;transform:scale(1.03);transition:transform .7s cubic-bezier(.2,.7,.2,1)}
-.sector-photo::after{content:"";position:absolute;left:0;right:0;bottom:0;height:46px;background:linear-gradient(180deg,rgba(254,254,255,0),#FEFEFF);pointer-events:none}
-.sector-body{position:relative;z-index:1;display:flex;flex-direction:column;gap:10px;margin-top:-30px;padding:0 20px 22px}
-.sector h3{font-size:1.2rem}
-.sector .mini{margin-top:2px}
+/* sectors: original icon / title / list stack, photo behind the whole card */
+.sector{position:relative;overflow:hidden;isolation:isolate;padding:24px;background:#FEFEFF}
+.sector-bg{position:absolute;inset:-16px;z-index:0;width:calc(100% + 32px);height:calc(100% + 32px);max-width:none;object-fit:cover;object-position:center 42%;filter:blur(1.5px) saturate(1.25);transform:scale(1.04);pointer-events:none;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.sector::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(254,254,255,.4) 0%,rgba(254,254,255,.52) 46%,rgba(254,254,255,.62) 100%)}
+.sector > :not(.sector-bg){position:relative;z-index:2}
+.sector h3{font-size:1.25rem;text-shadow:0 0 10px rgba(254,254,255,.95),0 1px 0 rgba(254,254,255,.9)}
+.sector .mini li{text-shadow:0 0 8px rgba(254,254,255,.95),0 1px 0 rgba(254,254,255,.85)}
 .sector .icb{color:#fff;border:0;box-shadow:0 10px 18px -12px rgba(17,17,20,.55)}
 .sector .tone-food{background:#C22700}
 .sector .tone-care{background:#0B7A5A}
@@ -191,13 +190,15 @@ p{text-wrap:pretty}
 .sector .tone-ship{background:#0E7490}
 .sector .tone-retail{background:#BE123C}
 .sector .tone-ecom{background:#6D28D9}
-.s-food .sector-photo img{object-position:center 62%}
-.s-care .sector-photo img{object-position:center 42%}
-.s-ship .sector-photo img{object-position:28% 42%}
-.s-ecom .sector-photo img{object-position:center 58%}
-.s-mfg .sector-photo img{object-position:center 40%}
-.s-logistics .sector-photo img{object-position:center 46%}
-.card.sector:hover .sector-photo img{transform:scale(1.08)}
+.s-food .sector-bg{object-position:center 62%}
+.s-care .sector-bg{object-position:center 40%}
+.s-ship .sector-bg{object-position:32% 48%}
+.s-ecom .sector-bg{object-position:center 55%}
+.s-mfg .sector-bg{object-position:center 42%}
+.s-logistics .sector-bg{object-position:center 48%}
+.s-retail .sector-bg{object-position:center 46%}
+.s-pro .sector-bg{object-position:center 40%}
+.card.sector:hover .sector-bg{transform:scale(1.1)}
 /* teasers */
 .teaser{padding:0;overflow:hidden}
 .teaser .photo{border-radius:0;box-shadow:none;aspect-ratio:16/9}
