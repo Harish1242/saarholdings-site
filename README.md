@@ -29,7 +29,7 @@ python3 -m http.server 8000
 
 ## Credits
 - Hero video: "Scenic Drone Flight Over Glasgow's River Clyde" by Ben Summers on Pexels (Pexels License).
-- Homepage, pathways, holdings and partner photographs of Glasgow are real photographs from Wikimedia Commons, credited below. Earlier concept images (store, boardroom, kitchen, generated city and brand mock-ups) are no longer used on these cards. DENPAD illustration: original SVG.
+- Homepage, pathways and partner photographs of Glasgow are real photographs from Wikimedia Commons, credited below. On Holdings, Wrap Republic and Morning Crumbs use SAAR's own brand images, SAAR Intelligence uses `assets/img/saar-intelligence.jpg`, and SAAR Convenience Store Ltd uses `assets/img/saar-groceries-shopfront.jpg`. The Food &amp; Hospitality sector card uses `assets/img/sector-food-hospitality.jpg`. DENPAD illustration: original SVG.
 - Buchanan Street shopping (day): "A Glasgow Monday (5)" by Daniel, CC BY 2.0. https://commons.wikimedia.org/wiki/File:A_Glasgow_Monday_(5)_(37855041382).jpg
 - Buchanan Galleries and the Royal Concert Hall: "A Glasgow Monday (15)" by Daniel, CC BY 2.0. https://commons.wikimedia.org/wiki/File:A_Glasgow_Monday_(15)_(37165957443).jpg
 - Buchanan Street at dusk: Ralf Roletschek, GFDL 1.2. https://commons.wikimedia.org/wiki/File:16-11-15-Stra%C3%9Fenszene_Glasgow-RR2_7200.jpg
@@ -39,7 +39,7 @@ python3 -m http.server 8000
 - 24 George Square: Stinglehammer, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:24_George_Square,_Glasgow.jpg
 - Finnieston Crane, Clyde Arc and rowing: Gillfoto, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Glasgow_City_-_Finnieston_Crane_-_20240518042953.jpg
 - Finnieston Crane, Armadillo and the Hydro: Rosser1954, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:The_Finnieston_Clydeport_Crane_and_the_Clyde,_Glasgow.jpg
-- Café Gandolfi, Albion Street: Kirsty S. Ross, CC BY 4.0. https://commons.wikimedia.org/wiki/File:Cafe_Gandolfi,_64_Albion_Street,_Glasgow.jpg
+- Café Gandolfi, Albion Street (kept in `assets/img/places/cafe-gandolfi.webp`, no longer shown on the Food & Hospitality card): Kirsty S. Ross, CC BY 4.0. https://commons.wikimedia.org/wiki/File:Cafe_Gandolfi,_64_Albion_Street,_Glasgow.jpg
 - Once Upon a Tart, King Street: Barbara Carr, CC BY-SA 2.0. https://commons.wikimedia.org/wiki/File:%22Once_upon_a_Tart%22,_45_King_Street_-_geograph.org.uk_-_3666273.jpg
 - Sarti, Wellington Street and West George Street: Ralf Roletschek, GFDL 1.2. https://commons.wikimedia.org/wiki/File:16-11-16-Glasgow_street_scene-RR2_7270.jpg
 - La Bonne Auberge: Ralf Roletschek, GFDL 1.2. https://commons.wikimedia.org/wiki/File:16-11-16-Glasgow_street_scene-RR2_7286.jpg
