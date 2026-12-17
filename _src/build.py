@@ -309,7 +309,15 @@ hold_body = f'''
 '''
 
 # ---------------- PARTNERS ----------------
-COUNTS = [('scale',5,'Law firms','Leases, TUPE and licensing'),('calc',2,'Accounting firms','Tax, accounts and audit'),('bank',3,'Finance providers','Acquisition and working capital'),('stetho',6,'Healthcare professionals','Care-sector compliance'),('wrench',20,'Industry specialists','Operations, systems, logistics'),('compass',5,'Consultants','Strategy and turnaround')]
+# icon, number, title, line, image under assets/img/, badge tone
+COUNTS = [
+ ('scale',5,'Law firms','Leases, TUPE and licensing','partners/law.webp','law'),
+ ('calc',2,'Accounting firms','Tax, accounts and audit','partners/accounting.webp','accounts'),
+ ('bank',3,'Finance providers','Acquisition and working capital','partners/finance.webp','finance'),
+ ('stetho',6,'Healthcare professionals','Care-sector compliance','sectors/healthcare.webp','care'),
+ ('wrench',20,'Industry specialists','Operations, systems, logistics','sectors/logistics.webp','ops'),
+ ('compass',5,'Consultants','Strategy and turnaround','boardroom.webp','consult'),
+]
 
 # How SAAR and its portfolio companies PAY partners (partners never pay SAAR). Source: Strategic Partnership Prospectus, section 5.
 WAYS = [
@@ -373,7 +381,7 @@ part_body = f'''
 
 <section class="sec"><div class="wrap">
 <div class="sec-head c"><p class="eyebrow">The network</p><h2>Who is <em>on the bench</em></h2></div>
-<div class="counts">{''.join(f'<article class="card count reveal"><span class="icb">{ic(i)}</span><div class="k" data-count="{n}">{n}</div><div class="l">{t}</div><p>{p}</p></article>' for i,n,t,p in COUNTS)}</div>
+<div class="counts">{''.join(f'<article class="card count reveal c-{tone}"><div class="count-photo"><img src="assets/img/{img}" alt=""></div><div class="count-body"><span class="icb">{ic(i)}</span><div class="k" data-count="{n}">{n}</div><div class="l">{t}</div><p>{p}</p></div></article>' for i,n,t,p,img,tone in COUNTS)}</div>
 <p class="total">{ic("users")}<b data-count="41">41</b> partners across six disciplines</p>
 </div></section>
 

@@ -36,3 +36,7 @@ python3 -m http.server 8000
   - Transportation: Unsplash `photo-1494515843206-f3117d3f51b7` (Unsplash License).
   - Trading and shipping: Pexels photo 262353 (Pexels License). https://www.pexels.com/photo/262353/
   - E-commerce: Unsplash `photo-1563013544-824ae1b704d3` (Unsplash License).
+- Partner bench photographs. Healthcare reuses `sectors/healthcare.webp`, industry specialists reuse `sectors/logistics.webp`, and consultants reuse `boardroom.webp`. The other three are free-licence stock, optimised to WebP. Unsplash License allows commercial use; attribution is not required.
+  - Law firms: Unsplash `photo-1589829545856-d10d557cf95f` (Unsplash License).
+  - Accounting firms: Unsplash `photo-1460925895917-afdab827c52f` (Unsplash License).
+  - Finance providers: Unsplash `photo-1486406146926-c627a92ad1ab` (Unsplash License).
