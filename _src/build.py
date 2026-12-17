@@ -145,20 +145,21 @@ def img(name, alt, eager=False, cls=''):
 def mesh(): return '<div class="mesh" aria-hidden="true"><span class="b1"></span><span class="b2"></span><span class="b3"></span></div>'
 
 def band(title, text, href, label):
-    return f'''<section class="sec" style="padding-top:0"><div class="wrap"><div class="band reveal"><span class="icb">{ic("handshake")}</span><div><h2 style="font-size:clamp(1.6rem,2.6vw,2.2rem)">{title}</h2><p>{text}</p></div><a class="btn" href="{href}">{label} {ic("arrow","ic ic-sm")}</a></div></div></section>'''
+    return f'''<section class="sec" style="padding-top:0"><div class="wrap"><div class="band reveal"><span class="icb b-navy">{ic("handshake")}</span><div><h2 style="font-size:clamp(1.6rem,2.6vw,2.2rem)">{title}</h2><p>{text}</p></div><a class="btn" href="{href}">{label} {ic("arrow","ic ic-sm")}</a></div></div></section>'''
 
 # ---------------- HOME ----------------
+# icon, title, lines, image (under assets/img/), icon tone
 SECTORS = [
- ('store','Food &amp; Hospitality',['Convenience stores (Morrisons Daily franchise)','Bakery and café','Wraps and quick-service food','Food manufacturing']),
- ('heart','Healthcare &amp; Care',['Care homes and home care','Healthcare staffing','Clinics and pharmacy-adjacent services']),
- ('home','Property &amp; Lettings',['Commercial and retail property','Residential lettings','Lease-to-own structures']),
- ('truck','Logistics &amp; Q-Commerce',['Last-mile and rapid delivery','Dark-store fulfilment','Group distribution']),
- ('brief','Professional Services',['Lease negotiation','Deal finance','Due diligence']),
- ('factory','Manufacturing',['Food','Cardboard and paper','Toilet tissue rolls']),
- ('bus','Transportation',['Passenger and goods transport','Fleet operations']),
- ('ship','Trading &amp; Shipping',['Import and export trading','Freight and shipping services']),
- ('bag','Retail Stores',['High-street and neighbourhood retail','Franchise formats']),
- ('cart','E-commerce / Online Selling',['Online retail brands','Marketplace selling']),
+ ('store','Food &amp; Hospitality',['Branded convenience stores','Bakery and café','Wraps and quick-service food','Food manufacturing'],'kitchen.webp','food'),
+ ('heart','Healthcare &amp; Care',['Care homes and home care','Healthcare staffing','Clinics and pharmacy-adjacent services'],'sectors/healthcare.webp','care'),
+ ('home','Property &amp; Lettings',['Commercial and retail property','Residential lettings','Lease-to-own structures'],'sectors/property.webp','property'),
+ ('truck','Logistics &amp; Q-Commerce',['Last-mile and rapid delivery','Dark-store fulfilment','Group distribution'],'sectors/logistics.webp','logistics'),
+ ('brief','Professional Services',['Lease negotiation','Deal finance','Due diligence'],'boardroom.webp','pro'),
+ ('factory','Manufacturing',['Food','Cardboard and paper','Toilet tissue rolls'],'sectors/manufacturing.webp','mfg'),
+ ('bus','Transportation',['Passenger and goods transport','Fleet operations'],'sectors/transport.webp','transport'),
+ ('ship','Trading &amp; Shipping',['Import and export trading','Freight and shipping services'],'sectors/shipping.webp','ship'),
+ ('bag','Retail Stores',['High-street and neighbourhood retail','Franchise formats'],'store.webp','retail'),
+ ('cart','E-commerce / Online Selling',['Online retail brands','Marketplace selling'],'sectors/ecommerce.webp','ecom'),
 ]
 def metric(key, label, sub_attr, icon, feature=False, sub=''):
     return f'''<div class="metric{' feature' if feature else ''}">{ic(icon)}<div class="k" data-m="{key}">0</div><div class="l"{' data-vlabel' if key=='valuation' else ''}>{label}</div><div class="s"{(' data-n="'+sub_attr+'"') if sub_attr else ''}>{sub}</div></div>'''
@@ -171,7 +172,7 @@ home_body = f'''
 <h1 class="anim d1">We build. We hold. <em>We grow.</em></h1>
 <p class="lede anim d2">A Glasgow holding company that acquires, operates and grows UK businesses, from convenience retail to e-commerce.</p>
 <div class="cta-row anim d3"><a class="btn" href="pathways.html">Explore our pathways {ic("arrow","ic ic-sm")}</a><a class="btn btn-ghost" href="enquiry.html">Make an enquiry</a></div>
-<div class="chips anim d4"><span class="chip">{ic("search")}Acquire</span><span class="chip">{ic("cpu")}Operate</span><span class="chip">{ic("trend")}Grow</span><span class="chip">{ic("pin")}Glasgow, UK</span></div>
+<div class="chips anim d4"><span class="chip" tabindex="0">{ic("search")}Acquire</span><span class="chip" tabindex="0">{ic("cpu")}Operate</span><span class="chip" tabindex="0">{ic("trend")}Grow</span><span class="chip" tabindex="0">{ic("pin")}Glasgow, UK</span></div>
 </div></section>
 
 <section class="sec" id="achievements"><div class="wrap">
@@ -201,7 +202,7 @@ home_body = f'''
 <section class="sec sec-tint"><div class="wrap">
 <div class="sec-head"><p class="eyebrow">Sectors</p><h2>Where we <em>build value</em></h2><p class="muted">Ten sectors we acquire into, operate in or support through our partner network.</p></div>
 <div class="grid g5">
-{''.join(f'<article class="card sector reveal"><span class="icb">{ic(i)}</span><h3>{t}</h3><ul class="mini">{"".join("<li>"+x+"</li>" for x in l)}</ul></article>' for i,t,l in SECTORS)}
+{''.join(f'<article class="card sector reveal s-{tone}"><div class="sector-photo"><img src="assets/img/{img}" alt=""></div><div class="sector-body"><span class="icb tone-{tone}">{ic(i)}</span><h3>{t}</h3><ul class="mini">{"".join("<li>"+x+"</li>" for x in l)}</ul></div></article>' for i,t,l,img,tone in SECTORS)}
 </div></div></section>
 
 <section class="sec"><div class="wrap">
@@ -224,8 +225,8 @@ path_body = f'''
 <p class="eyebrow anim">Value pathways</p><h1 class="anim d1">Two ways we <em>create value</em></h1>
 <p class="lede anim d2">Keep your business and let us run it, or sell it to us cleanly. Pick the route that fits you.</p>
 <div class="chooser anim d3">
-<button class="choice" aria-pressed="false" data-href="#operational" data-answer="<b>Operational Management</b> fits you: you keep ownership and we take over the running."><span class="icb">{ic("key")}</span><div><b>I want to keep my business</b><span>but I need help running it, or I want to step back.</span></div></button>
-<button class="choice" aria-pressed="false" data-href="#acquisitions" data-answer="<b>Strategic Acquisitions</b> fits you: a full buyout with a clear timeline."><span class="icb">{ic("handshake")}</span><div><b>I want to sell my business</b><span>and hand it to a buyer who will grow it.</span></div></button>
+<button class="choice" aria-pressed="false" data-href="#operational" data-answer="<b>Operational Management</b> fits you: you keep ownership and we take over the running."><span class="icb b-navy">{ic("key")}</span><div><b>I want to keep my business</b><span>but I need help running it, or I want to step back.</span></div></button>
+<button class="choice" aria-pressed="false" data-href="#acquisitions" data-answer="<b>Strategic Acquisitions</b> fits you: a full buyout with a clear timeline."><span class="icb b-red">{ic("handshake")}</span><div><b>I want to sell my business</b><span>and hand it to a buyer who will grow it.</span></div></button>
 </div>
 <div class="answer" id="answer" hidden><p></p><a class="link-arrow" href="#">Show me {ic("arrow","ic ic-sm")}</a></div>
 </div></section>
@@ -237,9 +238,9 @@ path_body = f'''
 <figure class="photo reveal" style="aspect-ratio:4/3">{img('store','Convenience store run by SAAR')}<figcaption>You own it. We run it.</figcaption></figure></div>
 <ol class="flow">{''.join(f'<li><div class="node">{ic(i)}</div><div><h4>{t}</h4><p>{p}</p></div></li>' for i,t,p in OP_FLOW)}</ol>
 <div class="facts">
-<div class="fact reveal"><span class="icb">{ic("pie")}</span><div><b>Fee + performance share</b><span>We earn more only when you do.</span></div></div>
-<div class="fact reveal"><span class="icb">{ic("shield")}</span><div><b>Minimal or no equity</b><span>Ownership stays with you.</span></div></div>
-<div class="fact reveal"><span class="icb">{ic("clock")}</span><div><b>12 to 36 months</b><span>Typical term, rolling.</span></div></div>
+<div class="fact reveal"><span class="icb b-amber">{ic("pie")}</span><div><b>Fee + performance share</b><span>We earn more only when you do.</span></div></div>
+<div class="fact reveal"><span class="icb b-green">{ic("shield")}</span><div><b>Minimal or no equity</b><span>Ownership stays with you.</span></div></div>
+<div class="fact reveal"><span class="icb b-indigo">{ic("clock")}</span><div><b>12 to 36 months</b><span>Typical term, rolling.</span></div></div>
 </div>
 <div class="cta-row"><a class="btn" href="enquiry.html?purpose=Operational%20Management">Talk about management {ic("arrow","ic ic-sm")}</a></div>
 </div></section>
@@ -300,31 +301,39 @@ hold_body = f'''
 <section class="sec" id="pipeline"><div class="wrap">
 <div class="sec-head"><p class="eyebrow">Future pipeline</p><h2>What comes <em>next</em></h2></div>
 <div class="grid g3">
-<article class="card pipe reveal"><span class="icb">{ic("truck")}</span><span class="badge">Pipeline</span><h3>SAAR Deliveries</h3><p>Rapid local delivery from our stores.</p></article>
-<article class="card pipe reveal"><span class="icb">{ic("box")}</span><span class="badge">Pipeline</span><h3>SAAR Logistics</h3><p>Group distribution and wholesale buying.</p></article>
-<article class="card pipe reveal"><span class="icb">{ic("factory")}</span><span class="badge">Pipeline</span><h3>SAAR Manufacturing</h3><p>Food, cardboard, paper and tissue production.</p></article>
+<article class="card pipe reveal"><span class="icb b-amber">{ic("truck")}</span><span class="badge">Pipeline</span><h3>SAAR Deliveries</h3><p>Rapid local delivery from our stores.</p></article>
+<article class="card pipe reveal"><span class="icb b-blue">{ic("box")}</span><span class="badge">Pipeline</span><h3>SAAR Logistics</h3><p>Group distribution and wholesale buying.</p></article>
+<article class="card pipe reveal"><span class="icb b-rust">{ic("factory")}</span><span class="badge">Pipeline</span><h3>SAAR Manufacturing</h3><p>Food, cardboard, paper and tissue production.</p></article>
 </div></div></section>
 {band('Want to join the portfolio?','Whether you are selling, partnering or investing, start with a short enquiry.','enquiry.html','Start an enquiry')}
 '''
 
 # ---------------- PARTNERS ----------------
-COUNTS = [('scale',5,'Law firms','Leases, TUPE and licensing'),('calc',2,'Accounting firms','Tax, accounts and audit'),('bank',3,'Finance providers','Acquisition and working capital'),('stetho',6,'Healthcare professionals','Care-sector compliance'),('wrench',20,'Industry specialists','Operations, systems, logistics'),('compass',5,'Consultants','Strategy and turnaround')]
+# icon, number, title, service points, image under assets/img/, badge tone
+COUNTS = [
+ ('scale',5,'Law firms',['Commercial leases','TUPE and employment','Licensing','Buying and selling a business','Due diligence'],'partners/law.webp','law'),
+ ('calc',2,'Accounting firms',['Tax','Accounts','Audit','Payroll','Business advisory'],'partners/accounting.webp','accounts'),
+ ('bank',3,'Finance providers',['Acquisition finance','Working capital','Asset finance','Invoice finance','Commercial mortgages'],'partners/finance.webp','finance'),
+ ('stetho',6,'Healthcare professionals',['Care-sector compliance','Care specialists','Clinical consultants','Healthcare acquisitions'],'sectors/healthcare.webp','care'),
+ ('wrench',20,'Industry specialists',['Operations','Systems','Logistics','Hospitality and food service','Manufacturing and transport'],'sectors/logistics.webp','ops'),
+ ('compass',5,'Consultants',['Strategy','Turnaround','M&amp;A advice','Business sales and valuation'],'boardroom.webp','consult'),
+]
 
 # How SAAR and its portfolio companies PAY partners (partners never pay SAAR). Source: Strategic Partnership Prospectus, section 5.
 WAYS = [
- dict(key='assignment', n='01', icon='file', model='Model A', title='Per assignment',
+ dict(key='assignment', n='01', icon='file', tone='b-navy', model='Model A', title='Per assignment',
   card='We pay for each defined piece of work: audits, diligence sprints and contract work, at your standard rates.',
   lead='SAAR or one of our portfolio companies pays you for each specific task or project. It suits specialists who prefer a defined scope: you agree the work and your fee up front, and there is no ongoing commitment on either side.',
   points=['Single, defined engagements','Paid at your standard rates','No ongoing commitment','Ideal for specialist advisory'],
   facts=[('Revenue','Variable'),('Commitment','None'),('Deal access','Standard')],
   eg='Audits, diligence sprints and contract work.'),
- dict(key='retainer', n='02', icon='clock', model='Model B', title='Monthly retainer',
+ dict(key='retainer', n='02', icon='clock', tone='b-teal', model='Model B', title='Monthly retainer',
   card='A fixed monthly fee from us for standing support across the portfolio, with priority response.',
   lead='We pay you a fixed monthly fee for ongoing support across our portfolio companies. It gives you predictable income and priority access to new deals, and gives us a dependable specialist on call.',
   points=['Predictable monthly revenue','Priority access to new deals','Bundled service packages','Long-term relationship'],
   facts=[('Revenue','Fixed'),('Commitment','Defined term'),('Deal access','Priority')],
   eg='Annual accounts, compliance reviews and legal updates for portfolio companies.'),
- dict(key='equity', n='03', icon='pie', model='Model C', title='Profit share / equity',
+ dict(key='equity', n='03', icon='pie', tone='b-amber', model='Model C', title='Profit share / equity',
   card='A share in the upside when you are embedded in a long-term programme, alongside your fees.',
   lead='You take a stake in a portfolio company you support, so your reward grows with the business. It usually sits alongside your professional fees. Each arrangement is agreed individually after full due diligence, and any co-investment is optional, specific to one deal and never a charge for joining.',
   points=['Equity participation','Profit share arrangements','Capital appreciation potential','Strategic partner status'],
@@ -333,7 +342,7 @@ WAYS = [
 ]
 def way_card(w):
     return (f'<button type="button" class="card way reveal" data-way="{w["key"]}" aria-haspopup="dialog" aria-controls="way-{w["key"]}">'
-            f'<span class="n">{w["n"]}</span><span class="icb">{ic(w["icon"])}</span><h3>{w["title"]}</h3><p>{w["card"]}</p>'
+            f'<span class="n">{w["n"]}</span><span class="icb {w["tone"]}">{ic(w["icon"])}</span><h3>{w["title"]}</h3><p>{w["card"]}</p>'
             f'<span class="link-arrow">What this means {ic("arrow","ic ic-sm")}</span></button>')
 def way_dialog(w):
     pts = ''.join(f'<li>{ic("check","ic ic-sm")}<span>{p}</span></li>' for p in w['points'])
@@ -342,7 +351,7 @@ def way_dialog(w):
     return (f'<dialog class="wdlg" id="way-{k}" aria-labelledby="way-{k}-t" aria-describedby="way-{k}-d">'
             f'<div class="wd-card">'
             f'<button class="wd-x" type="button" data-close aria-label="Close">{ic("x","ic ic-sm")}</button>'
-            f'<div class="wd-head"><span class="icb">{ic(w["icon"])}</span><div><p class="eyebrow">{w["model"]} · how we pay you</p><h3 id="way-{k}-t">{w["title"]}</h3></div></div>'
+            f'<div class="wd-head"><span class="icb {w["tone"]}">{ic(w["icon"])}</span><div><p class="eyebrow">{w["model"]} · how we pay you</p><h3 id="way-{k}-t">{w["title"]}</h3></div></div>'
             f'<p class="wd-lead" id="way-{k}-d">{w["lead"]}</p>'
             f'<ul class="wd-list">{pts}</ul>'
             f'<dl class="wd-facts">{facts}</dl>'
@@ -351,18 +360,18 @@ def way_dialog(w):
             f'</div></dialog>')
 
 # "Why partner with SAAR Holdings?" comparison, from the prospectus (section 3).
-VS = [('tag','Expensive marketing costs','Zero marketing spend required'),
-      ('target','Unpredictable lead quality','Vetted, real businesses'),
-      ('link','One-off project work','Long-term relationships'),
-      ('shield','Chasing invoices','Reliable payment'),
-      ('pie','No investment access','Exclusive co-investment')]
+VS = [('tag','Expensive marketing costs','Zero marketing spend required','b-red'),
+      ('target','Unpredictable lead quality','Vetted, real businesses','b-blue'),
+      ('link','One-off project work','Long-term relationships','b-green'),
+      ('shield','Chasing invoices','Reliable payment','b-amber'),
+      ('pie','No investment access','Exclusive co-investment','b-violet')]
 OKSVG = '<svg class="vs-ok" viewBox="0 0 24 24" aria-hidden="true"><circle class="vs-ring" cx="12" cy="12" r="11"/><path class="vs-tick" pathLength="1" d="M7 12.5l3.3 3.3L17 9"/></svg>'
 NOSVG = '<svg class="vs-no" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7"/></svg>'
 vs_rows = ''.join(
   f'<li class="vs-row" style="--i:{i}"><div class="vs-old">{NOSVG}<span class="vs-tag">Traditional</span><span class="vs-t"><span class="sr">Traditional: </span>{a}</span></div>'
   f'<div class="vs-mid" aria-hidden="true">{ic("arrow","ic ic-sm")}</div>'
-  f'<div class="vs-new"><span class="icb">{ic(ic_)}</span>{OKSVG}<span class="vs-tag">With SAAR</span><span class="vs-t"><span class="sr">With SAAR: </span>{b}</span></div></li>'
-  for i,(ic_,a,b) in enumerate(VS))
+  f'<div class="vs-new"><span class="icb {tone}">{ic(ic_)}</span>{OKSVG}<span class="vs-tag">With SAAR</span><span class="vs-t"><span class="sr">With SAAR: </span>{b}</span></div></li>'
+  for i,(ic_,a,b,tone) in enumerate(VS))
 
 part_body = f'''
 <section class="phero">{mesh()}<div class="wrap split">
@@ -372,7 +381,7 @@ part_body = f'''
 
 <section class="sec"><div class="wrap">
 <div class="sec-head c"><p class="eyebrow">The network</p><h2>Who is <em>on the bench</em></h2></div>
-<div class="counts">{''.join(f'<article class="card count reveal"><span class="icb">{ic(i)}</span><div class="k" data-count="{n}">{n}</div><div class="l">{t}</div><p>{p}</p></article>' for i,n,t,p in COUNTS)}</div>
+<div class="counts">{''.join(f'<article class="card count reveal c-{tone}"><div class="count-photo"><img src="assets/img/{img}" alt=""></div><div class="count-body"><span class="icb">{ic(i)}</span><div class="k" data-count="{n}">{n}</div><h3>{t}</h3><ul class="mini">{"".join("<li>"+x+"</li>" for x in pts)}</ul></div></article>' for i,n,t,pts,img,tone in COUNTS)}</div>
 <p class="total">{ic("users")}<b data-count="41">41</b> partners across six disciplines</p>
 </div></section>
 
@@ -384,9 +393,9 @@ part_body = f'''
 <ul class="vs-rows">{vs_rows}</ul>
 </div>
 <div class="grid g3 why-trio">
-<article class="card reveal"><span class="icb">{ic("trend")}</span><h3>Steady live deal flow</h3><p>A steady flow of live acquisitions and turnarounds that need expert support.</p></article>
-<article class="card reveal"><span class="icb">{ic("check")}</span><h3>Clear scopes, prompt decisions</h3><p>You know what is needed, who decides and when, so work starts without delay.</p></article>
-<article class="card reveal"><span class="icb">{ic("handshake")}</span><h3>Long-term relationships</h3><p>Portfolio companies need ongoing support, which turns one project into recurring work.</p></article>
+<article class="card reveal"><span class="icb b-red">{ic("trend")}</span><h3>Steady live deal flow</h3><p>A steady flow of live acquisitions and turnarounds that need expert support.</p></article>
+<article class="card reveal"><span class="icb b-green">{ic("check")}</span><h3>Clear scopes, prompt decisions</h3><p>You know what is needed, who decides and when, so work starts without delay.</p></article>
+<article class="card reveal"><span class="icb b-indigo">{ic("handshake")}</span><h3>Long-term relationships</h3><p>Portfolio companies need ongoing support, which turns one project into recurring work.</p></article>
 </div>
 <div class="cta-row" style="justify-content:center"><a class="btn" href="enquiry.html?purpose=Partnership">Become a partner {ic("arrow","ic ic-sm")}</a></div>
 </div></section>
@@ -450,7 +459,7 @@ enq_body = f'''
 <form id="enquiry" novalidate>
 <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
 <div data-step="1"><h3 style="margin-bottom:14px">Which company is your enquiry for?</h3>
-<div class="tiles">{''.join(f'<label class="tile"><input type="radio" name="company" value="{n}"{" checked" if i==0 else ""}><span class="in"><span class="icb" style="width:42px;height:42px">{ic(["building","store","cart"][i])}</span><b>{n}</b><span>{d}</span></span></label>' for i,(n,d) in enumerate(COMP))}</div>
+<div class="tiles">{''.join(f'<label class="tile"><input type="radio" name="company" value="{n}"{" checked" if i==0 else ""}><span class="in"><span class="icb {["b-navy","b-red","b-violet"][i]}" style="width:42px;height:42px">{ic(["building","store","cart"][i])}</span><b>{n}</b><span>{d}</span></span></label>' for i,(n,d) in enumerate(COMP))}</div>
 <p class="err" id="e-company" style="color:#A33A2B;font-size:.82rem;margin-top:8px"></p>
 <div class="step-actions"><span></span><button type="button" class="btn" data-go="2">Continue {ic("arrow","ic ic-sm")}</button></div></div>
 <div data-step="2" hidden><h3 style="margin-bottom:14px">Your details</h3>
