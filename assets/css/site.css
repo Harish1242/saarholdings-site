@@ -584,3 +584,8 @@ html.wd-lock{overflow:hidden}
 
 /* partner page round 2 (13 Dec 2026): note on one line at desktop widths */
 @media (min-width:900px){.way-note{max-width:none;white-space:nowrap;font-size:.95rem}}
+
+/* holdings photos, 19 Dec 2026: Heathhall exterior (16:9) shown uncropped; Morning Crumbs uses one brand photo */
+.hold.hold-shop .photo{aspect-ratio:16/9}
+.gal.gal-single{grid-template-columns:1fr;grid-template-rows:1fr}
+@media (max-width:900px){.gal.gal-single .photo:first-child{grid-column:auto}}

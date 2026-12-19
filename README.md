@@ -27,7 +27,7 @@ python3 -m http.server 8000
 
 ## Credits
 - Hero video: "Scenic Drone Flight Over Glasgow's River Clyde" by Ben Summers on Pexels (Pexels License).
-- Homepage, pathways and partner photographs of Glasgow are real photographs from Wikimedia Commons, credited below. On Holdings, Wrap Republic and Morning Crumbs use SAAR's own brand images, SAAR Intelligence uses `assets/img/saar-intelligence.jpg`, and SAAR Convenience Store Ltd uses `assets/img/saar-groceries-shopfront.jpg`. The Food &amp; Hospitality sector card uses `assets/img/sector-food-hospitality.jpg`. DENPAD illustration: original SVG.
+- Homepage, pathways and partner photographs of Glasgow are real photographs from Wikimedia Commons, credited below. On Holdings, Wrap Republic and Morning Crumbs use SAAR's own brand images, SAAR Intelligence uses `assets/img/saar-intelligence.jpg`, and SAAR Convenience Store Ltd uses `assets/img/saar-groceries-heathhall-exterior.jpg`. The Food &amp; Hospitality sector card uses `assets/img/sector-food-hospitality.jpg`. DENPAD illustration: original SVG.
 - Buchanan Street shopping (day): "A Glasgow Monday (5)" by Daniel, CC BY 2.0. https://commons.wikimedia.org/wiki/File:A_Glasgow_Monday_(5)_(37855041382).jpg
 - Buchanan Galleries and the Royal Concert Hall: "A Glasgow Monday (15)" by Daniel, CC BY 2.0. https://commons.wikimedia.org/wiki/File:A_Glasgow_Monday_(15)_(37165957443).jpg
 - Buchanan Street at dusk: Ralf Roletschek, GFDL 1.2. https://commons.wikimedia.org/wiki/File:16-11-15-Stra%C3%9Fenszene_Glasgow-RR2_7200.jpg

@@ -112,7 +112,7 @@ def page(fname, title, desc, body, extra_head=''):
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=14">
+<link rel="stylesheet" href="assets/css/site.css?v=15">
 {extra_head}</head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -292,7 +292,7 @@ hold_body = f'''
 <section class="sec" id="active"><div class="wrap">
 <div class="sec-head"><p class="eyebrow">Active companies</p><h2>Trading <em>today</em></h2></div>
 <div class="grid g2">
-<article class="card hold hold-shop reveal"><div class="photo"><img src="assets/img/saar-groceries-shopfront.jpg" alt="SAAR Groceries shopfront" loading="lazy" decoding="async"></div><div class="body"><span class="badge live">Active</span><h3>SAAR Convenience Store Ltd</h3><p>UK convenience retail under the Morrisons Daily franchise: groceries, fresh and chilled food, bakery, household essentials and everyday services for local communities.</p><div class="meta"><span>Subsidiary</span><span>Convenience retail</span><span>Company no. SC890711</span></div></div></article>
+<article class="card hold hold-shop reveal"><div class="photo"><img src="assets/img/saar-groceries-heathhall-exterior.jpg" alt="SAAR Groceries storefront at Heathhall, Dumfries, with the Morning Crumbs window decal" loading="lazy" decoding="async"></div><div class="body"><span class="badge live">Active</span><h3>SAAR Convenience Store Ltd</h3><p>UK convenience retail under the Morrisons Daily franchise: groceries, fresh and chilled food, bakery, household essentials and everyday services for local communities.</p><div class="meta"><span>Subsidiary</span><span>Convenience retail</span><span>Company no. SC890711</span></div></div></article>
 <article class="card hold reveal"><div class="photo"><img src="assets/img/ecommerce.svg" alt="Illustration of an online store with parcels ready to ship" loading="lazy"></div><div class="body"><span class="badge live">Active</span><h3>DENPAD Ltd</h3><p>A UK e-commerce and online retail business. SAAR is a minority shareholder and works alongside its directors on growth, range and operations.</p><div class="meta"><span>Portfolio company</span><span>E-commerce</span><span>Minority stake</span></div></div></article>
 </div></div></section>
 
@@ -315,7 +315,7 @@ hold_body = f'''
 </div><div class="swatches"><span class="sw"><i style="background:#C8321E"></i>Fire red</span><span class="sw"><i style="background:#F2B233"></i>Saffron</span><span class="sw"><i style="background:#1E2433"></i>Charcoal</span></div></div>
 </div>
 <div class="proj rev reveal">
-<div class="gal"><figure class="photo">{img('mc-brand','Morning Crumbs branded packaging and coffee')}</figure><figure class="photo">{img('mc-menu','Morning Crumbs pink menu card')}</figure><figure class="photo">{img('mc-street','Morning Crumbs takeaway coffee')}</figure></div>
+<div class="gal gal-single"><figure class="photo"><img src="assets/img/mc-packaging-fox.webp" alt="Morning Crumbs branded coffee cups, pastry bag and box of croissants and cinnamon buns" loading="lazy" decoding="async"></figure></div>
 <div><span class="badge">Concept stage</span><h2 style="margin-top:12px">Morning Crumbs</h2><p class="muted">An artisan buns-and-coffee concept for morning commuters, with its own illustrated mascot, loyalty card and takeaway packaging.</p>
 <div class="lines">
 <div class="line">{ic("coffee")}<div><b>Coffee &amp; buns</b><span>Fresh bakes and speciality coffee to go.</span></div></div>
