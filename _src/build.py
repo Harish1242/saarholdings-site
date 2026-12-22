@@ -85,6 +85,7 @@ def login_nav():
             f'<div class="login-panel" id="login-menu" role="menu" aria-labelledby="login-btn">{items}</div></div>')
 
 NAV = [('index.html','Home'),('pathways.html','Sell Your Business'),('holdings.html','Our Companies'),('partners.html','Partner Network'),('board.html','Board &amp; Leadership'),('board.html','Team'),('enquiry.html','Contact')]
+HEADER_NAV = [('index.html','Home'),('pathways.html','Value Pathways'),('holdings.html','Holdings'),('partners.html','Partner Network'),('board.html','Board &amp; Leadership')]
 PARTNER_ENQ = 'enquiry.html?source=partner&amp;purpose=Partnership'
 
 def page(fname, title, desc, body, extra_head=''):
@@ -97,7 +98,7 @@ def page(fname, title, desc, body, extra_head=''):
             cur = ' aria-current="page"'
             seen_cur = True
         return f'<a href="{h}"{cur}>{t}</a>'
-    links = ''.join(nav_link(h, t) for h, t in NAV)
+    links = ''.join(nav_link(h, t) for h, t in HEADER_NAV)
     enq_cur = ' aria-current="page"' if fname=='enquiry.html' else ''
     foot_nav = ''.join(f'<li><a href="{h}">{t}</a></li>' for h,t in NAV+[('enquiry.html','Enquiry'),('privacy.html','Privacy Notice')])
     return f'''<!doctype html>
