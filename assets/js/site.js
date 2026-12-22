@@ -8,7 +8,7 @@
   /* login dropdown */
   var login=d.querySelector('.login'), lbtn=d.getElementById('login-btn'), lpanel=d.getElementById('login-menu');
   if(login&&lbtn&&lpanel){
-    var hoverT=null, mq=window.matchMedia('(max-width:1060px)');
+    var hoverT=null, mq=window.matchMedia('(max-width:1240px)');
     function isMobile(){return mq.matches}
     function openLogin(){if(isMobile())return;clearTimeout(hoverT);login.classList.add('open');lbtn.setAttribute('aria-expanded','true')}
     function closeLogin(){clearTimeout(hoverT);login.classList.remove('open');lbtn.setAttribute('aria-expanded','false')}
@@ -168,9 +168,34 @@
   if(form){
     var step=1,steps=form.querySelectorAll('[data-step]'),prog=d.querySelectorAll('.progress li');
     var q=new URLSearchParams(location.search);
+    var purposeQ=(q.get('purpose')||'').trim();
+    var sourceQ=(q.get('source')||'').trim().toLowerCase();
+    var partnerArrival=sourceQ==='partner'||/^partnership$/i.test(purposeQ);
     var picked=q.get('organisation')||q.get('company');
-    if(picked){var c=form.querySelector('input[name=organisation][value="'+picked+'"]');if(c)c.checked=true}
-    if(q.get('purpose')){var s=form.querySelector('#purpose');if(s)s.value=q.get('purpose')}
+    if(partnerArrival){
+      var hold=form.querySelector('input[name=organisation][value="SAAR Holdings Ltd"]');
+      if(hold)hold.checked=true;
+    }else if(picked){var c=form.querySelector('input[name=organisation][value="'+picked+'"]');if(c)c.checked=true}
+    var purposeEl=form.querySelector('#purpose');
+    if(partnerArrival&&purposeEl)purposeEl.value='Partnership';
+    else if(purposeQ&&purposeEl){
+      var match=[].slice.call(purposeEl.options).filter(function(o){return o.value.toLowerCase()===purposeQ.toLowerCase()||o.text.toLowerCase()===purposeQ.toLowerCase()})[0];
+      purposeEl.value=match?match.value:purposeQ;
+    }
+    var msg=form.querySelector('#message'), hint=d.getElementById('msg-hint');
+    var defaultPh='Tell us briefly about your business, deal or idea.';
+    function promptFor(p){
+      if(/partnership/i.test(p))return 'Helpful to include: trade/profession, area covered, capacity, accreditations.';
+      if(/sell my business|strategic acquisition|operational management/i.test(p))return 'Helpful to include: sector, location, turnover range, timescale.';
+      return '';
+    }
+    function syncPrompt(){
+      var p=purposeEl?purposeEl.value:'', t=promptFor(p);
+      if(msg)msg.placeholder=defaultPh;
+      if(hint){hint.hidden=!t;hint.textContent=t}
+    }
+    if(purposeEl)purposeEl.addEventListener('change',syncPrompt);
+    syncPrompt();
     function show(n, scroll){step=n;steps.forEach(function(s){s.hidden=+s.dataset.step!==n});prog.forEach(function(p,i){p.classList.toggle('on',i<n)});
       if(scroll===false)return;
       var top=form.getBoundingClientRect().top+scrollY-110;if(scrollY>top)scrollTo({top:top,behavior:'smooth'});}
@@ -212,7 +237,7 @@
         box.hidden=false;box.innerHTML=html;sub.disabled=false;sub.textContent='Submit enquiry';
       });
     });
-    show(1,false);
+    show(partnerArrival?2:1,false);
   }
   var y=d.getElementById('yr');if(y)y.textContent=new Date().getFullYear();
 })();
