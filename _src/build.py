@@ -84,13 +84,22 @@ def login_nav():
             f'<button class="btn-login" type="button" id="login-btn" aria-expanded="false" aria-haspopup="menu" aria-controls="login-menu">Login {ic("chev","ic chev")}</button>'
             f'<div class="login-panel" id="login-menu" role="menu" aria-labelledby="login-btn">{items}</div></div>')
 
-NAV = [('index.html','Home'),('pathways.html','Value Pathways'),('holdings.html','Holdings'),('partners.html','Partner Network'),('board.html','Board &amp; Leadership')]
+NAV = [('index.html','Home'),('pathways.html','Sell Your Business'),('holdings.html','Our Companies'),('partners.html','Partner Network'),('board.html','Board &amp; Leadership'),('board.html','Team'),('enquiry.html','Contact')]
+PARTNER_ENQ = 'enquiry.html?source=partner&amp;purpose=Partnership'
 
 def page(fname, title, desc, body, extra_head=''):
     url = SITE + '/' + ('' if fname=='index.html' else fname)
-    links = ''.join(f'<a href="{h}"{" aria-current=\"page\"" if h==fname else ""}>{t}</a>' for h,t in NAV)
+    seen_cur = False
+    def nav_link(h, t):
+        nonlocal seen_cur
+        cur = ''
+        if h == fname and not seen_cur:
+            cur = ' aria-current="page"'
+            seen_cur = True
+        return f'<a href="{h}"{cur}>{t}</a>'
+    links = ''.join(nav_link(h, t) for h, t in NAV)
     enq_cur = ' aria-current="page"' if fname=='enquiry.html' else ''
-    foot_nav = ''.join(f'<li><a href="{h}">{t}</a></li>' for h,t in NAV+[('enquiry.html','Enquiry')])
+    foot_nav = ''.join(f'<li><a href="{h}">{t}</a></li>' for h,t in NAV+[('enquiry.html','Enquiry'),('privacy.html','Privacy Notice')])
     return f'''<!doctype html>
 <html lang="en-GB" class="no-js">
 <head>
@@ -112,7 +121,7 @@ def page(fname, title, desc, body, extra_head=''):
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=15">
+<link rel="stylesheet" href="assets/css/site.css?v=16">
 {extra_head}</head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -126,23 +135,23 @@ def page(fname, title, desc, body, extra_head=''):
 </main>
 <footer class="foot"><div class="wrap">
 <div class="foot-grid">
-<div><img class="logo-w" src="assets/img/logo.svg" alt="SAAR" width="114" height="30"><p class="tagline">We build. We hold. We grow.</p><p style="margin-top:10px;font-size:.9rem">SAAR Holdings Ltd is a Glasgow holding company that acquires, operates and grows UK businesses.</p>
+<div><img class="logo-w" src="assets/img/logo.svg" alt="SAAR" width="114" height="30"><p class="tagline">We build. We hold. We grow.</p><p style="margin-top:10px;font-size:.9rem">SAAR Holdings Ltd is based in Glasgow, registered in Scotland, and acquires, operates and grows UK businesses.</p>
 <div class="social"><a class="social-in" href="{LINKEDIN}" target="_blank" rel="noopener noreferrer" aria-label="SAAR Holdings on LinkedIn">{LI_SVG}</a><a class="social-x" href="{X_URL}" target="_blank" rel="noopener noreferrer" aria-label="SAAR Holdings on X">{X_SVG}</a></div></div>
 <div><h4>Explore</h4><ul>{foot_nav}</ul></div>
 <div><h4>Contact</h4><ul>
 <li><a href="mailto:director@saarholdings.co.uk">director@saarholdings.co.uk</a></li>
 <li><a href="mailto:operations@saarholdings.co.uk">operations@saarholdings.co.uk</a></li>
 <li><a href="tel:+447359574175">+44 7359 574175</a></li>
-<li>Monday to Sunday, 24/7</li><li>Glasgow, UK</li></ul></div>
+<li>We reply within one working day.</li><li>Based in Glasgow, registered in Scotland</li></ul></div>
 <div><h4>Group companies</h4><ul class="companies">
 <li><a href="https://find-and-update.company-information.service.gov.uk/company/SC878352" target="_blank" rel="noopener noreferrer">SAAR Holdings Ltd<small>Company no. SC878352</small></a></li>
 <li><a href="https://find-and-update.company-information.service.gov.uk/company/SC890711" target="_blank" rel="noopener noreferrer">SAAR Convenience Store Ltd<small>Company no. SC890711</small></a></li>
 <li><a href="https://find-and-update.company-information.service.gov.uk/company/15634953" target="_blank" rel="noopener noreferrer">DENPAD Ltd<small>Portfolio company</small></a></li></ul></div>
 </div>
-<div class="reg"><div><span>&copy; <span id="yr">2026</span> SAAR Holdings Ltd</span><span>Registered in Scotland, UK</span></div><div><a href="https://harishmanderna.com" rel="noopener">harishmanderna.com</a></div></div>
+<div class="reg"><div><span>&copy; <span id="yr">2026</span> SAAR Holdings Ltd</span><span>Based in Glasgow, registered in Scotland</span><span><a href="privacy.html">Privacy Notice</a></span></div><div><a href="https://harishmanderna.com" rel="noopener">harishmanderna.com</a></div></div>
 </div></footer>
 <script src="assets/js/config.js?v=6"></script>
-<script src="assets/js/site.js?v=9" defer></script>
+<script src="assets/js/site.js?v=10" defer></script>
 </body>
 </html>
 '''
@@ -193,8 +202,8 @@ home_body = f'''
 <p class="eyebrow anim">SAAR Holdings Ltd · Glasgow</p>
 <h1 class="anim d1">We build. We hold. <em>We grow.</em></h1>
 <p class="lede anim d2">A Glasgow holding company that acquires, operates and grows UK businesses, from convenience retail to e-commerce.</p>
-<div class="cta-row anim d3"><a class="btn" href="pathways.html">Explore our pathways {ic("arrow","ic ic-sm")}</a><a class="btn btn-ghost" href="enquiry.html">Make an enquiry</a></div>
-<div class="chips anim d4"><a class="chip t-red" href="pathways.html#acquire">{ic("search")}Acquire</a><a class="chip t-navy" href="pathways.html#operate">{ic("cpu")}Operate</a><a class="chip t-green" href="pathways.html#grow">{ic("trend")}Grow</a><a class="chip t-teal" href="enquiry.html#contact">{ic("pin")}Glasgow, UK</a></div>
+<div class="cta-row anim d3"><a class="btn" href="pathways.html">Sell or hand over your business {ic("arrow","ic ic-sm")}</a><a class="btn btn-ghost" href="partners.html">Join the partner network</a></div>
+<div class="chips anim d4"><a class="chip t-red" href="pathways.html#acquire">{ic("search")}Acquire</a><a class="chip t-navy" href="pathways.html#operate">{ic("cpu")}Operate</a><a class="chip t-green" href="pathways.html#grow">{ic("trend")}Grow</a><a class="chip t-teal" href="enquiry.html#contact">{ic("pin")}Based in Glasgow</a></div>
 </div></section>
 
 <section class="sec" id="achievements"><div class="wrap">
@@ -236,7 +245,7 @@ home_body = f'''
 </div></div></section>
 {band('Have a business, a deal or an idea?','Tell us in three quick steps. A director replies within one working day.','enquiry.html','Start an enquiry')}
 '''
-org_ld = {"@context":"https://schema.org","@type":"Organization","name":"SAAR Holdings Ltd","alternateName":"SAAR","url":SITE+"/","logo":SITE+"/assets/img/logo.svg","slogan":"We build. We hold. We grow.","email":"director@saarholdings.co.uk","telephone":"+44 7359 574175","address":{"@type":"PostalAddress","addressLocality":"Glasgow","addressCountry":"GB"},"identifier":"SC878352","founder":[{"@type":"Person","name":"Harish Manderna","url":"https://harishmanderna.com"},{"@type":"Person","name":"Asif Raza"}],"sameAs":[LINKEDIN,X_URL],"subOrganization":[{"@type":"Organization","name":"SAAR Convenience Store Ltd","identifier":"SC890711"}]}
+org_ld = {"@context":"https://schema.org","@type":"Organization","name":"SAAR Holdings Ltd","alternateName":"SAAR","url":SITE+"/","logo":SITE+"/assets/img/logo.svg","slogan":"We build. We hold. We grow.","email":"director@saarholdings.co.uk","telephone":"+44 7359 574175","address":{"@type":"PostalAddress","addressLocality":"Glasgow","addressRegion":"Scotland","addressCountry":"GB"},"identifier":"SC878352","founder":[{"@type":"Person","name":"Harish Manderna","url":"https://harishmanderna.com"},{"@type":"Person","name":"Asif Raza"}],"sameAs":[LINKEDIN,X_URL],"subOrganization":[{"@type":"Organization","name":"SAAR Convenience Store Ltd","identifier":"SC890711"}]}
 home_ld = '<script type="application/ld+json">'+json.dumps(org_ld)+'</script>\n'
 
 # ---------------- PATHWAYS ----------------
@@ -383,7 +392,7 @@ def way_dialog(w):
             f'<ul class="wd-list">{pts}</ul>'
             f'<dl class="wd-facts">{facts}</dl>'
             f'<p class="wd-eg"><b>For example:</b> {w["eg"]}</p>'
-            f'<div class="wd-cta"><a class="btn btn-sm" href="enquiry.html?purpose=Partnership">Become a partner {ic("arrow","ic ic-sm")}</a><button class="btn btn-sm btn-ghost" type="button" data-close>Close</button></div>'
+            f'<div class="wd-cta"><a class="btn btn-sm" href="{PARTNER_ENQ}">Become a partner {ic("arrow","ic ic-sm")}</a><button class="btn btn-sm btn-ghost" type="button" data-close>Close</button></div>'
             f'</div></dialog>')
 
 # "Why partner with SAAR Holdings?" comparison, from the prospectus (section 3).
@@ -402,7 +411,7 @@ vs_rows = ''.join(
 
 part_body = f'''
 <section class="phero">{mesh()}<div class="wrap split">
-<div><p class="eyebrow anim">Partner network</p><h1 class="anim d1">Experts who <em>build with us</em></h1><p class="lede anim d2">A trusted bench of professionals who work on our deals and our companies.</p><div class="cta-row anim d3"><a class="btn" href="enquiry.html?purpose=Partnership">Become a partner {ic("arrow","ic ic-sm")}</a></div></div>
+<div><p class="eyebrow anim">Partner network</p><h1 class="anim d1">Experts who <em>build with us</em></h1><p class="lede anim d2">A trusted bench of professionals who work on our deals and our companies.</p><div class="cta-row anim d3"><a class="btn" href="{PARTNER_ENQ}">Become a partner {ic("arrow","ic ic-sm")}</a></div></div>
 <figure class="photo anim d2" style="aspect-ratio:4/3">{img('places/clyde-crane','The Clyde and the Finnieston Crane in Glasgow',True)}</figure>
 </div></section>
 
@@ -424,7 +433,7 @@ part_body = f'''
 <article class="card reveal"><span class="icb b-green">{ic("check")}</span><h3>Clear scopes, prompt decisions</h3><p>You know what is needed, who decides and when, so work starts without delay.</p></article>
 <article class="card reveal"><span class="icb b-indigo">{ic("handshake")}</span><h3>Long-term relationships</h3><p>Portfolio companies need ongoing support, which turns one project into recurring work.</p></article>
 </div>
-<div class="cta-row" style="justify-content:center"><a class="btn" href="enquiry.html?purpose=Partnership">Become a partner {ic("arrow","ic ic-sm")}</a></div>
+<div class="cta-row" style="justify-content:center"><a class="btn" href="{PARTNER_ENQ}">Become a partner {ic("arrow","ic ic-sm")}</a></div>
 </div></section>
 <section class="sec" id="how-we-pay"><div class="wrap">
 <div class="sec-head c"><p class="eyebrow">How we pay partners</p><h2>Free to join.<br><em>Three ways we pay you.</em></h2>
@@ -432,7 +441,52 @@ part_body = f'''
 <div class="grid g3">
 {''.join(way_card(w) for w in WAYS)}
 </div>
-<p class="way-note reveal">{ic("shield","ic ic-sm")}<span>Partners never pay SAAR. Prefer a referral or revenue-share arrangement? <a href="enquiry.html?purpose=Partnership">Talk to us</a> and we will discuss it.</span></p>
+<p class="way-note reveal">{ic("shield","ic ic-sm")}<span>Joining is free and partners never pay SAAR. Prefer a referral or revenue-share arrangement? <a href="{PARTNER_ENQ}">Talk to us</a> and we will discuss it.</span></p>
+</div></section>
+
+<section class="sec sec-tint" id="how-joining-works"><div class="wrap">
+<div class="sec-head c"><p class="eyebrow">How joining works</p><h2>Four steps, <em>and joining is free</em></h2>
+<p class="muted">Becoming a SAAR Holdings Strategic Partner is straightforward. There is no joining fee, subscription or other charge for partners to pay.</p></div>
+<div class="grid g4">
+<article class="card reveal"><span class="n">01</span><span class="icb b-navy">{ic("file")}</span><h3>Review the prospectus</h3><p>Read how the network works, the benefits, and whether Strategic Partnership fits your practice.</p></article>
+<article class="card reveal"><span class="n">02</span><span class="icb b-teal">{ic("mail")}</span><h3>Schedule a discussion</h3><p>Contact us to arrange a conversation about your expertise, preferred engagement model and how we might work together. No obligation.</p></article>
+<article class="card reveal"><span class="n">03</span><span class="icb b-amber">{ic("key")}</span><h3>Sign a Strategic Partnership Agreement</h3><p>If there is mutual interest, we draft a Strategic Partnership Agreement covering terms, services and commercial arrangements.</p></article>
+<article class="card reveal"><span class="n">04</span><span class="icb b-green">{ic("handshake")}</span><h3>Start receiving referrals</h3><p>Once onboarded, you begin receiving client introductions from our portfolio companies, plus access to the content platform and investment opportunities.</p></article>
+</div>
+</div></section>
+
+<section class="sec" id="partner-categories"><div class="wrap">
+<div class="sec-head c"><p class="eyebrow">Partner categories</p><h2>Six ways to <em>join the network</em></h2>
+<p class="muted">SAAR Holdings is building a network across six key categories. We welcome partners across Scotland, England and Wales.</p></div>
+<div class="grid g3">
+<article class="card reveal"><span class="icb b-navy">{ic("scale")}</span><h3>Law firms</h3><p>Corporate, commercial, employment and property law. Due diligence, contracts, compliance and transaction execution.</p></article>
+<article class="card reveal"><span class="icb b-teal">{ic("calc")}</span><h3>Accounting firms</h3><p>Audit, tax planning, management accounts, financial reporting and company secretarial services.</p></article>
+<article class="card reveal"><span class="icb b-rose">{ic("stetho")}</span><h3>Healthcare professionals</h3><p>Doctors, nurses, care specialists and clinical consultants for healthcare sector acquisitions.</p></article>
+<article class="card reveal"><span class="icb b-amber">{ic("bank")}</span><h3>Business finance providers</h3><p>Asset finance, invoice factoring, commercial mortgages and growth funding specialists.</p></article>
+<article class="card reveal"><span class="icb b-indigo">{ic("wrench")}</span><h3>Industry specialists</h3><p>Hospitality, cold storage, lettings, logistics, food service, manufacturing, transportation, import, export and shipping experts.</p></article>
+<article class="card reveal"><span class="icb b-violet">{ic("compass")}</span><h3>Business consultants</h3><p>Turnaround specialists, M&amp;A advisers, operations consultants and HR experts.</p></article>
+</div>
+</div></section>
+
+<section class="sec sec-tint" id="co-investment"><div class="wrap">
+<div class="sec-head c"><p class="eyebrow">Co-investment</p><h2>Optional, <em>deal by deal</em></h2>
+<p class="muted">Co-investment is optional. It is never a fee for joining the network.</p></div>
+<div class="grid g3">
+<article class="card reveal"><span class="icb b-navy">{ic("search")}</span><h3>First look in your sector</h3><p>When we identify an acquisition target in your sector, Strategic Partners receive first-look investment rights before external investors.</p></article>
+<article class="card reveal"><span class="icb b-teal">{ic("file")}</span><h3>Assessed deal by deal</h3><p>Each opportunity is assessed individually, with full due diligence. Minimum thresholds vary by deal size.</p></article>
+<article class="card reveal"><span class="icb b-green">{ic("shield")}</span><h3>Never a joining fee</h3><p>You can join and work with us without investing. Co-investment is never a charge for being a partner.</p></article>
+</div>
+</div></section>
+
+<section class="sec" id="content-visibility"><div class="wrap">
+<div class="sec-head c"><p class="eyebrow">Content and visibility</p><h2>Guest articles, <em>with your name on them</em></h2>
+<p class="muted">Strategic Partners can contribute guest articles. With your agreement, we share them across our LinkedIn, Instagram and X, and feature selected pieces on this website. Published with full author attribution. Free for all Strategic Partners.</p></div>
+<div class="grid g3">
+<article class="card reveal"><span class="icb b-navy">{ic("file")}</span><h3>Guest articles</h3><p>Industry insights, sector trends, case studies, how-to guides for business owners, and thought-leadership pieces.</p></article>
+<article class="card reveal"><span class="icb b-teal">{ic("globe")}</span><h3>Shared on our channels</h3><p>Partner content is shared across SAAR Holdings’ LinkedIn, Instagram and X, giving your expertise additional reach.</p></article>
+<article class="card reveal"><span class="icb b-amber">{ic("eye")}</span><h3>Featured on the website</h3><p>Selected pieces are featured on the SAAR Holdings website, published with full author attribution.</p></article>
+</div>
+<div class="cta-row" style="justify-content:center"><a class="btn" href="{PARTNER_ENQ}">Join the partner network {ic("arrow","ic ic-sm")}</a></div>
 </div></section>
 
 {''.join(way_dialog(w) for w in WAYS)}
@@ -478,8 +532,8 @@ enq_body = f'''
 <li>{ic("mail")}<div><small>Directors</small><a href="mailto:director@saarholdings.co.uk">director@saarholdings.co.uk</a></div></li>
 <li>{ic("mail")}<div><small>Operations</small><a href="mailto:operations@saarholdings.co.uk">operations@saarholdings.co.uk</a></div></li>
 <li>{ic("phone")}<div><small>Phone</small><a href="tel:+447359574175">+44 7359 574175</a></div></li>
-<li>{ic("clock")}<div><small>Hours</small>Monday to Sunday, 24/7</div></li>
-<li>{ic("pin")}<div><small>Address</small>Glasgow, UK</div></li>
+<li>{ic("clock")}<div><small>Hours</small>We reply within one working day.</div></li>
+<li>{ic("pin")}<div><small>Address</small>Based in Glasgow, registered in Scotland</div></li>
 </ul></aside>
 <div class="card form-card reveal">
 <ol class="progress" aria-label="Progress"><li class="on">1. Company</li><li>2. Your details</li><li>3. Review</li></ol>
@@ -493,9 +547,9 @@ enq_body = f'''
 <div class="fields">
 <div class="fld" data-f="name"><label for="name">Full name</label><input id="name" name="name" autocomplete="name" required><span class="err"></span></div>
 <div class="fld" data-f="email"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required><span class="err"></span></div>
-<div class="fld" data-f="phone"><label for="phone">Phone <span class="muted" style="font-weight:400">(optional)</span></label><input id="phone" name="phone" type="tel" autocomplete="tel"><span class="err"></span></div>
+<div class="fld" data-f="phone"><label for="phone">Phone <span class="muted" style="font-weight:400">(optional)</span></label><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="Optional"><span class="err"></span></div>
 <div class="fld" data-f="purpose"><label for="purpose">Purpose</label><select id="purpose" name="purpose" required><option value="">Choose one</option>{''.join(f'<option>{p}</option>' for p in PURP)}</select><span class="err"></span></div>
-<div class="fld full" data-f="message"><label for="message">Message</label><textarea id="message" name="message" required placeholder="Tell us briefly about your business, deal or idea."></textarea><span class="err"></span></div>
+<div class="fld full" data-f="message"><label for="message">Message</label><textarea id="message" name="message" required placeholder="Tell us briefly about your business, deal or idea."></textarea><p class="msg-hint" id="msg-hint" hidden></p><span class="err"></span></div>
 </div>
 <div class="step-actions"><button type="button" class="btn btn-ghost" data-go="1">Back</button><button type="button" class="btn" data-go="3">Review {ic("arrow","ic ic-sm")}</button></div></div>
 <div data-step="3" hidden><h3 style="margin-bottom:14px">Review and submit</h3><dl class="review"></dl>
@@ -504,19 +558,44 @@ enq_body = f'''
 <div class="step-actions"><button type="button" class="btn btn-ghost" data-go="2">Edit</button><button type="submit" class="btn">Submit enquiry</button></div></div>
 <div data-step="4" hidden><div class="thanks"><div class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></div><h2>Thank you</h2><p class="muted">Your enquiry has been received and a confirmation email has been sent. A director will reply within one working day.</p><div class="cta-row" style="justify-content:center"><a class="btn btn-ghost" href="index.html">Back to home</a></div></div></div>
 </form>
+<p class="form-legal">The SAAR Holdings team and directors read every enquiry. We reply within one working day. See our <a href="privacy.html">Privacy Notice</a>.</p>
 </div>
 </div></section>
 '''
 
-nf_body = f'''<section class="phero">{mesh()}<div class="wrap"><p class="eyebrow">404</p><h1>Page <em>not found</em></h1><p class="lede">The page you are looking for has moved. Try one of these instead.</p><div class="cta-row"><a class="btn" href="index.html">Home</a><a class="btn btn-ghost" href="pathways.html">Value Pathways</a><a class="btn btn-ghost" href="enquiry.html">Enquiry</a></div></div></section>'''
+nf_body = f'''<section class="phero">{mesh()}<div class="wrap"><p class="eyebrow">404</p><h1>Page <em>not found</em></h1><p class="lede">The page you are looking for has moved. Try one of these instead.</p><div class="cta-row"><a class="btn" href="index.html">Home</a><a class="btn btn-ghost" href="pathways.html">Sell Your Business</a><a class="btn btn-ghost" href="enquiry.html">Enquiry</a></div></div></section>'''
+
+priv_body = f'''
+<section class="phero">{mesh()}<div class="wrap">
+<p class="eyebrow anim">Privacy</p><h1 class="anim d1">Privacy <em>Notice</em></h1>
+<p class="lede anim d2">How SAAR Holdings Ltd collects, uses and looks after enquiry data. Based in Glasgow, registered in Scotland.</p>
+</div></section>
+<section class="sec"><div class="wrap legal">
+<article class="card reveal">
+<h2>Who is responsible</h2>
+<p>The data controller is SAAR Holdings Ltd, a company registered in Scotland (company number SC878352) and based in Glasgow.</p>
+<h2>What we collect</h2>
+<p>When you send an enquiry through this website, we collect your name, email address, phone number (optional) and the message or enquiry details you provide. We also record which group company the enquiry is for and the purpose you select, so we can route it correctly.</p>
+<h2>How we use it</h2>
+<p>We use enquiry data solely to read and respond to enquiries, evaluate potential business acquisitions or partnerships, and manage follow-up discussions. We do not sell this information, and we do not use it for unrelated marketing.</p>
+<h2>How long we keep it</h2>
+<p>We keep enquiry data only as long as needed to handle the enquiry and any resulting discussions. If an enquiry does not progress, we keep it for up to 24 months, unless the law requires us to keep it longer.</p>
+<h2>Your rights</h2>
+<p>Under UK GDPR you can ask to access, correct or delete your personal data, or ask a question about how we use it. Contact <a href="mailto:operations@saarholdings.co.uk">operations@saarholdings.co.uk</a>. You can also complain to the Information Commissioner’s Office (ICO) if you are unhappy with how we have handled your data.</p>
+<h2>Contact</h2>
+<p>SAAR Holdings Ltd, based in Glasgow, registered in Scotland, company number SC878352. Email <a href="mailto:operations@saarholdings.co.uk">operations@saarholdings.co.uk</a>.</p>
+</article>
+</div></section>
+'''
 
 PAGES = [
- ('index.html','SAAR Holdings Ltd | We build. We hold. We grow. | Glasgow','SAAR Holdings Ltd is a Glasgow holding company that acquires, operates and grows UK businesses across retail, food, e-commerce and more.',home_body,home_ld),
- ('pathways.html','Value Pathways: Operational Management & Acquisitions | SAAR Holdings','Keep your business and let SAAR run it under a Management Services Agreement, or sell it through a clean 30 to 90 day acquisition.',path_body,''),
- ('holdings.html','Holdings: A Portfolio Built to Compound | SAAR Holdings','SAAR Convenience Store Ltd, DENPAD Ltd, SAAR Intelligence, Wrap Republic, Morning Crumbs and the SAAR pipeline.',hold_body,''),
- ('partners.html','Partner Network | SAAR Holdings Ltd','Law firms, accountants, finance providers, healthcare professionals, industry specialists and consultants who work with SAAR Holdings.',part_body,''),
- ('board.html','Board & Leadership | SAAR Holdings Ltd','Meet the directors of SAAR Holdings Ltd: Harish Manderna, Founder and Director, and Asif Raza, Director and Co-founder.',board_body,''),
- ('enquiry.html','Enquiry | Contact SAAR Holdings Ltd, Glasgow','Contact SAAR Holdings Ltd about operational management, selling your business, partnerships or investment. Free, three quick steps.',enq_body,''),
+ ('index.html','SAAR Holdings Ltd | We build. We hold. We grow. | Glasgow','SAAR Holdings Ltd is based in Glasgow, registered in Scotland, and acquires, operates and grows UK businesses across retail, food, e-commerce and more.',home_body,home_ld),
+ ('pathways.html','Value Pathways: Operational Management & Acquisitions | SAAR Holdings','Keep your business and let SAAR run it under a Management Services Agreement, or sell it through a clean 30 to 90 day acquisition. SAAR Holdings Ltd is based in Glasgow, registered in Scotland.',path_body,''),
+ ('holdings.html','Holdings: A Portfolio Built to Compound | SAAR Holdings','SAAR Convenience Store Ltd, DENPAD Ltd, SAAR Intelligence, Wrap Republic, Morning Crumbs and the SAAR pipeline. SAAR Holdings Ltd is based in Glasgow, registered in Scotland.',hold_body,''),
+ ('partners.html','Partner Network | SAAR Holdings Ltd','Law firms, accountants, finance providers, healthcare professionals, industry specialists and consultants who work with SAAR Holdings. Based in Glasgow, registered in Scotland.',part_body,''),
+ ('board.html','Board & Leadership | SAAR Holdings Ltd','Meet the directors of SAAR Holdings Ltd: Harish Manderna, Founder and Director, and Asif Raza, Director and Co-founder. Based in Glasgow, registered in Scotland.',board_body,''),
+ ('enquiry.html','Enquiry | Contact SAAR Holdings Ltd, Glasgow','Contact SAAR Holdings Ltd about operational management, selling your business, partnerships or investment. Free, three quick steps. Based in Glasgow, registered in Scotland.',enq_body,''),
+ ('privacy.html','Privacy Notice | SAAR Holdings Ltd','How SAAR Holdings Ltd, based in Glasgow and registered in Scotland, collects and uses enquiry data.',priv_body,''),
  ('404.html','Page not found | SAAR Holdings Ltd','This page could not be found.',nf_body,'<meta name="robots" content="noindex">\n'),
 ]
 for f,t,d,b,x in PAGES:

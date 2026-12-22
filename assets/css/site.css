@@ -49,7 +49,7 @@ p{text-wrap:pretty}
 .nav.scrolled{box-shadow:0 1px 0 var(--line),0 10px 30px -24px rgba(17,17,20,.4)}
 .nav-in{display:flex;align-items:center;justify-content:space-between;gap:24px;height:76px}
 .brand{display:flex;align-items:center;flex:none}.brand img{height:30px;width:auto}
-#menu{display:flex;align-items:center;gap:22px;white-space:nowrap}
+#menu{display:flex;align-items:center;gap:16px;white-space:nowrap}
 #menu > a:not(.btn){color:var(--ink2);text-decoration:none;font-size:.92rem;position:relative;padding:6px 0}
 #menu > a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;background:var(--gold);transform:scaleX(0);transition:transform .3s;transform-origin:left}
 #menu > a:not(.btn):hover::after,#menu a[aria-current]::after{transform:scaleX(1)}
@@ -58,7 +58,7 @@ p{text-wrap:pretty}
 .menu-btn{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer;position:relative;flex:none}
 .menu-btn i{position:absolute;left:11px;right:11px;height:2px;background:var(--ink);transition:.3s}.menu-btn i:first-of-type{top:17px}.menu-btn i:last-of-type{top:25px}
 .menu-btn[aria-expanded=true] i:first-of-type{top:21px;transform:rotate(45deg)}.menu-btn[aria-expanded=true] i:last-of-type{top:21px;transform:rotate(-45deg)}
-@media (max-width:1060px){
+@media (max-width:1240px){
  .menu-btn{display:block}
  #menu{position:fixed;inset:76px 0 auto 0;flex-direction:column;align-items:stretch;gap:0;background:var(--bg);padding:12px 24px 28px;border-bottom:1px solid var(--line);box-shadow:0 30px 40px -30px rgba(17,17,20,.35);transform:translateY(-8px);opacity:0;visibility:hidden;transition:.25s}
  #menu:not(.open){pointer-events:none}
@@ -82,7 +82,7 @@ p{text-wrap:pretty}
 .login-s{width:36px;height:36px;flex:none;border-radius:10px;display:block}
 .login-item b{display:block;font:600 .92rem var(--sans);letter-spacing:-.01em}
 .login-item small{display:block;font:400 .8rem/1.35 var(--sans);color:var(--mut)}
-@media (max-width:1060px){
+@media (max-width:1240px){
  .login{width:100%;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
  .btn-login{display:none}
  .login-label{display:block;font:600 .74rem var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--goldt);margin:0 0 10px}
@@ -358,7 +358,8 @@ a.chip,a.chip:hover,a.chip:focus,a.chip:focus-visible,a.chip:active,a.chip:visit
 .card.count:hover .count-photo img{transform:scale(1.08)}
 .total{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:22px;font-size:.95rem;color:var(--ink2)}
 .total b{font-family:var(--serif);font-size:2rem;color:var(--goldt)}
-.way .n{font-family:var(--serif);font-size:3rem;line-height:1;color:var(--gold);opacity:.6}
+.way .n,.card .n{font-family:var(--serif);font-size:3rem;line-height:1;color:var(--gold);opacity:.6}
+.legal .card:hover{transform:none;border-color:var(--line);box-shadow:var(--sh)}
 /* board */
 .leader{display:grid;grid-template-columns:300px 1fr;gap:0;padding:0;overflow:hidden}
 .leader .pic{background:var(--tint2);min-height:360px;position:relative}
@@ -406,6 +407,13 @@ a.chip,a.chip:hover,a.chip:focus,a.chip:focus-visible,a.chip:active,a.chip:visit
 .review div{display:grid;grid-template-columns:140px 1fr;gap:14px;padding:12px 16px;font-size:.92rem;border-bottom:1px solid var(--line)}
 .review div:last-child{border-bottom:0}.review dt{color:var(--mut);font-weight:600}.review dd{white-space:pre-wrap;word-break:break-word}
 .notice{font-size:.82rem;color:var(--mut);margin-top:14px}
+.msg-hint{font-size:.82rem;color:var(--mut);margin:0}
+.form-legal{font-size:.86rem;color:var(--mut);margin-top:16px}
+.legal{max-width:760px}
+.legal .card{gap:10px}
+.legal h2{font-size:clamp(1.25rem,2vw,1.5rem);margin-top:1.1rem}
+.legal h2:first-child{margin-top:0}
+.legal p{color:var(--ink2)}
 .thanks{text-align:center;padding:30px 10px}
 .thanks .tick{width:84px;height:84px;margin:0 auto 18px;border-radius:50%;display:grid;place-items:center;background:#EEF8F1;color:#2E9B63}
 .thanks .tick .ic{width:42px;height:42px;stroke-width:2.2;stroke-dasharray:40;stroke-dashoffset:40;animation:dash 1s .2s forwards}
