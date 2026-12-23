@@ -347,7 +347,8 @@
     /* pointer-tracking sheen and subtle 3D lift on key cards */
     var fine=matchMedia('(hover:hover) and (pointer:fine)');
     if(fine.matches&&!reduce.matches){
-      var sel='.card.sector,.card.teaser,.metric,.why-trio .card,.count,.fact,.take .take-tile,.leader,.card.pipe';
+      if(d.body.classList.contains('page-form')||d.body.classList.contains('page-doc'))return;
+      var sel='.card:not(.intake-card):not(.form-card):not(.no-tilt),.metric,.fact,.take .take-tile,.choice,#intelligence .dark,.proj';
       d.querySelectorAll(sel).forEach(function(c){
         c.classList.add('sheen');
         var raf=0,ev=null;

@@ -1233,3 +1233,54 @@ input[type="date"]::-webkit-calendar-picker-indicator,input[type="file"]::file-s
  html{scroll-padding-top:0}
  main>section,footer.foot,#operate,#acquire,#grow,#contact,#operational,#acquisitions{scroll-margin-top:var(--navh,77px)}
 }
+
+/* ===== v4 (23 Dec 2026): side-aligned video heroes, global 3D card sheen, compact CTAs & form pages ===== */
+.hero-media img,.hero-media video{object-position:66% center}
+.hero-media::after{background:linear-gradient(90deg,rgba(250,250,252,.94) 0%,rgba(250,250,252,.84) 42%,rgba(250,250,252,.22) 76%,rgba(250,250,252,.06) 100%)}
+@media (prefers-color-scheme:dark){
+ .hero-media img,.hero-media video{filter:brightness(.86) saturate(.98)}
+ .hero-media::after{background:linear-gradient(90deg,rgba(11,11,14,.92) 0%,rgba(11,11,14,.78) 42%,rgba(11,11,14,.26) 76%,rgba(11,11,14,.12) 100%),linear-gradient(180deg,rgba(11,11,14,.32) 0%,rgba(11,11,14,0) 28%)}
+}
+@media (max-width:760px){
+ .hero-media::after{background:linear-gradient(180deg,rgba(250,250,252,.92) 0%,rgba(250,250,252,.82) 56%,rgba(250,250,252,.65) 100%)}
+}
+@media (prefers-color-scheme:dark) and (max-width:760px){
+ .hero-media::after{background:linear-gradient(180deg,rgba(11,11,14,.88) 0%,rgba(11,11,14,.78) 58%,rgba(11,11,14,.86) 100%)}
+}
+
+/* Uniform cinematic video hero for inner showcase pages (pathways, holdings, partners, board) */
+.phero.has-video{border-bottom:0;padding:clamp(64px,9vw,120px) 0 clamp(54px,7vw,92px)}
+.phero.has-video h1{max-width:15ch}
+.phero.has-video .lede{max-width:54ch}
+.phero.has-video .tag{max-width:34ch;margin-top:.85rem;font-size:clamp(1.18rem,1.9vw,1.5rem);line-height:1.35}
+.phero.has-video .chooser{max-width:640px}
+
+/* Fix v3 flex centering regression: keep hero & phero .wrap full width so copy stays left-aligned and video shines on the right */
+@media (min-width:1024px) and (min-height:680px){
+ main>section.hero>.wrap,main>section.phero>.wrap{width:100%}
+ main>section.sec.sec-cta{min-height:0;display:block;padding-top:clamp(24px,3.5vw,44px);padding-bottom:clamp(40px,5vw,60px);scroll-snap-align:none}
+}
+
+/* Holdings combined closing section: pipeline cards + portfolio CTA band in one viewport */
+#pipeline .band{margin-top:clamp(20px,3vh,32px)}
+@media (min-width:1024px) and (min-height:680px) and (max-height:960px){
+ #pipeline .sec-head{margin-bottom:clamp(12px,1.8vh,18px)}
+ #pipeline .card.pipe{padding:18px 20px}
+ #pipeline .band{margin-top:clamp(14px,2.2vh,22px);padding:20px 26px}
+}
+
+/* Global 3D card sheen safety: clip radial specular sheen cleanly to every card's border radius */
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ .sheen{position:relative;overflow:hidden}
+ .take .take-tile.sheen[aria-pressed=true]{box-shadow:inset 0 -3px 0 var(--tc),var(--sh)}
+}
+
+/* Form & utility pages (enquiry, sell, management, privacy): no full-viewport hero, no scroll-snapping */
+html:has(body.page-form),html:has(body.page-doc){scroll-snap-type:none}
+body.page-form main>section,body.page-doc main>section,body.page-form footer.foot,body.page-doc footer.foot{min-height:0!important;display:block!important;scroll-snap-align:none!important}
+body.page-form .phero,body.page-doc .phero{padding:clamp(22px,2.8vw,34px) 0 clamp(16px,2vw,24px)}
+body.page-form .phero h1,body.page-doc .phero h1{font-size:clamp(1.9rem,4vw,2.8rem)}
+body.page-form .phero .lede,body.page-doc .phero .lede{margin-top:.55rem;font-size:clamp(.96rem,1.25vw,1.08rem)}
+body.page-form .intake-hero{padding:clamp(16px,2.2vw,24px) 0 clamp(14px,1.8vw,20px)}
+body.page-form .intake-hero .trust-strip{margin-top:10px;padding:8px 12px}
+body.page-form .sec,body.page-form .intake-sec,body.page-doc .sec{padding-top:clamp(18px,2.4vw,28px);padding-bottom:clamp(40px,5vw,64px)}
