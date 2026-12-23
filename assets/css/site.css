@@ -1227,3 +1227,9 @@ input[type="date"]::-webkit-calendar-picker-indicator,input[type="file"]::file-s
  .hero-media{transform:none!important}
  .sheen::after{display:none}
 }
+
+/* snap alignment: land each section exactly under the sticky header (html scroll-padding 96px + section scroll-margin would stack to 96px, leaving a strip of the previous section) */
+@media (min-width:1024px) and (min-height:680px){
+ html{scroll-padding-top:0}
+ main>section,footer.foot,#operate,#acquire,#grow,#contact,#operational,#acquisitions{scroll-margin-top:var(--navh,77px)}
+}
