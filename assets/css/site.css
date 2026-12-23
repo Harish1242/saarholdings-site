@@ -74,9 +74,9 @@ p{text-wrap:pretty}
 .login.open .btn-login .chev,.btn-login[aria-expanded=true] .chev{transform:rotate(180deg)}
 .btn-login:hover,.btn-login:focus-visible,.login.open .btn-login{background:#F0F0F3;border-color:var(--gold);color:var(--goldt);box-shadow:0 10px 22px -14px rgba(17,17,20,.35)}
 .login-label{display:none}
-.login-panel{position:absolute;top:calc(100% + 12px);right:0;left:auto;width:min(340px,calc(100vw - 32px));max-width:calc(100vw - 32px);padding:8px;background:#FEFEFF;border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh2);opacity:0;visibility:hidden;transform:translateY(-8px);pointer-events:none;transition:opacity .2s,transform .2s,visibility .2s;z-index:60}
+.login-panel{position:absolute;top:calc(100% + 12px);right:0;left:auto;width:min(340px,calc(100vw - 32px));max-width:calc(100vw - 32px);padding:8px;background:#FEFEFF;border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh2);opacity:0;visibility:hidden;transform:translateY(-8px);pointer-events:none;transition:opacity .2s,transform .2s,visibility 0s;z-index:60}
 .login-panel::before{content:"";position:absolute;left:0;right:0;top:-14px;height:14px}
-.login.open .login-panel,.no-js .login:hover .login-panel{opacity:1;visibility:visible;transform:none;pointer-events:auto}
+.login.open .login-panel,.no-js .login:hover .login-panel{opacity:1;visibility:visible;transform:none;pointer-events:auto;transition:opacity .2s,transform .2s,visibility 0s}
 .login-item{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;text-decoration:none;color:var(--ink);transition:background .2s}
 .login-item:hover,.login-item:focus-visible{background:var(--tint);outline:none}
 .login-s{width:36px;height:36px;flex:none;border-radius:10px;display:block}

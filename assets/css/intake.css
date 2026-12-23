@@ -25,7 +25,7 @@
   min-height: 36px;
   padding: 4px 0;
 }
-.intake-switch strong { color: var(--goldt); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.intake-switch strong { color: var(--goldt); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
 .intake-switch:hover strong { color: var(--gold); }
 .intake-hero h1 {
   font-size: clamp(1.85rem, 4.2vw, 2.9rem);

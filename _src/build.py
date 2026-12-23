@@ -85,6 +85,8 @@ def login_nav():
             f'<div class="login-panel" id="login-menu" role="menu" aria-labelledby="login-btn">{items}</div></div>')
 
 NAV = [('index.html','Home'),('pathways.html','Value Pathways'),('sell.html','Sell Your Business'),('management.html','Operational Management'),('holdings.html','Our Companies'),('partners.html','Partner Network'),('board.html','Board &amp; Leadership'),('enquiry.html','Contact')]
+# Footer Explore column: essentials only (no duplicate Contact; Privacy Notice lives in the bottom legal bar)
+FOOT_NAV = [('index.html','Home'),('pathways.html','Value Pathways'),('sell.html','Sell Your Business'),('management.html','Operational Management'),('holdings.html','Our Companies'),('partners.html','Partner Network'),('board.html','Board &amp; Leadership'),('enquiry.html','Enquiry')]
 HEADER_NAV = [('index.html','Home'),('pathways.html','Value Pathways'),('holdings.html','Holdings'),('partners.html','Partner Network'),('board.html','Board &amp; Leadership')]
 PARTNER_ENQ = 'enquiry.html?source=partner&amp;purpose=Partnership'
 
@@ -100,7 +102,7 @@ def page(fname, title, desc, body, extra_head='', body_class=''):
         return f'<a href="{h}"{cur}>{t}</a>'
     links = ''.join(nav_link(h, t) for h, t in HEADER_NAV)
     enq_cur = ' aria-current="page"' if fname=='enquiry.html' else ''
-    foot_nav = ''.join(f'<li><a href="{h}">{t}</a></li>' for h,t in NAV+[('enquiry.html','Enquiry'),('privacy.html','Privacy Notice')])
+    foot_nav = ''.join(f'<li><a href="{h}">{t}</a></li>' for h,t in FOOT_NAV)
     return f'''<!doctype html>
 <html lang="en-GB" class="no-js">
 <head>
@@ -122,7 +124,7 @@ def page(fname, title, desc, body, extra_head='', body_class=''):
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=16">
+<link rel="stylesheet" href="assets/css/site.css?v=17">
 {extra_head}<script defer src="https://os.saarholdings.co.uk/api/analytics/beacon.js" data-site="saarholdings.co.uk"></script>
 </head>
 <body{f' class="{body_class}"' if body_class else ''}>
@@ -688,7 +690,7 @@ _eb_opts = ''.join(f'<option value="{b}">{b}</option>' for b in EBITDA_BANDS)
 _sr_opts = ''.join(f'<option value="{r}">{r}</option>' for r in SELL_REASONS)
 _tl_opts = ''.join(f'<option value="{t}">{t}</option>' for t in MGMT_TIMELINES)
 
-INTAKE_HEAD = '''<link rel="stylesheet" href="assets/css/intake.css?v=2">
+INTAKE_HEAD = '''<link rel="stylesheet" href="assets/css/intake.css?v=3">
 <script defer src="assets/js/intake.js?v=2"></script>
 '''
 
