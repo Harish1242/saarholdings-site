@@ -368,68 +368,8 @@
   .intake-card .step-actions .btn { width: 100%; }
 }
 
-/* Dark theme support (system dark mode or explicit data-theme="dark") */
-@media (prefers-color-scheme: dark) {
-  body.intake-page {
-    --bg: #0E0F12;
-    --white: #16181E;
-    --tint: #1E2028;
-    --tint2: #282B36;
-    --ink: #F4F5F8;
-    --ink2: #D4D6DF;
-    --mut: #9B9FA9;
-    --gold: #FF4D1A;
-    --goldt: #FF6B42;
-    --line: #2E313D;
-    --sh: 0 1px 2px rgba(0,0,0,.35), 0 16px 34px -20px rgba(0,0,0,.7);
-    background: var(--bg);
-    color: var(--ink);
-  }
-  body.intake-page header.nav {
-    background: rgba(14, 15, 18, .92);
-    border-bottom-color: var(--line);
-  }
-  body.intake-page header.nav .brand img {
-    filter: brightness(0) invert(1);
-  }
-  body.intake-page .menu-btn i { background: var(--ink); }
-  body.intake-page header.nav nav a,
-  body.intake-page .brand { color: var(--ink); }
-  body.intake-page header.nav nav a.btn { color: #FEFEFF; }
-  body.intake-page .btn-login { background: var(--tint); color: var(--ink); border-color: var(--line); }
-  body.intake-page .login-panel { background: var(--white); border-color: var(--line); }
-  body.intake-page .login-item { color: var(--ink); }
-  body.intake-page .card { background: var(--white); border-color: var(--line); }
-  body.intake-page .fld input,
-  body.intake-page .fld select,
-  body.intake-page .fld textarea {
-    background: #111318;
-    color: var(--ink);
-    border-color: var(--line);
-  }
-  body.intake-page .fld .err { color: #FCA5A5; }
-  body.intake-page .intake-banner-err {
-    background: rgba(153, 27, 27, .22);
-    border-color: rgba(248, 113, 113, .45);
-    color: #FECACA;
-  }
-  body.intake-page .btn-ghost {
-    background: var(--tint);
-    color: var(--ink);
-    border-color: var(--line);
-  }
-  body.intake-page .btn-ghost:hover {
-    background: var(--tint2);
-    color: var(--ink);
-  }
-  body.intake-page .thanks .tick {
-    background: rgba(46, 155, 99, .18);
-    color: #4ADE80;
-  }
-  body.intake-page .intake-hero .mesh { opacity: .12; }
-  body.intake-page footer.foot .logo-w { filter: brightness(0) invert(1); }
-  body.intake-page footer.foot {
-    background: #0B0C0F;
-    border-top-color: var(--line);
-  }
+/* Dark theme: unified site-wide system dark theme lives in site.css (single source of truth for light & dark tokens). */
+@media (prefers-color-scheme: dark){
+  .intake-banner-err{background:var(--errbg);border-color:rgba(245,122,149,.36);color:var(--errfg)}
+  .intake-hero .mesh{opacity:.5}
 }

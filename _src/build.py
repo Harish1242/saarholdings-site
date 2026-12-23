@@ -111,7 +111,9 @@ def page(fname, title, desc, body, extra_head='', body_class=''):
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <link rel="canonical" href="{url}">
-<meta name="theme-color" content="#FBF8F2">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FAFAFC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B0B0E" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SAAR Holdings Ltd">
 <meta property="og:title" content="{title}">
@@ -124,13 +126,13 @@ def page(fname, title, desc, body, extra_head='', body_class=''):
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=17">
+<link rel="stylesheet" href="assets/css/site.css?v=18">
 {extra_head}<script defer src="https://os.saarholdings.co.uk/api/analytics/beacon.js" data-site="saarholdings.co.uk"></script>
 </head>
 <body{f' class="{body_class}"' if body_class else ''}>
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav"><div class="wrap nav-in">
-<a class="brand" href="index.html" aria-label="SAAR Holdings Ltd home"><img src="assets/img/logo.svg" alt="SAAR" width="114" height="30"></a>
+<a class="brand" href="index.html" aria-label="SAAR Holdings Ltd home"><picture><source srcset="assets/img/logo-dark.svg" media="(prefers-color-scheme: dark)"><img class="logo-light" src="assets/img/logo.svg" alt="SAAR" width="114" height="30"><img class="logo-dark" src="assets/img/logo-dark.svg" alt="" aria-hidden="true" width="114" height="30"></picture></a>
 <button class="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i></button>
 <nav id="menu" aria-label="Main">{links}<a class="btn btn-sm" href="enquiry.html"{enq_cur}>Enquiry</a>{login_nav()}</nav>
 </div></header>
@@ -139,7 +141,7 @@ def page(fname, title, desc, body, extra_head='', body_class=''):
 </main>
 <footer class="foot"><div class="wrap">
 <div class="foot-grid">
-<div><img class="logo-w" src="assets/img/logo.svg" alt="SAAR" width="114" height="30"><p class="tagline">We build. We hold. We grow.</p><p style="margin-top:10px;font-size:.9rem">SAAR Holdings Ltd is based in Glasgow, registered in Scotland, and acquires, operates and grows UK businesses.</p>
+<div><picture><source srcset="assets/img/logo-dark.svg" media="(prefers-color-scheme: dark)"><img class="logo-light logo-w" src="assets/img/logo.svg" alt="SAAR" width="114" height="30"><img class="logo-dark logo-w" src="assets/img/logo-dark.svg" alt="" aria-hidden="true" width="114" height="30"></picture><p class="tagline">We build. We hold. We grow.</p><p style="margin-top:10px;font-size:.9rem">SAAR Holdings Ltd is based in Glasgow, registered in Scotland, and acquires, operates and grows UK businesses.</p>
 <div class="social"><a class="social-in" href="{LINKEDIN}" target="_blank" rel="noopener noreferrer" aria-label="SAAR Holdings on LinkedIn">{LI_SVG}</a><a class="social-x" href="{X_URL}" target="_blank" rel="noopener noreferrer" aria-label="SAAR Holdings on X">{X_SVG}</a></div></div>
 <div><h4>Explore</h4><ul>{foot_nav}</ul></div>
 <div><h4>Contact</h4><ul>
@@ -155,7 +157,7 @@ def page(fname, title, desc, body, extra_head='', body_class=''):
 <div class="reg"><div><span>&copy; <span id="yr">2026</span> SAAR Holdings Ltd</span><span>Based in Glasgow, registered in Scotland</span><span><a href="privacy.html">Privacy Notice</a></span></div><div><a href="https://harishmanderna.com" rel="noopener">harishmanderna.com</a></div></div>
 </div></footer>
 <script src="assets/js/config.js?v=6"></script>
-<script src="assets/js/site.js?v=10" defer></script>
+<script src="assets/js/site.js?v=11" defer></script>
 </body>
 </html>
 '''
@@ -254,12 +256,38 @@ home_ld = '<script type="application/ld+json">'+json.dumps(org_ld)+'</script>\n'
 
 # ---------------- PATHWAYS ----------------
 OP_FLOW = [('search','Assess','We review the business, its people and its numbers.',''),('file','Agree','Sign a Management Services Agreement with clear terms.',''),('key','Take command','SAAR runs operations, staff, systems and filings.',''),('trend','Turn around','We fix what is broken and grow what works.','grow'),('swap','Review &amp; renew','12 to 36 months, rolling. You stay the owner.','')]
-def flow_item(icon, title, text, anchor):
+TAKE = [
+ ('users','Operations &amp; staff','c-amber','We run day-to-day operations, rotas and people management, keeping service standards high.'),
+ ('cpu','Systems','c-blue','We put clear systems, reporting and controls in place so you can see exactly how the business is doing.'),
+ ('file','Filing accounts','c-green','We keep the books, filings and accounts accurate and on time, working with trusted accountants.'),
+ ('trend','Turnaround','c-violet','We fix what is holding the business back and grow revenue, margins and long-term value.'),
+]
+TAKE_HTML = ''.join(f'<button type="button" class="take-tile {c}" aria-pressed="false" aria-controls="take-detail" data-title="{t}" data-detail="{d}"><span class="tk-badge">{ic(i)}</span><span class="tk-label">{t}</span></button>' for i,t,c,d in TAKE)
+FLOW_TONES = ['ft-1','ft-2','ft-3','ft-4','ft-5']
+FLOW_DETAIL = [
+ 'We review the business, its people, its systems and its numbers, then share an honest view of where it stands and what can improve.',
+ 'You sign a Management Services Agreement with clear terms, fees and responsibilities. You stay the owner throughout.',
+ 'SAAR takes over day-to-day command: operations, staff, systems and filings, with regular reporting back to you.',
+ 'We fix what is broken and grow what works, improving performance step by step.',
+ 'Every 12 to 36 months we review progress together and renew on a rolling basis. You stay the owner.',
+]
+def flow_item(n, icon, title, text, anchor):
     kicker = '<p class="step-kicker">Grow</p>' if anchor == 'grow' else ''
     ident = f' id="{anchor}"' if anchor else ''
-    return f'<li{ident}><div class="node">{ic(icon)}</div><div>{kicker}<h4>{title}</h4><p>{text}</p></div></li>'
-OP_HTML = ''.join(flow_item(*step) for step in OP_FLOW)
+    on = 'true' if n == 1 else 'false'
+    plain = title.replace('&amp;','and')
+    return (f'<li{ident} class="{FLOW_TONES[n-1]}"><button type="button" class="flow-btn" aria-pressed="{on}" aria-controls="flow-detail" data-step="{n}" data-title="Step {n} · {plain}" data-detail="{FLOW_DETAIL[n-1]}">'
+            f'<span class="node">{ic(icon)}</span><span class="flow-txt">{kicker}<h4>{title}</h4><p>{text}</p></span></button></li>')
+OP_HTML = ''.join(flow_item(n, *step) for n, step in enumerate(OP_FLOW, 1))
 ACQ = [('Valuation','Week 1','An independent view of what the business is worth.'),('Deal structuring','Week 1–2','The right mix of terms for seller and buyer.'),('Heads of terms','Week 2–3','Key terms agreed in writing before diligence starts.'),('Due diligence','Week 3–8','Financial, legal and operational checks with our partners.'),('Completion','Week 6–12','Contracts signed and ownership transferred.'),('Takeover &amp; TUPE','Day one','Staff transfer under TUPE, with a smooth handover.')]
+TL_DETAIL = [
+ 'SAAR and our finance partners assess the accounts, trading and assets to give a fair, independent valuation.',
+ 'We agree price, payment structure and terms that protect both seller and buyer.',
+ 'Heads of terms record the agreed price and key conditions in writing, so diligence starts on a clear basis.',
+ 'Our legal, financial and operational partners check the records, contracts, staff and compliance in detail.',
+ 'Sale contracts are signed, funds move and ownership transfers cleanly to SAAR.',
+ 'Staff transfer to SAAR under TUPE, and we take over operations smoothly from day one.',
+]
 path_body = f'''
 <section class="phero">{mesh()}<div class="wrap">
 <p class="eyebrow anim">Value pathways</p><h1 class="anim d1">Two ways we <em>create value</em></h1>
@@ -273,10 +301,11 @@ path_body = f'''
 
 <section class="sec" id="operational"><div class="wrap">
 <div class="split" id="operate" style="margin-bottom:56px"><div class="reveal"><p class="eyebrow">Pathway 1</p><h2>Operational <em>Management</em></h2><p class="muted">For owners who want to keep their asset but need professional command, or who want to step back or retire. SAAR takes over management under a Management Services Agreement and runs everything.</p>
-<div class="take">
-<div>{ic("users")}Operations &amp; staff</div><div>{ic("cpu")}Systems</div><div>{ic("file")}Filing accounts</div><div>{ic("trend")}Turnaround</div></div></div>
+<div class="take" role="group" aria-label="What SAAR takes on">{TAKE_HTML}</div>
+<div class="take-detail" id="take-detail" aria-live="polite"><span class="tk-ic" aria-hidden="true"></span><p><b></b><span></span></p></div></div>
 <figure class="photo reveal" style="aspect-ratio:4/3">{img('places/sarti','Sarti restaurant on a Glasgow street corner')}<figcaption>You own it. We run it.</figcaption></figure></div>
-<ol class="flow">{OP_HTML}</ol>
+<div class="flow-wrap"><ol class="flow"><span class="flow-prog" aria-hidden="true"></span>{OP_HTML}</ol>
+<div class="flow-detail ft-1" id="flow-detail" aria-live="polite"><span class="fd-k">Step 1 · Assess</span><p>We review the business, its people, its systems and its numbers, then share an honest view of where it stands and what can improve.</p></div></div>
 <div class="facts">
 <div class="fact reveal"><span class="icb b-amber">{ic("pie")}</span><div><b>Fee + performance share</b><span>We earn more only when you do.</span></div></div>
 <div class="fact reveal"><span class="icb b-green">{ic("shield")}</span><div><b>Minimal or no equity</b><span>Ownership stays with you.</span></div></div>
@@ -287,7 +316,7 @@ path_body = f'''
 
 <section class="sec sec-tint" id="acquisitions"><div class="wrap">
 <div class="sec-head c" id="acquire"><p class="eyebrow">Pathway 2</p><h2>Strategic <em>Acquisitions</em></h2><p class="muted">A full buyout, handled end to end with our legal and finance partners.</p></div>
-<ol class="tl"><span class="fill" aria-hidden="true"></span>{''.join(f'<li class="reveal"><span class="dot">{n}</span><div class="card"><h4>{t}<small>{w}</small></h4><p>{p}</p></div></li>' for n,(t,w,p) in enumerate(ACQ,1))}</ol>
+<ol class="tl"><span class="fill" aria-hidden="true"></span>{''.join(f'<li class="reveal tlc-{n}"><span class="dot">{n}</span><div class="card tl-card"><button type="button" class="tl-btn" aria-expanded="false" aria-controls="tl-more-{n}"><span class="tl-h"><span class="tl-t">{t}</span><small class="wk">{w}</small></span><span class="tl-p">{p}</span><span class="tl-chev" aria-hidden="true">{ic("chev","ic ic-sm")}</span></button><div class="tl-more" id="tl-more-{n}"><div class="tl-more-in"><p>{TL_DETAIL[n-1]}</p></div></div></div></li>' for n,(t,w,p) in enumerate(ACQ,1))}</ol>
 <div class="clock reveal"><div class="k">30–90</div><p><b style="color:#fff">days to completion, typically.</b><br>Every deal is different; we agree the timetable with you at heads of terms.</p></div>
 <div class="cta-row" style="justify-content:center"><a class="btn" href="sell.html">Talk about selling {ic("arrow","ic ic-sm")}</a></div>
 </div></section>
@@ -429,7 +458,7 @@ part_body = f'''
 <div class="sec-head c"><p class="eyebrow">Why partner with SAAR Holdings?</p><h2>Better clients, <em>less chasing</em></h2>
 <p class="muted">Every business we manage or acquire needs professional services. Here is how working with us compares with winning clients the traditional way.</p></div>
 <div class="vs reveal" id="vs">
-<div class="vs-head" aria-hidden="true"><div class="vs-hold">Traditional client acquisition</div><div class="vs-hmid"></div><div class="vs-hsaar"><img src="assets/img/logo.svg" alt="" width="76" height="20"><span>Strategic partnership</span></div></div>
+<div class="vs-head" aria-hidden="true"><div class="vs-hold">Traditional client acquisition</div><div class="vs-hmid"></div><div class="vs-hsaar"><picture><source srcset="assets/img/logo-dark.svg" media="(prefers-color-scheme: dark)"><img class="logo-light" src="assets/img/logo.svg" alt="" width="76" height="20"><img class="logo-dark" src="assets/img/logo-dark.svg" alt="" aria-hidden="true" width="76" height="20"></picture><span>Strategic partnership</span></div></div>
 <ul class="vs-rows">{vs_rows}</ul>
 </div>
 <div class="grid g3 why-trio">
@@ -690,7 +719,7 @@ _eb_opts = ''.join(f'<option value="{b}">{b}</option>' for b in EBITDA_BANDS)
 _sr_opts = ''.join(f'<option value="{r}">{r}</option>' for r in SELL_REASONS)
 _tl_opts = ''.join(f'<option value="{t}">{t}</option>' for t in MGMT_TIMELINES)
 
-INTAKE_HEAD = '''<link rel="stylesheet" href="assets/css/intake.css?v=3">
+INTAKE_HEAD = '''<link rel="stylesheet" href="assets/css/intake.css?v=4">
 <script defer src="assets/js/intake.js?v=2"></script>
 '''
 
