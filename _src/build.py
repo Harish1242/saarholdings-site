@@ -688,8 +688,8 @@ _eb_opts = ''.join(f'<option value="{b}">{b}</option>' for b in EBITDA_BANDS)
 _sr_opts = ''.join(f'<option value="{r}">{r}</option>' for r in SELL_REASONS)
 _tl_opts = ''.join(f'<option value="{t}">{t}</option>' for t in MGMT_TIMELINES)
 
-INTAKE_HEAD = '''<link rel="stylesheet" href="assets/css/intake.css?v=1">
-<script defer src="assets/js/intake.js?v=1"></script>
+INTAKE_HEAD = '''<link rel="stylesheet" href="assets/css/intake.css?v=2">
+<script defer src="assets/js/intake.js?v=2"></script>
 '''
 
 sell_body = f'''

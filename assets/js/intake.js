@@ -30,7 +30,7 @@
     return (bytes / (1024 * 1024)).toFixed(1) + " MB";
   }
 
-  function showStep(n) {
+  function showStep(n, shouldScroll) {
     currentStep = n;
     steps.forEach(function (el) {
       var s = Number(el.getAttribute("data-step"));
@@ -46,7 +46,7 @@
       if (prog) prog.hidden = true;
     }
     var card = form.closest(".intake-card");
-    if (card && typeof card.scrollIntoView === "function") {
+    if (shouldScroll && card && typeof card.scrollIntoView === "function") {
       var rect = card.getBoundingClientRect();
       if (rect.top < 0 || rect.top > window.innerHeight * 0.4) {
         card.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -288,7 +288,7 @@
     if (!btn) return;
     var target = Number(btn.getAttribute("data-go"));
     if (target > currentStep && !validateStep(currentStep)) return;
-    showStep(target);
+    showStep(target, true);
   });
 
   // Clear inline error & autosave on input/change
@@ -316,7 +316,7 @@
   // Submit handler
   form.addEventListener("submit", function (e) {
     e.preventDefault();
-    if (!validateStep(1)) { showStep(1); return; }
+    if (!validateStep(1)) { showStep(1, false); return; }
     if (!validateStep(2)) { showStep(2); return; }
     if (!validateStep(3)) { showStep(3); return; }
 
@@ -372,7 +372,7 @@
         try { localStorage.removeItem(storageKey); } catch (_) {}
         var refEl = form.querySelector("[data-ref-code]");
         if (refEl) refEl.textContent = out.json.reference || "SAAR-RECEIVED";
-        showStep(4);
+        showStep(4, true);
       })
       .catch(function () {
         if (bannerErrEl) {
