@@ -84,11 +84,11 @@ def login_nav():
             f'<button class="btn-login" type="button" id="login-btn" aria-expanded="false" aria-haspopup="menu" aria-controls="login-menu">Login {ic("chev","ic chev")}</button>'
             f'<div class="login-panel" id="login-menu" role="menu" aria-labelledby="login-btn">{items}</div></div>')
 
-NAV = [('index.html','Home'),('pathways.html','Sell Your Business'),('holdings.html','Our Companies'),('partners.html','Partner Network'),('board.html','Board &amp; Leadership'),('board.html','Team'),('enquiry.html','Contact')]
+NAV = [('index.html','Home'),('pathways.html','Value Pathways'),('sell.html','Sell Your Business'),('management.html','Operational Management'),('holdings.html','Our Companies'),('partners.html','Partner Network'),('board.html','Board &amp; Leadership'),('enquiry.html','Contact')]
 HEADER_NAV = [('index.html','Home'),('pathways.html','Value Pathways'),('holdings.html','Holdings'),('partners.html','Partner Network'),('board.html','Board &amp; Leadership')]
 PARTNER_ENQ = 'enquiry.html?source=partner&amp;purpose=Partnership'
 
-def page(fname, title, desc, body, extra_head=''):
+def page(fname, title, desc, body, extra_head='', body_class=''):
     url = SITE + '/' + ('' if fname=='index.html' else fname)
     seen_cur = False
     def nav_link(h, t):
@@ -125,7 +125,7 @@ def page(fname, title, desc, body, extra_head=''):
 <link rel="stylesheet" href="assets/css/site.css?v=16">
 {extra_head}<script defer src="https://os.saarholdings.co.uk/api/analytics/beacon.js" data-site="saarholdings.co.uk"></script>
 </head>
-<body>
+<body{f' class="{body_class}"' if body_class else ''}>
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav"><div class="wrap nav-in">
 <a class="brand" href="index.html" aria-label="SAAR Holdings Ltd home"><img src="assets/img/logo.svg" alt="SAAR" width="114" height="30"></a>
@@ -280,14 +280,14 @@ path_body = f'''
 <div class="fact reveal"><span class="icb b-green">{ic("shield")}</span><div><b>Minimal or no equity</b><span>Ownership stays with you.</span></div></div>
 <div class="fact reveal"><span class="icb b-indigo">{ic("clock")}</span><div><b>12 to 36 months</b><span>Typical term, rolling.</span></div></div>
 </div>
-<div class="cta-row"><a class="btn" href="enquiry.html?purpose=Operational%20Management">Talk about management {ic("arrow","ic ic-sm")}</a></div>
+<div class="cta-row"><a class="btn" href="management.html">Talk about management {ic("arrow","ic ic-sm")}</a></div>
 </div></section>
 
 <section class="sec sec-tint" id="acquisitions"><div class="wrap">
 <div class="sec-head c" id="acquire"><p class="eyebrow">Pathway 2</p><h2>Strategic <em>Acquisitions</em></h2><p class="muted">A full buyout, handled end to end with our legal and finance partners.</p></div>
 <ol class="tl"><span class="fill" aria-hidden="true"></span>{''.join(f'<li class="reveal"><span class="dot">{n}</span><div class="card"><h4>{t}<small>{w}</small></h4><p>{p}</p></div></li>' for n,(t,w,p) in enumerate(ACQ,1))}</ol>
 <div class="clock reveal"><div class="k">30–90</div><p><b style="color:#fff">days to completion, typically.</b><br>Every deal is different; we agree the timetable with you at heads of terms.</p></div>
-<div class="cta-row" style="justify-content:center"><a class="btn" href="enquiry.html?purpose=Strategic%20Acquisition%20%2F%20sell%20my%20business">Talk about selling {ic("arrow","ic ic-sm")}</a></div>
+<div class="cta-row" style="justify-content:center"><a class="btn" href="sell.html">Talk about selling {ic("arrow","ic ic-sm")}</a></div>
 </div></section>
 {band('Not sure which pathway fits?','Tell us about your business and we will recommend the right route.','enquiry.html','Ask a director')}
 '''
@@ -553,10 +553,14 @@ priv_body = f'''
 <article class="card reveal">
 <h2>Who is responsible</h2>
 <p>The data controller is SAAR Holdings Ltd, a company registered in Scotland (company number SC878352) and based in Glasgow.</p>
+<h2>Confidentiality &amp; Non-Disclosure Agreement (NDA)</h2>
+<p>We treat every business sale and operational management enquiry in strict confidence. Before any detailed review, document exchange or substantive discussions take place, SAAR Holdings Ltd will sign a formal Non-Disclosure Agreement (NDA) with you. No information, financial details or documents you share will ever be disclosed outside SAAR Holdings without your explicit written permission.</p>
+<h2>UK Data Protection Act &amp; UK GDPR compliance</h2>
+<p>SAAR Holdings Ltd handles all personal and business information strictly in accordance with the UK Data Protection Act 2018 and UK GDPR. Your data and any optional documents or photos you choose to upload are stored privately inside our encrypted internal system (never on public URLs) and are accessible only to authorised SAAR directors.</p>
 <h2>What we collect</h2>
-<p>When you send an enquiry through this website, we collect your name, email address, phone number (optional) and the message or enquiry details you provide. We also record which group company the enquiry is for and the purpose you select, so we can route it correctly.</p>
+<p>When you submit an enquiry or intake form through this website, we collect your contact details (name, email address, phone number and preferred contact time), the business information you provide, your consent timestamp, and any optional documents, photos or notes you choose to attach. You never have to upload documents upfront — you are welcome to leave a note and share them only after an NDA is signed or when we speak.</p>
 <h2>How we use it</h2>
-<p>We use enquiry data solely to read and respond to enquiries, evaluate potential business acquisitions or partnerships, and manage follow-up discussions. We do not sell this information, and we do not use it for unrelated marketing.</p>
+<p>We use enquiry data solely to read and respond to enquiries, evaluate potential business acquisitions, operational management mandates or partnerships, and manage follow-up discussions. We do not sell this information, share it with third parties, or use it for unrelated marketing.</p>
 <h2>How long we keep it</h2>
 <p>We keep enquiry data only as long as needed to handle the enquiry and any resulting discussions. If an enquiry does not progress, we keep it for up to 24 months, unless the law requires us to keep it longer.</p>
 <h2>Your rights</h2>
@@ -567,9 +571,447 @@ priv_body = f'''
 </div></section>
 '''
 
+
+# ---------------- SELL & OPERATIONAL MANAGEMENT INTAKE FORMS ----------------
+INTAKE_SECTORS = [
+    'Convenience store / Newsagent / Off-licence',
+    'Hospitality / Café / Restaurant / Takeaway',
+    'Retail / High street shop',
+    'E-commerce / Online retail',
+    'Logistics / Haulage / Transport',
+    'Trades / Construction / Property services',
+    'Care / Healthcare / Pharmacy',
+    'Manufacturing / Wholesale',
+    'Professional / B2B services',
+    'Other',
+]
+TURNOVER_BANDS = [
+    'Under £100k',
+    '£100k – £250k',
+    '£250k – £500k',
+    '£500k – £1m',
+    '£1m – £2.5m',
+    '£2.5m – £5m',
+    '£5m+',
+    'Prefer not to say yet',
+]
+EBITDA_BANDS = [
+    'Break-even / Loss-making',
+    'Under £50k',
+    '£50k – £100k',
+    '£100k – £250k',
+    '£250k – £500k',
+    '£500k+',
+    'Prefer not to say yet',
+]
+SELL_REASONS = [
+    'Retirement',
+    'Health or family reasons',
+    'Moving on to a new venture',
+    'Relocation',
+    'Looking to step back from day-to-day running',
+    'Financial / restructuring',
+    'Other',
+]
+MGMT_TIMELINES = [
+    'Immediately (within 30 days)',
+    '1 – 3 months',
+    '3 – 6 months',
+    '6+ months / Exploring options',
+]
+TRUST_STRIP = '''<div class="trust-strip" role="note" aria-label="Confidentiality guarantee">
+<span><i class="dot" aria-hidden="true"></i>100% confidential</span>
+<span><i class="dot" aria-hidden="true"></i>NDA signed before detailed discussions</span>
+<span><i class="dot" aria-hidden="true"></i>UK Data Protection Act compliant</span>
+<span><i class="dot" aria-hidden="true"></i>Direct to SAAR directors</span>
+</div>'''
+
+def _step3_and_success(form_id, prefix_example):
+    return f'''<div data-step="3" class="intake-step" hidden>
+<div class="step-head">
+<h2>Documents &amp; photos <span class="opt-tag">(optional)</span></h2>
+<p>You can attach accounts, a lease, or photos of the premises now — or skip this step and share them once an NDA is signed.</p>
+</div>
+<div class="fields">
+<div class="fld full">
+<label for="{form_id}-files">Upload files <span class="opt-tag">(optional · images, PDF, Word, Excel · max 25 MB each)</span></label>
+<div class="dropzone" data-dropzone>
+<input id="{form_id}-files" name="files" type="file" multiple accept=".jpg,.jpeg,.png,.webp,.heic,.heif,.pdf,.doc,.docx,.xls,.xlsx,.csv,image/*">
+<span class="dropzone-icon" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span>
+<strong>Tap to choose files or drag and drop here</strong>
+<small>Accounts, lease, premises photos, or other documents. Stored privately — never on public links.</small>
+</div>
+<span class="err" data-file-error role="alert"></span>
+<ul class="file-list" data-file-list></ul>
+</div>
+<div class="fld full" data-f="documentNotes">
+<label for="{form_id}-docnotes">Document notes or preferences <span class="opt-tag">(optional)</span></label>
+<textarea id="{form_id}-docnotes" name="documentNotes" placeholder="e.g. Happy to share accounts and lease once an NDA is signed, or discuss on our call."></textarea>
+<span class="err"></span>
+</div>
+<div class="fld full" data-f="consent">
+<label class="inline-check">
+<input type="checkbox" name="consent" value="true" required>
+<span>I agree that SAAR Holdings Ltd may review this enquiry and contact me in strict confidence in accordance with the <a href="privacy.html" target="_blank" rel="noopener">Privacy Notice</a> (UK Data Protection Act / UK GDPR).<span class="req-star" aria-hidden="true">*</span></span>
+</label>
+<span class="err"></span>
+</div>
+</div>
+<div class="intake-banner-err" data-form-error hidden role="alert"></div>
+<div class="step-actions">
+<button type="button" class="btn btn-ghost" data-go="2">Back</button>
+<button type="submit" class="btn">Submit confidential enquiry {ic("arrow","ic ic-sm")}</button>
+</div>
+</div>
+<div data-step="4" class="intake-step" hidden>
+<div class="thanks">
+<div class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></div>
+<h2>Enquiry received</h2>
+<p class="muted">Thank you — your details are safely with the SAAR Holdings directors.</p>
+<div class="ref-box">
+<small>Reference number</small>
+<strong data-ref-code>{prefix_example}</strong>
+</div>
+<div><button type="button" class="btn btn-ghost btn-sm" data-copy-ref>Copy reference</button></div>
+<ul class="next-steps">
+<li>We have emailed your confirmation and reference number from <strong>director@saarholdings.co.uk</strong>.</li>
+<li>A director will review your submission and reply within <strong>one working day</strong>.</li>
+<li>We will put a formal <strong>Non-Disclosure Agreement (NDA)</strong> in place before any detailed review or document sharing.</li>
+</ul>
+<div class="cta-row" style="justify-content:center"><a class="btn btn-ghost" href="index.html">Back to home</a><a class="btn btn-ghost" href="pathways.html">Value Pathways</a></div>
+</div>
+</div>'''
+
+_sec_opts = ''.join(f'<option value="{s}">{s}</option>' for s in INTAKE_SECTORS)
+_to_opts = ''.join(f'<option value="{b}">{b}</option>' for b in TURNOVER_BANDS)
+_eb_opts = ''.join(f'<option value="{b}">{b}</option>' for b in EBITDA_BANDS)
+_sr_opts = ''.join(f'<option value="{r}">{r}</option>' for r in SELL_REASONS)
+_tl_opts = ''.join(f'<option value="{t}">{t}</option>' for t in MGMT_TIMELINES)
+
+INTAKE_HEAD = '''<link rel="stylesheet" href="assets/css/intake.css?v=1">
+<script defer src="assets/js/intake.js?v=1"></script>
+'''
+
+sell_body = f'''
+<section class="intake-hero">{mesh()}<div class="wrap">
+<div class="intake-hero-top">
+<p class="eyebrow">Strategic Acquisitions</p>
+<a class="intake-switch" href="management.html">Looking for operational management instead? <strong>Switch form &rarr;</strong></a>
+</div>
+<h1>Sell Your <em>Business</em></h1>
+<p class="lede">Clean, discreet acquisitions — usually completed in 30 to 90 days. Tell us a little about your business in three short steps.</p>
+{TRUST_STRIP}
+</div></section>
+<section class="intake-sec"><div class="wrap intake-wrap">
+<div class="card intake-card">
+<ol class="intake-progress" aria-label="Form progress">
+<li class="on">1. About you</li>
+<li>2. Your business</li>
+<li>3. Documents</li>
+</ol>
+<form id="sell-intake-form" data-intake-form="sell" data-track="sell-intake-form" method="post" action="https://os.saarholdings.co.uk/api/public/intake" enctype="multipart/form-data" novalidate>
+<input type="text" name="_honey" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
+
+<div data-step="1" class="intake-step">
+<div class="step-head">
+<h2>About you</h2>
+<p>Direct to our directors — no brokers, no cold calls.</p>
+</div>
+<div class="fields">
+<div class="fld" data-f="name">
+<label for="sell-name">Full name<span class="req-star">*</span></label>
+<input id="sell-name" name="name" autocomplete="name" required placeholder="Your full name">
+<span class="err"></span>
+</div>
+<div class="fld" data-f="phone">
+<label for="sell-phone">Phone number<span class="req-star">*</span></label>
+<input id="sell-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="e.g. 07700 900123">
+<span class="err"></span>
+</div>
+<div class="fld" data-f="email">
+<label for="sell-email">Email address<span class="req-star">*</span></label>
+<input id="sell-email" name="email" type="email" inputmode="email" autocomplete="email" required placeholder="you@example.com">
+<span class="err"></span>
+</div>
+<div class="fld" data-f="bestTime">
+<label for="sell-time">Best time to contact <span class="opt-tag">(optional)</span></label>
+<input id="sell-time" name="bestTime" placeholder="e.g. Weekday mornings or after 6pm">
+<span class="err"></span>
+</div>
+</div>
+<div class="step-actions">
+<span></span>
+<button type="button" class="btn" data-go="2">Continue to business details {ic("arrow","ic ic-sm")}</button>
+</div>
+</div>
+
+<div data-step="2" class="intake-step" hidden>
+<div class="step-head">
+<h2>Your business</h2>
+<p>Rough figures are fine — we can verify details once an NDA is signed.</p>
+</div>
+<div class="fields">
+<div class="fld" data-f="businessName">
+<label for="sell-biz">Business name<span class="req-star">*</span></label>
+<input id="sell-biz" name="businessName" required placeholder="Trading or company name">
+<span class="err"></span>
+</div>
+<div class="fld" data-f="sector">
+<label for="sell-sector">Business type / sector<span class="req-star">*</span></label>
+<select id="sell-sector" name="sector" required><option value="">Select sector</option>{_sec_opts}</select>
+<span class="err"></span>
+</div>
+<div class="fld full" data-f="sectorOther" data-cond-sector-other hidden>
+<label for="sell-sector-other">Please specify your business type<span class="req-star">*</span></label>
+<input id="sell-sector-other" name="sectorOther" placeholder="Describe your sector or trade">
+<span class="err"></span>
+</div>
+<div class="fld" data-f="location">
+<label for="sell-loc">Town / city &amp; postcode<span class="req-star">*</span></label>
+<input id="sell-loc" name="location" required placeholder="e.g. Glasgow, G2 5TS">
+<span class="err"></span>
+</div>
+<div class="fld" data-f="yearsTrading">
+<label for="sell-years">Years trading <span class="opt-tag">(optional)</span></label>
+<input id="sell-years" name="yearsTrading" type="text" inputmode="numeric" placeholder="e.g. 8">
+<span class="err"></span>
+</div>
+<div class="fld" data-f="turnoverBand">
+<label for="sell-turnover">Annual turnover <span class="opt-tag">(optional)</span></label>
+<select id="sell-turnover" name="turnoverBand"><option value="">Select turnover band</option>{_to_opts}</select>
+<span class="err"></span>
+</div>
+<div class="fld" data-f="ebitdaBand">
+<label for="sell-ebitda">Annual profit / EBITDA <span class="opt-tag">(optional)</span></label>
+<select id="sell-ebitda" name="ebitdaBand"><option value="">Select profit band</option>{_eb_opts}</select>
+<span class="err"></span>
+</div>
+<div class="fld full" data-f="askingPrice">
+<label for="sell-asking">Asking price (£) <span class="opt-tag">(optional)</span></label>
+<input id="sell-asking" name="askingPrice" type="text" inputmode="decimal" placeholder="e.g. 150000">
+<label class="inline-check compact"><input type="checkbox" name="askingNotSure" value="true"><span>Not sure yet — open to valuation / discussion</span></label>
+<span class="err"></span>
+</div>
+<div class="fld full" data-f="tenure">
+<label>Leasehold or Freehold<span class="req-star">*</span></label>
+<div class="choice-grid">
+<label class="choice-pill"><input type="radio" name="tenure" value="Leasehold"><span>Leasehold</span></label>
+<label class="choice-pill"><input type="radio" name="tenure" value="Freehold"><span>Freehold</span></label>
+</div>
+<span class="err"></span>
+</div>
+<div class="cond-box" data-cond-leasehold hidden>
+<div class="fld" data-f="leaseYears">
+<label for="sell-lease-yrs">Lease years remaining <span class="opt-tag">(optional)</span></label>
+<input id="sell-lease-yrs" name="leaseYears" type="text" inputmode="numeric" placeholder="e.g. 10">
+<span class="err"></span>
+</div>
+<div class="fld" data-f="annualRent">
+<label for="sell-rent">Annual rent (£) <span class="opt-tag">(optional)</span></label>
+<input id="sell-rent" name="annualRent" type="text" inputmode="decimal" placeholder="e.g. 24000">
+<span class="err"></span>
+</div>
+</div>
+<div class="fld" data-f="staffCount">
+<label for="sell-staff">Number of staff <span class="opt-tag">(optional)</span></label>
+<input id="sell-staff" name="staffCount" type="text" inputmode="numeric" placeholder="e.g. 6">
+<span class="err"></span>
+</div>
+<div class="fld" data-f="reason">
+<label for="sell-reason">Reason for selling <span class="opt-tag">(optional)</span></label>
+<select id="sell-reason" name="reason"><option value="">Select reason</option>{_sr_opts}</select>
+<span class="err"></span>
+</div>
+<div class="fld full" data-f="reasonNotes">
+<label for="sell-reason-notes">Anything else about the business or sale? <span class="opt-tag">(optional)</span></label>
+<textarea id="sell-reason-notes" name="reasonNotes" placeholder="Key highlights, ideal timescale, or anything you would like us to know."></textarea>
+<span class="err"></span>
+</div>
+</div>
+<div class="step-actions">
+<button type="button" class="btn btn-ghost" data-go="1">Back</button>
+<button type="button" class="btn" data-go="3">Continue to documents {ic("arrow","ic ic-sm")}</button>
+</div>
+</div>
+
+{_step3_and_success('sell', 'SAAR-SELL-2612-001')}
+</form>
+<div class="autosave-note">
+<span data-autosave-status>No account required · Confidential submission</span>
+<span><a href="privacy.html">Privacy Notice &amp; NDA policy</a></span>
+</div>
+</div>
+</div></section>
+'''
+
+mgmt_body = f'''
+<section class="intake-hero">{mesh()}<div class="wrap">
+<div class="intake-hero-top">
+<p class="eyebrow">Operational Management</p>
+<a class="intake-switch" href="sell.html">Looking to sell your business instead? <strong>Switch form &rarr;</strong></a>
+</div>
+<h1>Operational <em>Management</em></h1>
+<p class="lede">Keep ownership of your business while SAAR runs day-to-day operations, staff, systems and accounts. Tell us what you need in three short steps.</p>
+{TRUST_STRIP}
+</div></section>
+<section class="intake-sec"><div class="wrap intake-wrap">
+<div class="card intake-card">
+<ol class="intake-progress" aria-label="Form progress">
+<li class="on">1. About you</li>
+<li>2. Your business</li>
+<li>3. Documents</li>
+</ol>
+<form id="management-intake-form" data-intake-form="management" data-track="management-intake-form" method="post" action="https://os.saarholdings.co.uk/api/public/intake" enctype="multipart/form-data" novalidate>
+<input type="text" name="_honey" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
+
+<div data-step="1" class="intake-step">
+<div class="step-head">
+<h2>About you</h2>
+<p>Direct to our directors — we reply within one working day.</p>
+</div>
+<div class="fields">
+<div class="fld" data-f="name">
+<label for="mgmt-name">Full name<span class="req-star">*</span></label>
+<input id="mgmt-name" name="name" autocomplete="name" required placeholder="Your full name">
+<span class="err"></span>
+</div>
+<div class="fld" data-f="phone">
+<label for="mgmt-phone">Phone number<span class="req-star">*</span></label>
+<input id="mgmt-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="e.g. 07700 900123">
+<span class="err"></span>
+</div>
+<div class="fld" data-f="email">
+<label for="mgmt-email">Email address<span class="req-star">*</span></label>
+<input id="mgmt-email" name="email" type="email" inputmode="email" autocomplete="email" required placeholder="you@example.com">
+<span class="err"></span>
+</div>
+<div class="fld" data-f="bestTime">
+<label for="mgmt-time">Best time to contact <span class="opt-tag">(optional)</span></label>
+<input id="mgmt-time" name="bestTime" placeholder="e.g. Weekday afternoons">
+<span class="err"></span>
+</div>
+</div>
+<div class="step-actions">
+<span></span>
+<button type="button" class="btn" data-go="2">Continue to business details {ic("arrow","ic ic-sm")}</button>
+</div>
+</div>
+
+<div data-step="2" class="intake-step" hidden>
+<div class="step-head">
+<h2>Your business &amp; handover goals</h2>
+<p>Tell us how the business runs today and what support you want from SAAR.</p>
+</div>
+<div class="fields">
+<div class="fld" data-f="businessName">
+<label for="mgmt-biz">Business name<span class="req-star">*</span></label>
+<input id="mgmt-biz" name="businessName" required placeholder="Trading or company name">
+<span class="err"></span>
+</div>
+<div class="fld" data-f="sector">
+<label for="mgmt-sector">Business type / sector<span class="req-star">*</span></label>
+<select id="mgmt-sector" name="sector" required><option value="">Select sector</option>{_sec_opts}</select>
+<span class="err"></span>
+</div>
+<div class="fld full" data-f="sectorOther" data-cond-sector-other hidden>
+<label for="mgmt-sector-other">Please specify your business type<span class="req-star">*</span></label>
+<input id="mgmt-sector-other" name="sectorOther" placeholder="Describe your sector or trade">
+<span class="err"></span>
+</div>
+<div class="fld" data-f="location">
+<label for="mgmt-loc">Town / city &amp; postcode<span class="req-star">*</span></label>
+<input id="mgmt-loc" name="location" required placeholder="e.g. Edinburgh, EH1 3DG">
+<span class="err"></span>
+</div>
+<div class="fld" data-f="yearsTrading">
+<label for="mgmt-years">Years trading <span class="opt-tag">(optional)</span></label>
+<input id="mgmt-years" name="yearsTrading" type="text" inputmode="numeric" placeholder="e.g. 5">
+<span class="err"></span>
+</div>
+<div class="fld" data-f="turnoverBand">
+<label for="mgmt-turnover">Annual turnover <span class="opt-tag">(optional)</span></label>
+<select id="mgmt-turnover" name="turnoverBand"><option value="">Select turnover band</option>{_to_opts}</select>
+<span class="err"></span>
+</div>
+<div class="fld" data-f="staffCount">
+<label for="mgmt-staff">Number of staff <span class="opt-tag">(optional)</span></label>
+<input id="mgmt-staff" name="staffCount" type="text" inputmode="numeric" placeholder="e.g. 8">
+<span class="err"></span>
+</div>
+<div class="fld full" data-f="tenure">
+<label>Leasehold or Freehold <span class="opt-tag">(optional)</span></label>
+<div class="choice-grid">
+<label class="choice-pill"><input type="radio" name="tenure" value="Leasehold"><span>Leasehold</span></label>
+<label class="choice-pill"><input type="radio" name="tenure" value="Freehold"><span>Freehold</span></label>
+</div>
+<span class="err"></span>
+</div>
+<div class="fld full" data-f="currentManagement">
+<label>Current management <span class="opt-tag">(optional)</span></label>
+<div class="choice-grid">
+<label class="choice-pill"><input type="radio" name="currentManagement" value="Owner-run"><span>Owner-run</span></label>
+<label class="choice-pill"><input type="radio" name="currentManagement" value="Manager-run"><span>Manager-run</span></label>
+<label class="choice-pill"><input type="radio" name="currentManagement" value="Staff-run"><span>Staff-run</span></label>
+</div>
+<span class="err"></span>
+</div>
+<div class="fld full" data-f="supportWanted">
+<label>What support do you want from SAAR? <span class="opt-tag">(optional · select all that apply)</span></label>
+<div class="choice-grid">
+<label class="choice-pill"><input type="checkbox" name="supportWanted" value="Operations"><span>Operations</span></label>
+<label class="choice-pill"><input type="checkbox" name="supportWanted" value="Management takeover"><span>Management takeover</span></label>
+<label class="choice-pill"><input type="checkbox" name="supportWanted" value="Turnaround"><span>Turnaround</span></label>
+<label class="choice-pill"><input type="checkbox" name="supportWanted" value="Other"><span>Other</span></label>
+</div>
+<input id="mgmt-support-notes" name="supportNotes" style="margin-top:8px" placeholder="Optional note on the support you are looking for">
+<span class="err"></span>
+</div>
+<div class="fld" data-f="timeline">
+<label for="mgmt-timeline">Preferred timeline<span class="req-star">*</span></label>
+<select id="mgmt-timeline" name="timeline" required><option value="">Select timeline</option>{_tl_opts}</select>
+<span class="err"></span>
+</div>
+<div class="fld" data-f="stayInvolved">
+<label>Do you want to stay involved? <span class="opt-tag">(optional)</span></label>
+<div class="choice-grid">
+<label class="choice-pill"><input type="radio" name="stayInvolved" value="Yes"><span>Yes</span></label>
+<label class="choice-pill"><input type="radio" name="stayInvolved" value="Partly"><span>Partly</span></label>
+<label class="choice-pill"><input type="radio" name="stayInvolved" value="No"><span>No</span></label>
+</div>
+<span class="err"></span>
+</div>
+<div class="fld full" data-f="stayInvolvedNotes">
+<label for="mgmt-involved-notes">Involvement notes <span class="opt-tag">(optional)</span></label>
+<input id="mgmt-involved-notes" name="stayInvolvedNotes" placeholder="e.g. Monthly reporting call only, or hands-off completely">
+<span class="err"></span>
+</div>
+<div class="fld full" data-f="reason">
+<label for="mgmt-reason">Reason for handing over operations <span class="opt-tag">(optional)</span></label>
+<textarea id="mgmt-reason" name="reason" placeholder="Tell us what is prompting the handover and what a great outcome looks like for you."></textarea>
+<span class="err"></span>
+</div>
+</div>
+<div class="step-actions">
+<button type="button" class="btn btn-ghost" data-go="1">Back</button>
+<button type="button" class="btn" data-go="3">Continue to documents {ic("arrow","ic ic-sm")}</button>
+</div>
+</div>
+
+{_step3_and_success('mgmt', 'SAAR-OPS-2612-001')}
+</form>
+<div class="autosave-note">
+<span data-autosave-status>No account required · Confidential submission</span>
+<span><a href="privacy.html">Privacy Notice &amp; NDA policy</a></span>
+</div>
+</div>
+</div></section>
+'''
+
 PAGES = [
  ('index.html','SAAR Holdings Ltd | We build. We hold. We grow. | Glasgow','SAAR Holdings Ltd is based in Glasgow, registered in Scotland, and acquires, operates and grows UK businesses across retail, food, e-commerce and more.',home_body,home_ld),
  ('pathways.html','Value Pathways: Operational Management & Acquisitions | SAAR Holdings','Keep your business and let SAAR run it under a Management Services Agreement, or sell it through a clean 30 to 90 day acquisition. SAAR Holdings Ltd is based in Glasgow, registered in Scotland.',path_body,''),
+ ('sell.html','Sell Your Business | Strategic Acquisitions | SAAR Holdings Ltd','Sell your UK business cleanly and confidentially to SAAR Holdings Ltd. NDA signed before detailed discussions. Reply within one working day.',sell_body,INTAKE_HEAD),
+ ('management.html','Operational Management | Hand Over Operations | SAAR Holdings Ltd','Keep ownership of your UK business while SAAR Holdings Ltd manages day-to-day operations, staff, systems and accounts. NDA signed before detailed discussions.',mgmt_body,INTAKE_HEAD),
  ('holdings.html','Holdings: A Portfolio Built to Compound | SAAR Holdings','SAAR Convenience Store Ltd, DENPAD Ltd, SAAR Intelligence, Wrap Republic, Morning Crumbs and the SAAR pipeline. SAAR Holdings Ltd is based in Glasgow, registered in Scotland.',hold_body,''),
  ('partners.html','Partner Network | SAAR Holdings Ltd','Law firms, accountants, finance providers, healthcare professionals, industry specialists and consultants who work with SAAR Holdings. Based in Glasgow, registered in Scotland.',part_body,''),
  ('board.html','Board & Leadership | SAAR Holdings Ltd','Meet the directors of SAAR Holdings Ltd: Harish Manderna, Founder and Director, and Asif Raza, Director and Co-founder. Based in Glasgow, registered in Scotland.',board_body,''),
@@ -579,7 +1021,7 @@ PAGES = [
 ]
 for f,t,d,b,x in PAGES:
     t = t.replace('&','&amp;')
-    h = page(f,t,d,b,x)
+    h = page(f,t,d,b,x, body_class='intake-page' if f in ('sell.html','management.html') else '')
     if f == '404.html':  # served for any missing path (e.g. /a/b/c), so make assets and links absolute
         h = h.replace('<head>','<head>\n<base href="/">',1).replace('<a class="skip" href="#main">Skip to content</a>','')
     open(os.path.join(OUT,f),'w').write(h)
@@ -587,6 +1029,6 @@ for f,t,d,b,x in PAGES:
 REDIR = {'people.html':'board.html','contact.html':'enquiry.html','operations.html':'pathways.html#operational','acquisitions.html':'pathways.html#acquisitions','services.html':'pathways.html'}
 for o,n in REDIR.items():
     open(os.path.join(OUT,o),'w').write(f'<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><title>Moved | SAAR Holdings Ltd</title><meta name="robots" content="noindex"><link rel="canonical" href="{SITE}/{n.split("#")[0]}"><meta http-equiv="refresh" content="0;url={n}"><script defer src="https://os.saarholdings.co.uk/api/analytics/beacon.js" data-site="saarholdings.co.uk"></script></head><body><p>This page has moved: <a href="{n}">{n}</a></p></body></html>\n')
-open(os.path.join(OUT,'sitemap.xml'),'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{SITE}/{"" if f=="index.html" else f}</loc><lastmod>2026-12-04</lastmod></url>\n' for f,*_ in PAGES if f!='404.html')+'</urlset>\n')
+open(os.path.join(OUT,'sitemap.xml'),'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{SITE}/{"" if f=="index.html" else f}</loc><lastmod>2026-12-23</lastmod></url>\n' for f,*_ in PAGES if f!='404.html')+'</urlset>\n')
 open(os.path.join(OUT,'robots.txt'),'w').write(f'User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n')
 print('built')
