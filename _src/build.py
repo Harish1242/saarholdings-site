@@ -123,7 +123,8 @@ def page(fname, title, desc, body, extra_head=''):
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/site.css?v=16">
-{extra_head}</head>
+{extra_head}<script defer src="https://os.saarholdings.co.uk/api/analytics/beacon.js" data-site="saarholdings.co.uk"></script>
+</head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav"><div class="wrap nav-in">
@@ -585,7 +586,7 @@ for f,t,d,b,x in PAGES:
 # redirects for old URLs (treasury intentionally removed)
 REDIR = {'people.html':'board.html','contact.html':'enquiry.html','operations.html':'pathways.html#operational','acquisitions.html':'pathways.html#acquisitions','services.html':'pathways.html'}
 for o,n in REDIR.items():
-    open(os.path.join(OUT,o),'w').write(f'<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><title>Moved | SAAR Holdings Ltd</title><meta name="robots" content="noindex"><link rel="canonical" href="{SITE}/{n.split("#")[0]}"><meta http-equiv="refresh" content="0;url={n}"></head><body><p>This page has moved: <a href="{n}">{n}</a></p></body></html>\n')
+    open(os.path.join(OUT,o),'w').write(f'<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><title>Moved | SAAR Holdings Ltd</title><meta name="robots" content="noindex"><link rel="canonical" href="{SITE}/{n.split("#")[0]}"><meta http-equiv="refresh" content="0;url={n}"><script defer src="https://os.saarholdings.co.uk/api/analytics/beacon.js" data-site="saarholdings.co.uk"></script></head><body><p>This page has moved: <a href="{n}">{n}</a></p></body></html>\n')
 open(os.path.join(OUT,'sitemap.xml'),'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{SITE}/{"" if f=="index.html" else f}</loc><lastmod>2026-12-04</lastmod></url>\n' for f,*_ in PAGES if f!='404.html')+'</urlset>\n')
 open(os.path.join(OUT,'robots.txt'),'w').write(f'User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n')
 print('built')
