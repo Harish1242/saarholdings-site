@@ -302,4 +302,64 @@
       });
     });
   })();
+
+  /* ===== v3 motion (23 Dec 2026): nav height, scroll progress, staggered reveals, hero parallax, card depth ===== */
+  (function(){
+    var root=d.documentElement, reduce=matchMedia('(prefers-reduced-motion: reduce)');
+    /* expose sticky header height for section framing */
+    function navH(){if(nav)root.style.setProperty('--navh',Math.round(nav.getBoundingClientRect().height)+'px')}
+    navH();addEventListener('resize',navH,{passive:true});addEventListener('load',navH);
+
+    /* scroll progress line on the header's bottom edge */
+    var prog=null;
+    if(nav){prog=d.createElement('span');prog.className='scroll-prog';prog.setAttribute('aria-hidden','true');nav.appendChild(prog)}
+
+    /* staggered scroll reveals: section headings + existing .reveal items, 60ms per sibling */
+    var heads=[].slice.call(d.querySelectorAll('main .sec-head, main .split > div:first-child:not(.reveal)'));
+    heads.forEach(function(h){if(!h.classList.contains('reveal'))h.classList.add('rv-head')});
+    d.querySelectorAll('.reveal').forEach(function(el){
+      var p=el.parentNode, sibs=[].slice.call(p.children).filter(function(c){return c.classList&&c.classList.contains('reveal')});
+      var i=sibs.indexOf(el); if(i>0)el.style.setProperty('--rv-d',Math.min(i,8)*60+'ms');
+    });
+    if('IntersectionObserver' in window){
+      var ho=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');ho.unobserve(e.target)}})},{threshold:.1,rootMargin:'0px 0px -4% 0px'});
+      heads.forEach(function(h){ho.observe(h)});
+    } else heads.forEach(function(h){h.classList.add('in')});
+    /* safety net: nothing may stay hidden (e.g. observer never fires, print, deep links) */
+    setTimeout(function(){
+      var vh=innerHeight;
+      d.querySelectorAll('.reveal:not(.in),.rv-head:not(.in)').forEach(function(el){var r=el.getBoundingClientRect();if(r.top<vh&&r.bottom>0)el.classList.add('in')});
+    },2500);
+    addEventListener('beforeprint',function(){root.classList.add('rv-safe')});
+
+    /* hero backdrop parallax + progress, one rAF per scroll */
+    var media=d.querySelector('.hero .hero-media'), ticking=false;
+    function frame(){
+      ticking=false;
+      var y=scrollY||root.scrollTop||0, max=root.scrollHeight-innerHeight;
+      if(prog)prog.style.setProperty('--sp',max>0?Math.min(1,Math.max(0,y/max)).toFixed(4):0);
+      if(media&&!reduce.matches&&innerWidth>=1024){var h=media.parentNode.offsetHeight||innerHeight;var off=Math.min(y,h)*0.18;media.style.transform='translate3d(0,'+off.toFixed(1)+'px,0) scale('+(1+Math.min(y,h)/h*0.04).toFixed(4)+')'}
+      else if(media)media.style.transform='';
+    }
+    function req(){if(!ticking){ticking=true;requestAnimationFrame(frame)}}
+    addEventListener('scroll',req,{passive:true});addEventListener('resize',req,{passive:true});frame();
+
+    /* pointer-tracking sheen and subtle 3D lift on key cards */
+    var fine=matchMedia('(hover:hover) and (pointer:fine)');
+    if(fine.matches&&!reduce.matches){
+      var sel='.card.sector,.card.teaser,.metric,.why-trio .card,.count,.fact,.take .take-tile,.leader,.card.pipe';
+      d.querySelectorAll(sel).forEach(function(c){
+        c.classList.add('sheen');
+        var raf=0,ev=null;
+        c.addEventListener('pointerenter',function(){c.classList.add('sheen-on','tilting')});
+        c.addEventListener('pointermove',function(e){ev=e;if(raf)return;raf=requestAnimationFrame(function(){
+          raf=0;var r=c.getBoundingClientRect();var px=(ev.clientX-r.left)/r.width,py=(ev.clientY-r.top)/r.height;
+          c.style.setProperty('--mx',(px*100).toFixed(1)+'%');c.style.setProperty('--my',(py*100).toFixed(1)+'%');
+          var ry=((px-.5)*6).toFixed(2),rx=((.5-py)*6).toFixed(2);
+          c.style.transform='perspective(1000px) rotateX('+Math.max(-3,Math.min(3,rx))+'deg) rotateY('+Math.max(-3,Math.min(3,ry))+'deg) translateY(-4px)';
+        })});
+        c.addEventListener('pointerleave',function(){c.classList.remove('sheen-on');c.style.transform='';setTimeout(function(){c.classList.remove('tilting')},300)});
+      });
+    }
+  })();
 })();
