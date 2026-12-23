@@ -984,3 +984,36 @@ input[type="date"]::-webkit-calendar-picker-indicator,input[type="file"]::file-s
 *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
 .card:hover,.card:active,.btn:hover,.btn:active,.metric:hover,.take .take-tile:hover,.choice:hover,.fact:hover,.line:hover,.tile:hover .in,.hero .chips .chip:hover{transform:none}
 }
+
+/* ===== Connector-line bleed fix (23 Dec 2026) =====
+   Step badges on pathways.html get an opaque base under their colour tint so the connector lines can never show through,
+   and the acquisitions timeline line is drawn segment-by-segment so it starts at the centre of badge 1 and ends at the centre of badge 6. */
+.flow .node,.tl .dot{z-index:2;background-color:var(--white)}
+.flow::before,.flow .flow-prog{z-index:0}
+.flow .node{background-image:linear-gradient(160deg,var(--tcbg),var(--white) 90%)}
+.tl .dot{background-image:linear-gradient(160deg,var(--tcbg),var(--white) 90%)}
+.flow li.sel .node,.flow .flow-btn[aria-pressed=true] .node,.flow li:target .node{background-color:var(--white);background-image:linear-gradient(150deg,color-mix(in srgb,var(--tc) 80%,#fff),var(--tc))}
+.tl li.open .dot,.tl li:hover .dot{background-color:var(--white);background-image:linear-gradient(150deg,color-mix(in srgb,var(--tcs) 80%,#fff),var(--tcs))}
+
+/* timeline: hide the single continuous track/fill (its bottom was fixed to the list, so it ran past badge 6)
+   and draw one connector per gap, from each badge centre to the next badge centre */
+.tl::before,.tl .fill{display:none}
+.tl li{position:relative}
+.tl li:not(:last-child)::before,.tl li:not(:last-child)::after{content:"";position:absolute;left:27px;top:28px;width:2px;height:calc(100% + 14px);z-index:0;pointer-events:none}
+.tl li:not(:last-child)::before{background:var(--line)}
+.tl li:not(:last-child)::after{background:var(--gold);transform:scaleY(0);transform-origin:top;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.tl.in li:not(:last-child)::after{transform:scaleY(1);transition-duration:.3s;transition-delay:calc(var(--i,0) * .3s)}
+.tl.in li.tlc-1::after{transition-delay:0s}
+.tl.in li.tlc-2::after{transition-delay:.3s}
+.tl.in li.tlc-3::after{transition-delay:.6s}
+.tl.in li.tlc-4::after{transition-delay:.9s}
+.tl.in li.tlc-5::after{transition-delay:1.2s}
+.no-js .tl li:not(:last-child)::after{transform:scaleY(1)}
+
+@media (prefers-color-scheme: dark){
+.flow .node,.tl .dot{background-color:var(--white)}
+.flow .node,.tl .dot{background-image:linear-gradient(160deg,var(--tcbg),var(--white) 90%)}
+.flow li.sel .node,.flow .flow-btn[aria-pressed=true] .node,.flow li:target .node{background-color:var(--white);background-image:linear-gradient(150deg,color-mix(in srgb,var(--tc) 92%,#fff),var(--tc))}
+.tl li.open .dot,.tl li:hover .dot{background-color:var(--white);background-image:linear-gradient(150deg,color-mix(in srgb,var(--tcs) 85%,#fff),var(--tcs))}
+}
+@media (prefers-reduced-motion:reduce){.tl li:not(:last-child)::after{transition:none!important}}
