@@ -456,29 +456,6 @@ part_body = f'''
 </div>
 </div></section>
 
-<section class="sec" id="partner-categories"><div class="wrap">
-<div class="sec-head c"><p class="eyebrow">Partner categories</p><h2>Six ways to <em>join the network</em></h2>
-<p class="muted">SAAR Holdings is building a network across six key categories. We welcome partners across Scotland, England and Wales.</p></div>
-<div class="grid g3">
-<article class="card reveal"><span class="icb b-navy">{ic("scale")}</span><h3>Law firms</h3><p>Corporate, commercial, employment and property law. Due diligence, contracts, compliance and transaction execution.</p></article>
-<article class="card reveal"><span class="icb b-teal">{ic("calc")}</span><h3>Accounting firms</h3><p>Audit, tax planning, management accounts, financial reporting and company secretarial services.</p></article>
-<article class="card reveal"><span class="icb b-rose">{ic("stetho")}</span><h3>Healthcare professionals</h3><p>Doctors, nurses, care specialists and clinical consultants for healthcare sector acquisitions.</p></article>
-<article class="card reveal"><span class="icb b-amber">{ic("bank")}</span><h3>Business finance providers</h3><p>Asset finance, invoice factoring, commercial mortgages and growth funding specialists.</p></article>
-<article class="card reveal"><span class="icb b-indigo">{ic("wrench")}</span><h3>Industry specialists</h3><p>Hospitality, cold storage, lettings, logistics, food service, manufacturing, transportation, import, export and shipping experts.</p></article>
-<article class="card reveal"><span class="icb b-violet">{ic("compass")}</span><h3>Business consultants</h3><p>Turnaround specialists, M&amp;A advisers, operations consultants and HR experts.</p></article>
-</div>
-</div></section>
-
-<section class="sec sec-tint" id="co-investment"><div class="wrap">
-<div class="sec-head c"><p class="eyebrow">Co-investment</p><h2>Optional, <em>deal by deal</em></h2>
-<p class="muted">Co-investment is optional. It is never a fee for joining the network.</p></div>
-<div class="grid g3">
-<article class="card reveal"><span class="icb b-navy">{ic("search")}</span><h3>First look in your sector</h3><p>When we identify an acquisition target in your sector, Strategic Partners receive first-look investment rights before external investors.</p></article>
-<article class="card reveal"><span class="icb b-teal">{ic("file")}</span><h3>Assessed deal by deal</h3><p>Each opportunity is assessed individually, with full due diligence. Minimum thresholds vary by deal size.</p></article>
-<article class="card reveal"><span class="icb b-green">{ic("shield")}</span><h3>Never a joining fee</h3><p>You can join and work with us without investing. Co-investment is never a charge for being a partner.</p></article>
-</div>
-</div></section>
-
 <section class="sec" id="content-visibility"><div class="wrap">
 <div class="sec-head c"><p class="eyebrow">Content and visibility</p><h2>Guest articles, <em>with your name on them</em></h2>
 <p class="muted">Strategic Partners can contribute guest articles. With your agreement, we share them across our LinkedIn, Instagram and X, and feature selected pieces on this website. Published with full author attribution. Free for all Strategic Partners.</p></div>
