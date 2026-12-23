@@ -126,7 +126,7 @@ def page(fname, title, desc, body, extra_head='', body_class=''):
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=18">
+<link rel="stylesheet" href="assets/css/site.css?v=19">
 {extra_head}<script defer src="https://os.saarholdings.co.uk/api/analytics/beacon.js" data-site="saarholdings.co.uk"></script>
 </head>
 <body{f' class="{body_class}"' if body_class else ''}>
@@ -719,7 +719,7 @@ _eb_opts = ''.join(f'<option value="{b}">{b}</option>' for b in EBITDA_BANDS)
 _sr_opts = ''.join(f'<option value="{r}">{r}</option>' for r in SELL_REASONS)
 _tl_opts = ''.join(f'<option value="{t}">{t}</option>' for t in MGMT_TIMELINES)
 
-INTAKE_HEAD = '''<link rel="stylesheet" href="assets/css/intake.css?v=4">
+INTAKE_HEAD = '''<link rel="stylesheet" href="assets/css/intake.css?v=5">
 <script defer src="assets/js/intake.js?v=2"></script>
 '''
 

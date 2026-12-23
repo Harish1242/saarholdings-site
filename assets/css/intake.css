@@ -373,3 +373,37 @@
   .intake-banner-err{background:var(--errbg);border-color:rgba(245,122,149,.36);color:var(--errfg)}
   .intake-hero .mesh{opacity:.5}
 }
+
+
+/* ===== Theme v2 (23 Dec 2026): Apple/Google form feel. Visual only; fields, validation and intake wiring unchanged. ===== */
+.intake-card{box-shadow:inset 0 1px 0 rgba(255,255,255,.7),var(--sh)}
+.choice-pill{transition:transform .35s var(--ease,cubic-bezier(.22,1,.36,1)),border-color .25s ease,background .25s ease,box-shadow .35s var(--ease,cubic-bezier(.22,1,.36,1)),color .25s ease}
+.choice-pill:hover{transform:translateY(-1px);border-color:var(--gl);box-shadow:0 10px 20px -14px rgba(255,51,0,.5)}
+.choice-pill:active{transform:scale(.97)}
+.choice-pill:has(input:checked){box-shadow:0 0 0 3px rgba(255,51,0,.14)}
+.choice-pill:has(input:focus-visible){outline:2px solid var(--goldt);outline-offset:2px}
+.inline-check{transition:border-color .25s ease,background .25s ease,box-shadow .3s ease}
+.inline-check:hover{border-color:var(--gl)}
+.inline-check:has(input:checked){border-color:var(--gold)}
+.inline-check:has(input:focus-visible){outline:2px solid var(--goldt);outline-offset:2px}
+.dropzone{transition:border-color .25s ease,background .25s ease,box-shadow .35s var(--ease,cubic-bezier(.22,1,.36,1))}
+.dropzone:hover,.dropzone.over{box-shadow:0 14px 28px -20px rgba(255,51,0,.55)}
+.dropzone-icon{box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 6px 14px -8px rgba(17,17,20,.3);color:var(--goldt)}
+.file-item{transition:border-color .25s ease,box-shadow .3s ease}
+.file-rm{border-radius:10px;transition:border-color .25s ease,color .25s ease,transform .3s var(--ease,cubic-bezier(.22,1,.36,1))}
+.file-rm:active{transform:scale(.94)}
+.intake-step{animation:intakeFade .24s cubic-bezier(.22,1,.36,1) both}
+.intake-progress li::before{transition:background .35s cubic-bezier(.22,1,.36,1)}
+.trust-strip{box-shadow:inset 0 1px 0 rgba(255,255,255,.6)}
+.ref-box{box-shadow:0 0 0 4px rgba(255,51,0,.08)}
+.intake-switch{transition:color .25s ease}
+@media (prefers-color-scheme: dark){
+.intake-card{box-shadow:inset 0 1px 0 rgba(255,255,255,.05),var(--sh)}
+.dropzone-icon{box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.trust-strip{box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+.choice-pill:has(input:checked){background:rgba(255,69,20,.14)}
+}
+@media (prefers-reduced-motion:reduce){
+.choice-pill,.choice-pill:hover,.choice-pill:active,.file-rm:active{transition-duration:.01ms!important;transform:none}
+.intake-step{animation-duration:.01ms!important}
+}
