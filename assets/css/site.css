@@ -1380,3 +1380,10 @@ html.psheet-lock,html.psheet-lock body{overflow:hidden}
  .psheet-links .cta-row{margin-top:8px}
 }
 .partners-grid .leader.person-card .pic{aspect-ratio:16/9.4}
+
+/* ===== v6 (24 Dec 2026): Board & Leadership as a natural scrolling page, no full-viewport section gaps ===== */
+html:has(body.page-board){scroll-snap-type:none}
+body.page-board main>section.sec,body.page-board footer.foot{min-height:0;display:block;scroll-snap-align:none}
+body.page-board main>section.sec{padding-top:clamp(44px,5vw,68px);padding-bottom:clamp(44px,5vw,68px)}
+body.page-board main>section.sec-partners{padding-top:clamp(20px,2.5vw,36px)}
+body.page-board .foot{margin-top:0}
