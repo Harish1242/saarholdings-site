@@ -363,4 +363,51 @@
       });
     }
   })();
+
+  /* ===== v5 (24 Dec 2026): Board & Leadership person cards open a profile sheet ===== */
+  (function(){
+    var sheet=d.getElementById('profile-sheet');
+    var cards=[].slice.call(d.querySelectorAll('.person-card[aria-controls="profile-sheet"]'));
+    if(!sheet||!cards.length)return;
+    var panel=sheet.querySelector('.psheet-panel'), media=sheet.querySelector('.psheet-media'),
+        roleEl=sheet.querySelector('.psheet-body .role'), nameEl=sheet.querySelector('#psheet-name'),
+        bioEl=sheet.querySelector('.psheet-bio'), chipsEl=sheet.querySelector('.psheet-body .chips'),
+        linksEl=sheet.querySelector('.psheet-links'), xBtn=sheet.querySelector('.psheet-x'), last=null, closeT=null;
+    function open(card){
+      clearTimeout(closeT);
+      var pic=card.querySelector('.pic picture')||card.querySelector('.pic');
+      media.innerHTML=''; if(pic){var cp=pic.cloneNode(true);cp.querySelectorAll('img').forEach(function(i){i.loading='eager';i.removeAttribute('id')});media.appendChild(cp)}
+      var r=card.querySelector('.role'); roleEl.textContent=r?r.textContent:'';
+      var n=card.querySelector('h2,h3'); nameEl.textContent=n?n.textContent:'';
+      bioEl.innerHTML=''; linksEl.innerHTML='';
+      var tpl=card.querySelector('template.profile-detail');
+      if(tpl){var frag=tpl.content.cloneNode(true);var cta=frag.querySelector('.cta-row');if(cta)linksEl.appendChild(cta);bioEl.appendChild(frag)}
+      var chips=card.querySelector('.chips'); chipsEl.innerHTML=chips?chips.innerHTML:''; chipsEl.hidden=!chips;
+      last=card; sheet.hidden=false; d.documentElement.classList.add('psheet-lock');
+      requestAnimationFrame(function(){requestAnimationFrame(function(){sheet.classList.add('open')})});
+      setTimeout(function(){xBtn.focus({preventScroll:true})},60);
+    }
+    function close(){
+      if(sheet.hidden)return;
+      sheet.classList.remove('open'); d.documentElement.classList.remove('psheet-lock');
+      closeT=setTimeout(function(){sheet.hidden=true},340);
+      if(last){try{last.focus({preventScroll:true})}catch(e){} last=null}
+    }
+    cards.forEach(function(card){
+      card.addEventListener('click',function(e){if(e.target.closest('a'))return;open(card)});
+      card.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '||e.key==='Spacebar'){e.preventDefault();open(card)}});
+    });
+    sheet.addEventListener('click',function(e){if(e.target.closest('[data-close]'))close()});
+    d.addEventListener('keydown',function(e){
+      if(sheet.hidden)return;
+      if(e.key==='Escape'){e.preventDefault();close();return}
+      if(e.key==='Tab'){
+        var f=[].slice.call(panel.querySelectorAll('a[href],button:not([disabled]),[tabindex]:not([tabindex="-1"])')).filter(function(el){return el.offsetParent!==null});
+        if(!f.length){e.preventDefault();panel.focus();return}
+        var first=f[0],lastF=f[f.length-1];
+        if(e.shiftKey&&(d.activeElement===first||d.activeElement===panel)){e.preventDefault();lastF.focus()}
+        else if(!e.shiftKey&&d.activeElement===lastF){e.preventDefault();first.focus()}
+      }
+    });
+  })();
 })();

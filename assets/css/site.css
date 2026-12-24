@@ -1291,3 +1291,92 @@ body.page-form .phero .lede,body.page-doc .phero .lede{margin-top:.55rem;font-si
 body.page-form .intake-hero{padding:clamp(16px,2.2vw,24px) 0 clamp(14px,1.8vw,20px)}
 body.page-form .intake-hero .trust-strip{margin-top:10px;padding:8px 12px}
 body.page-form .sec,body.page-form .intake-sec,body.page-doc .sec{padding-top:clamp(18px,2.4vw,28px);padding-bottom:clamp(40px,5vw,64px)}
+
+/* ===== v5 (24 Dec 2026): Board & Leadership, parallel compact person cards, click-to-open profile sheet, Strategic Partners ===== */
+.people-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,2.2vw,28px);align-items:stretch}
+.leader.person-card{display:flex;flex-direction:column;padding:0;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.leader.person-card+.leader.person-card{margin-top:0}
+.leader.person-card .pic{min-height:0;height:auto;aspect-ratio:4/3.4;flex:none}
+.leader.person-card .pic img,.leader.person-card .pic img.asif-photo{object-position:center 12%}
+.leader.person-card .pic img.dee-photo{object-position:center 30%}
+.leader.person-card .body{padding:clamp(18px,2vw,24px) clamp(18px,2.2vw,26px) clamp(16px,1.8vw,22px);gap:6px;flex:1}
+.leader.person-card h2{font-size:clamp(1.35rem,1.9vw,1.7rem);margin:0 0 2px}
+.leader.person-card .chips{margin-top:8px;gap:7px}
+.leader.person-card .chip{font-size:.78rem;padding:5px 11px}
+.profile-cue{margin-top:auto;padding-top:14px;display:inline-flex;align-items:center;gap:7px;font-weight:600;font-size:.88rem;color:var(--goldt)}
+.profile-cue .ic{transition:transform .3s var(--ease)}
+.leader.person-card:hover .profile-cue .ic,.leader.person-card:focus-visible .profile-cue .ic{transform:translateX(4px)}
+.leader.person-card:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.sec-directors .people-grid,.sec-partners .people-grid{width:100%}
+/* profile sheet */
+html.psheet-lock,html.psheet-lock body{overflow:hidden}
+.psheet{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:clamp(12px,3vw,32px)}
+.psheet[hidden]{display:none!important}
+.psheet-backdrop{position:absolute;inset:0;background:rgba(17,17,20,.42);backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);opacity:0;transition:opacity .32s ease}
+.psheet-panel{position:relative;display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);width:min(920px,100%);max-height:min(88vh,88svh);overflow:hidden;background:var(--white);color:var(--ink);border:1px solid var(--line);border-radius:26px;box-shadow:0 40px 90px -30px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.5);opacity:0;transform:translateY(18px) scale(.965);transition:opacity .34s var(--ease),transform .42s var(--ease);outline:none}
+.psheet.open .psheet-backdrop{opacity:1}
+.psheet.open .psheet-panel{opacity:1;transform:none}
+.psheet-media{position:relative;background:var(--tint2);min-height:320px}
+.psheet-media picture{display:block;position:absolute;inset:0}
+.psheet-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 12%}
+.psheet-media img.dee-photo{object-position:center 30%}
+.psheet-body{padding:clamp(26px,3.4vw,44px) clamp(22px,3.2vw,42px);overflow:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:10px}
+.psheet-body h2{font-size:clamp(1.6rem,2.6vw,2.2rem);margin:0 0 6px}
+.psheet-bio{display:flex;flex-direction:column;gap:12px}
+.psheet-bio p{color:var(--mut);font-size:.98rem;line-height:1.65}
+.psheet-body .chips{margin-top:8px}
+.psheet-links:empty{display:none}
+.psheet-links .cta-row{margin-top:12px}
+.psheet-x{position:absolute;top:14px;right:14px;z-index:4;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);background:color-mix(in srgb,var(--white) 82%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--ink);cursor:pointer;transition:transform .25s var(--ease),background .25s ease}
+.psheet-x:hover{transform:scale(1.06);background:var(--tint)}
+.psheet-x:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.psheet-x svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+@media (prefers-color-scheme:dark){
+.psheet-backdrop{background:rgba(0,0,0,.6)}
+.psheet-panel{box-shadow:0 40px 90px -30px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.06)}
+}
+@media (min-width:1024px) and (min-height:680px){
+ main>.sec-directors .people-grid,main>.sec-partners .people-grid{align-items:stretch}
+}
+@media (max-width:768px){
+ .people-grid,.people-grid.partners-grid{grid-template-columns:minmax(0,1fr)}
+ .leader.person-card .pic{aspect-ratio:4/4.2}
+ .psheet{align-items:flex-end;padding:0}
+ .psheet-panel{grid-template-columns:minmax(0,1fr);width:100%;max-height:92svh;border-radius:24px 24px 0 0;overflow:auto;overscroll-behavior:contain;transform:translateY(40px)}
+ .psheet-media{min-height:0;aspect-ratio:4/3.2}
+ .psheet-body{overflow:visible}
+}
+/* v5 compact: horizontal person cards on laptop so the Directors section fits one viewport */
+@media (min-width:769px){
+ .leader.person-card{display:grid;grid-template-columns:minmax(0,42%) minmax(0,1fr);align-items:stretch}
+ .leader.person-card .pic{aspect-ratio:auto;height:100%;min-height:clamp(330px,46vh,430px)}
+ .leader.person-card .body{justify-content:center;padding:clamp(18px,2.4vh,28px) clamp(16px,1.8vw,26px)}
+ .profile-cue{margin-top:10px;padding-top:6px}
+}
+@media (min-width:769px) and (max-height:820px){
+ .leader.person-card .pic{min-height:clamp(320px,44vh,360px)}
+}
+/* v5 Strategic Partners: 3-column parallel grid of portrait-top cards */
+.people-grid.partners-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.partners-grid .leader.person-card{display:flex;flex-direction:column}
+.partners-grid .leader.person-card .pic{aspect-ratio:4/3.6;height:auto;min-height:0}
+.partners-grid .leader.person-card .body{justify-content:flex-start;padding:clamp(16px,1.6vw,22px) clamp(16px,1.6vw,22px) clamp(14px,1.4vw,20px)}
+.partners-grid .leader.person-card h2{font-size:clamp(1.25rem,1.6vw,1.5rem)}
+.partners-grid .profile-cue{margin-top:auto;padding-top:12px}
+.leader.person-card .pic img.ross-photo,.psheet-media img.ross-photo{object-position:center 18%}
+.partners-grid .role{align-self:flex-start}
+@media (max-width:1024px) and (min-width:769px){.people-grid.partners-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:768px){.people-grid.partners-grid{grid-template-columns:minmax(0,1fr)}.partners-grid .leader.person-card .pic{aspect-ratio:4/4.2}}
+/* v5 profile sheet: let long bios scroll inside the panel instead of clipping */
+@media (min-width:769px){
+ .psheet-panel{grid-template-rows:minmax(0,1fr);max-height:min(90vh,90svh)}
+ .psheet-body{min-height:0}
+ .psheet-media{min-height:0}
+}
+@media (min-width:769px) and (max-height:860px){
+ .psheet-body{padding-top:clamp(22px,3.4vh,32px);padding-bottom:clamp(20px,3vh,30px);gap:8px}
+ .psheet-bio{gap:10px}
+ .psheet-bio p{font-size:.95rem;line-height:1.58}
+ .psheet-links .cta-row{margin-top:8px}
+}
+.partners-grid .leader.person-card .pic{aspect-ratio:16/9.4}
