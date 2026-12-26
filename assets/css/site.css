@@ -1406,7 +1406,9 @@ body.page-board .foot{margin-top:0}
 #projects .gal .photo a{display:block;width:100%;height:100%}
 #projects .gal .photo img{object-fit:cover;object-position:center}
 #projects .gal .photo:hover img{transform:none}
-#projects .proj-site{margin-top:16px}
+#projects .swatches{align-items:center}
+#projects .proj-site{margin-left:auto;min-height:34px;padding:4px 14px;font-size:.82rem;gap:6px}
+#projects .proj-site .ic{width:16px;height:16px}
 .hold-denpad .photo{min-height:100%;aspect-ratio:auto;align-self:stretch;background:#12151c}
 .hold-denpad .photo picture{display:block;width:100%;height:100%}
 .hold-denpad .photo img{width:100%;height:100%;object-fit:cover;object-position:46% 62%}
