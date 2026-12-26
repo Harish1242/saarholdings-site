@@ -1350,6 +1350,13 @@ html.psheet-lock body{position:fixed;left:0;right:0;width:100%}
  .psheet-media img{position:relative;inset:auto;width:100%;height:auto;aspect-ratio:4/3.2;object-fit:cover}
  .psheet-body{overflow:visible}
 }
+/* iPhone / iPad WebKit: keep the photo pinned and let the opaque bio panel slide over it. Chromium and desktop stay on the rules above. */
+@supports (hanging-punctuation:first){
+ @media (max-width:768px){
+  .psheet-media{position:-webkit-sticky;position:sticky;top:0;z-index:1;border-radius:24px 24px 0 0}
+  .psheet-body{position:relative;z-index:2;background:var(--white)}
+ }
+}
 /* v5 compact: horizontal person cards on laptop so the Directors section fits one viewport */
 @media (min-width:769px){
  .leader.person-card{display:grid;grid-template-columns:minmax(0,42%) minmax(0,1fr);align-items:stretch}
