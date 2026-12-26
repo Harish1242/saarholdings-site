@@ -1403,8 +1403,18 @@ body.page-board .foot{margin-top:0}
 #projects .gal,#projects .gal.gal-single{height:auto;grid-template-columns:1fr;grid-template-rows:auto}
 #projects .gal.gal-single .photo,#projects .gal.gal-single .photo:first-child{grid-column:auto;grid-row:auto;aspect-ratio:4/3}
 #projects .gal.gal-storefront .photo,#projects .gal.gal-storefront .photo:first-child{aspect-ratio:1400/933}
+#projects .gal .photo a{display:block;width:100%;height:100%}
 #projects .gal .photo img{object-fit:cover;object-position:center}
 #projects .gal .photo:hover img{transform:none}
+#projects .proj-site{margin-top:16px}
+@media (min-width:961px){
+ #projects .proj:has(.gal-storefront){align-items:stretch}
+ #projects .gal.gal-storefront{height:100%}
+ #projects .gal.gal-storefront .photo,#projects .gal.gal-storefront .photo:first-child{height:100%;aspect-ratio:auto;background:#12161a}
+ #projects .gal.gal-storefront .photo::before{content:"";position:absolute;inset:-32px;background:url("../img/wrap-storefront.webp") center/cover no-repeat;filter:blur(26px) brightness(.55);transform:scale(1.12);pointer-events:none}
+ #projects .gal.gal-storefront .photo a,#projects .gal.gal-storefront .photo img{position:relative;z-index:1}
+ #projects .gal.gal-storefront .photo img{object-fit:contain;object-position:center}
+}
 .hold-denpad .photo{min-height:100%;aspect-ratio:auto;align-self:stretch;background:#12151c}
 .hold-denpad .photo picture{display:block;width:100%;height:100%}
 .hold-denpad .photo img{width:100%;height:100%;object-fit:cover;object-position:46% 62%}
