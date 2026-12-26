@@ -1310,13 +1310,14 @@ body.page-form .sec,body.page-form .intake-sec,body.page-doc .sec{padding-top:cl
 .sec-directors .people-grid,.sec-partners .people-grid{width:100%}
 /* profile sheet */
 html.psheet-lock,html.psheet-lock body{overflow:hidden}
+html.psheet-lock body{position:fixed;left:0;right:0;width:100%}
 .psheet{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:clamp(12px,3vw,32px)}
 .psheet[hidden]{display:none!important}
 .psheet-backdrop{position:absolute;inset:0;background:rgba(17,17,20,.42);backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);opacity:0;transition:opacity .32s ease}
 .psheet-panel{position:relative;display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);width:min(920px,100%);max-height:min(88vh,88svh);overflow:hidden;background:var(--white);color:var(--ink);border:1px solid var(--line);border-radius:26px;box-shadow:0 40px 90px -30px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.5);opacity:0;transform:translateY(18px) scale(.965);transition:opacity .34s var(--ease),transform .42s var(--ease);outline:none}
 .psheet.open .psheet-backdrop{opacity:1}
 .psheet.open .psheet-panel{opacity:1;transform:none}
-.psheet-media{position:relative;background:var(--tint2);min-height:320px}
+.psheet-media{position:relative;background:var(--tint2);min-height:320px;overflow:hidden}
 .psheet-media picture{display:block;position:absolute;inset:0}
 .psheet-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 12%}
 .psheet-media img.dee-photo{object-position:center 30%}
@@ -1341,9 +1342,12 @@ html.psheet-lock,html.psheet-lock body{overflow:hidden}
 @media (max-width:768px){
  .people-grid,.people-grid.partners-grid{grid-template-columns:minmax(0,1fr)}
  .leader.person-card .pic{aspect-ratio:4/4.2}
- .psheet{align-items:flex-end;padding:0}
- .psheet-panel{grid-template-columns:minmax(0,1fr);width:100%;max-height:92svh;border-radius:24px 24px 0 0;overflow:auto;overscroll-behavior:contain;transform:translateY(40px)}
- .psheet-media{min-height:0;aspect-ratio:4/3.2}
+ .psheet{align-items:flex-end;padding:0;width:100%;height:100%;height:100dvh;max-height:100dvh}
+ .psheet-panel{grid-template-columns:minmax(0,1fr);width:100%;max-height:92svh;border-radius:24px 24px 0 0;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;transform:translateY(40px);padding-bottom:env(safe-area-inset-bottom,0px)}
+ /* WebKit sizes a grid row to 0 when the photo's only children are absolutely positioned, so the picture paints over the bio. Keep the image in normal flow on small screens so the row gets a real height. Android already sized this row from aspect-ratio, so the photo box stays the same. */
+ .psheet-media{min-height:0;aspect-ratio:4/3.2;width:100%;overflow:hidden}
+ .psheet-media picture{position:relative;inset:auto;width:100%;height:auto}
+ .psheet-media img{position:relative;inset:auto;width:100%;height:auto;aspect-ratio:4/3.2;object-fit:cover}
  .psheet-body{overflow:visible}
 }
 /* v5 compact: horizontal person cards on laptop so the Directors section fits one viewport */
