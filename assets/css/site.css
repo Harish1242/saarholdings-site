@@ -1399,12 +1399,10 @@ body.page-board main>section.sec{padding-top:clamp(44px,5vw,68px);padding-bottom
 body.page-board main>section.sec-partners{padding-top:clamp(20px,2.5vw,36px)}
 body.page-board .foot{margin-top:0}
 
-/* holdings brand photos, 26 Dec 2026: show Wrap Republic and Morning Crumbs logos in full */
-#projects .gal{height:auto;grid-template-columns:1fr 1fr;grid-template-rows:auto}
-#projects .gal .photo:first-child{grid-column:span 2;grid-row:auto;aspect-ratio:1400/933}
-#projects .gal .photo:nth-child(2),#projects .gal .photo:nth-child(3){aspect-ratio:1/1}
-#projects .gal.gal-single{grid-template-columns:1fr}
-#projects .gal.gal-single .photo,#projects .gal.gal-single .photo:first-child{grid-column:auto;aspect-ratio:4/3}
+/* holdings brand photos, 26 Dec 2026: one brand photo per project, logos shown in full */
+#projects .gal,#projects .gal.gal-single{height:auto;grid-template-columns:1fr;grid-template-rows:auto}
+#projects .gal.gal-single .photo,#projects .gal.gal-single .photo:first-child{grid-column:auto;grid-row:auto;aspect-ratio:4/3}
+#projects .gal.gal-storefront .photo,#projects .gal.gal-storefront .photo:first-child{aspect-ratio:1400/933}
 #projects .gal .photo img{object-fit:cover;object-position:center}
 #projects .gal .photo:hover img{transform:none}
 .hold-denpad .photo{min-height:100%;aspect-ratio:auto;align-self:stretch;background:#12151c}
