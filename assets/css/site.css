@@ -1375,7 +1375,21 @@ html.psheet-lock body{position:fixed;left:0;right:0;width:100%}
 .partners-grid .leader.person-card h2{font-size:clamp(1.25rem,1.6vw,1.5rem)}
 .partners-grid .profile-cue{margin-top:auto;padding-top:12px}
 .leader.person-card .pic img.ross-photo,.psheet-media img.ross-photo{object-position:center 18%}
-.leader.person-card .pic img.hannan-photo,.psheet-media img.hannan-photo{object-position:center top}
+.leader.person-card .pic:has(img.hannan-photo),.psheet-media:has(img.hannan-photo){background:#10245e;overflow:hidden}
+.psheet-media:has(img.hannan-photo){background:linear-gradient(90deg,#071848 0%,#030d3a 50%,#071848 100%)}
+.leader.person-card .pic img.hannan-photo,.psheet-media img.hannan-photo{object-fit:cover;object-position:center 32%}
+.partners-grid .leader.person-card .pic:has(img.hannan-photo)::before,.partners-grid .leader.person-card .pic:has(img.hannan-photo)::after{content:"";position:absolute;top:-8%;height:136%;width:22.2%;z-index:0;pointer-events:none;background-image:url("../img/hannan-khokhar-countify-uae.webp");background-repeat:no-repeat;background-size:4800% 100%;-webkit-mask-image:linear-gradient(#000 0 68%,transparent 73%);mask-image:linear-gradient(#000 0 68%,transparent 73%)}
+.partners-grid .leader.person-card .pic:has(img.hannan-photo)::before{left:0;background-position:left top}
+.partners-grid .leader.person-card .pic:has(img.hannan-photo)::after{right:0;background-position:right top}
+.partners-grid .leader.person-card .pic img.hannan-photo{width:auto;height:136%;max-width:none;left:0;right:0;top:-8%;bottom:auto;margin-inline:auto;object-fit:contain;object-position:center top;z-index:1}
+.leader:hover .partners-grid .pic img.hannan-photo{transform:scale(1.03)}
+@media (max-width:768px){
+ .psheet-media:has(img.hannan-photo)::before,.psheet-media:has(img.hannan-photo)::after{content:"";position:absolute;top:0;bottom:0;width:23%;z-index:0;pointer-events:none}
+ .psheet-media:has(img.hannan-photo)::before{left:0;background:linear-gradient(180deg,#040f37 0%,#040f37 26%,#04123c 32%,#071645 39%,#0c1d5a 45%,#0f2468 48%,#142a75 52%,#182f80 55%,#1a3287 58%,#193287 64%,#133078 71%,#102c6b 74%,#0e2162 77%,#10245e 82%,#10245e 100%)}
+ .psheet-media:has(img.hannan-photo)::after{right:0;background:linear-gradient(180deg,#040f37 0%,#040f37 30%,#05143b 39%,#081648 45%,#0a1a52 52%,#0b1d59 55%,#0f2468 58%,#132a70 64%,#0f2868 71%,#10245e 76%,#10245e 100%)}
+ .psheet-media picture:has(img.hannan-photo){position:relative;z-index:1}
+ .psheet-media img.hannan-photo{position:relative;z-index:1;width:100%;height:auto;aspect-ratio:4/3.2;object-fit:contain;object-position:center center;background:transparent}
+}
 .partners-grid .role{align-self:flex-start}
 @media (max-width:1024px) and (min-width:769px){.people-grid.partners-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:768px){.people-grid.partners-grid{grid-template-columns:minmax(0,1fr)}.partners-grid .leader.person-card .pic{aspect-ratio:4/4.2}}
