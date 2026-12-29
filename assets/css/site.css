@@ -1375,6 +1375,7 @@ html.psheet-lock body{position:fixed;left:0;right:0;width:100%}
 .partners-grid .leader.person-card h2{font-size:clamp(1.25rem,1.6vw,1.5rem)}
 .partners-grid .profile-cue{margin-top:auto;padding-top:12px}
 .leader.person-card .pic img.ross-photo,.psheet-media img.ross-photo{object-position:center 18%}
+.leader.person-card .pic img.hannan-photo,.psheet-media img.hannan-photo{object-position:center top}
 .partners-grid .role{align-self:flex-start}
 @media (max-width:1024px) and (min-width:769px){.people-grid.partners-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:768px){.people-grid.partners-grid{grid-template-columns:minmax(0,1fr)}.partners-grid .leader.person-card .pic{aspect-ratio:4/4.2}}
