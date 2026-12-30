@@ -372,7 +372,27 @@
     var panel=sheet.querySelector('.psheet-panel'), media=sheet.querySelector('.psheet-media'),
         roleEl=sheet.querySelector('.psheet-body .role'), nameEl=sheet.querySelector('#psheet-name'),
         bioEl=sheet.querySelector('.psheet-bio'), chipsEl=sheet.querySelector('.psheet-body .chips'),
-        linksEl=sheet.querySelector('.psheet-links'), xBtn=sheet.querySelector('.psheet-x'), last=null, closeT=null, lockY=0;
+        linksEl=sheet.querySelector('.psheet-links'), xBtn=sheet.querySelector('.psheet-x'), last=null, closeT=null, lockY=0, pushedHash=false, closing=false, prevRestoration=null;
+    function pageScroll(){
+      return window.scrollY||window.pageYOffset||d.documentElement.scrollTop||d.body.scrollTop||0;
+    }
+    function restoreScroll(y){
+      var root=d.documentElement;
+      root.style.scrollBehavior='auto';
+      window.scrollTo(0,y);
+      root.scrollTop=y;
+      if(d.body)d.body.scrollTop=y;
+      if(Math.abs(pageScroll()-y)>1)window.scrollTo(0,y);
+    }
+    function cardFromHash(){
+      var id=(location.hash||'').replace(/^#/,'');
+      if(!id)return null;
+      for(var i=0;i<cards.length;i++)if(cards[i].id===id)return cards[i];
+      return null;
+    }
+    function sheetUrl(id){
+      return location.pathname+location.search+(id?'#'+id:'');
+    }
     function fitSheet(){
       if(sheet.hidden)return;
       var vv=window.visualViewport;
@@ -387,18 +407,34 @@
     function clearSheetFit(){
       sheet.style.top=sheet.style.left=sheet.style.width=sheet.style.height=sheet.style.right=sheet.style.bottom='';
     }
+    function keepScroll(y){
+      restoreScroll(y);
+      requestAnimationFrame(function(){restoreScroll(y);requestAnimationFrame(function(){restoreScroll(y)})});
+      setTimeout(function(){restoreScroll(y)},0);
+      setTimeout(function(){restoreScroll(y)},50);
+      setTimeout(function(){restoreScroll(y); d.documentElement.style.scrollBehavior=''},120);
+    }
     function lockPage(){
-      lockY=window.scrollY||window.pageYOffset||0;
+      lockY=pageScroll();
+      if('scrollRestoration' in history){
+        prevRestoration=history.scrollRestoration;
+        history.scrollRestoration='manual';
+      }
       d.documentElement.classList.add('psheet-lock');
       d.body.style.top='-'+lockY+'px';
     }
     function unlockPage(){
+      var y=lockY;
       d.documentElement.classList.remove('psheet-lock');
       d.body.style.top='';
-      window.scrollTo(0, lockY);
+      void d.body.offsetHeight;
+      keepScroll(y);
+      if(prevRestoration){history.scrollRestoration=prevRestoration;prevRestoration=null}
     }
-    function open(card){
+    function open(card, fromHash){
+      if(!card)return;
       clearTimeout(closeT);
+      closing=false;
       var pic=card.querySelector('.pic picture')||card.querySelector('.pic');
       media.innerHTML=''; if(pic){var cp=pic.cloneNode(true);cp.querySelectorAll('img').forEach(function(i){i.loading='eager';i.removeAttribute('id')});media.appendChild(cp)}
       var r=card.querySelector('.role'); roleEl.textContent=r?r.textContent:'';
@@ -408,14 +444,31 @@
       if(tpl){var frag=tpl.content.cloneNode(true);var cta=frag.querySelector('.cta-row');if(cta)linksEl.appendChild(cta);bioEl.appendChild(frag)}
       var chips=card.querySelector('.chips'); chipsEl.innerHTML=chips?chips.innerHTML:''; chipsEl.hidden=!chips;
       last=card; sheet.hidden=false; lockPage(); fitSheet(); panel.scrollTop=0;
-      requestAnimationFrame(function(){requestAnimationFrame(function(){sheet.classList.add('open'); fitSheet()})});
+      if(!fromHash&&card.id&&location.hash!=='#'+card.id){
+        history.pushState({psheet:card.id},'',sheetUrl(card.id));
+        pushedHash=true;
+      }
+      function showSheet(){if(!sheet.hidden){sheet.classList.add('open'); fitSheet()}}
+      requestAnimationFrame(function(){requestAnimationFrame(showSheet)});
+      setTimeout(showSheet,40);
       setTimeout(function(){xBtn.focus({preventScroll:true})},60);
     }
-    function close(){
-      if(sheet.hidden)return;
+    function close(fromHistory){
+      if(sheet.hidden||closing)return;
+      closing=true;
       sheet.classList.remove('open'); unlockPage();
-      closeT=setTimeout(function(){sheet.hidden=true; clearSheetFit()},340);
+      closeT=setTimeout(function(){sheet.hidden=true; clearSheetFit(); restoreScroll(lockY); closing=false},340);
       if(last){try{last.focus({preventScroll:true})}catch(e){} last=null}
+      if(!fromHistory){
+        pushedHash=false;
+        if(location.hash)history.replaceState(history.state,'',sheetUrl(''));
+      }else pushedHash=false;
+    }
+    function openFromHash(){
+      var card=cardFromHash();
+      if(!card)return;
+      if(!sheet.hidden&&last===card){sheet.classList.add('open'); fitSheet(); return}
+      open(card,true);
     }
     if(window.visualViewport){
       window.visualViewport.addEventListener('resize',fitSheet);
@@ -425,7 +478,12 @@
       card.addEventListener('click',function(e){if(e.target.closest('a'))return;open(card)});
       card.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '||e.key==='Spacebar'){e.preventDefault();open(card)}});
     });
-    sheet.addEventListener('click',function(e){if(e.target.closest('[data-close]'))close()});
+    sheet.addEventListener('click',function(e){
+      var closer=e.target.closest('[data-close]');
+      if(!closer)return;
+      if(closer.tagName==='A')e.preventDefault();
+      close();
+    });
     d.addEventListener('keydown',function(e){
       if(sheet.hidden)return;
       if(e.key==='Escape'){e.preventDefault();close();return}
@@ -437,5 +495,22 @@
         else if(!e.shiftKey&&d.activeElement===lastF){e.preventDefault();first.focus()}
       }
     });
+    window.addEventListener('popstate',function(){
+      var card=cardFromHash();
+      if(card)open(card,true);
+      else{
+        if(!sheet.hidden)close(true);
+        keepScroll(lockY);
+      }
+    });
+    window.addEventListener('hashchange',function(){
+      var card=cardFromHash();
+      if(card)openFromHash();
+      else if(!sheet.hidden)close(true);
+    });
+    if(cardFromHash()){
+      requestAnimationFrame(function(){requestAnimationFrame(openFromHash)});
+      window.addEventListener('load',openFromHash);
+    }
   })();
 })();
