@@ -372,16 +372,17 @@
     var panel=sheet.querySelector('.psheet-panel'), media=sheet.querySelector('.psheet-media'),
         roleEl=sheet.querySelector('.psheet-body .role'), nameEl=sheet.querySelector('#psheet-name'),
         bioEl=sheet.querySelector('.psheet-bio'), chipsEl=sheet.querySelector('.psheet-body .chips'),
-        linksEl=sheet.querySelector('.psheet-links'), xBtn=sheet.querySelector('.psheet-x'), last=null, closeT=null, lockY=0, pushedHash=false, closing=false;
+        linksEl=sheet.querySelector('.psheet-links'), xBtn=sheet.querySelector('.psheet-x'), last=null, closeT=null, lockY=0, pushedHash=false, closing=false, prevRestoration=null;
     function pageScroll(){
       return window.scrollY||window.pageYOffset||d.documentElement.scrollTop||d.body.scrollTop||0;
     }
     function restoreScroll(y){
-      var root=d.documentElement, prev=root.style.scrollBehavior;
+      var root=d.documentElement;
       root.style.scrollBehavior='auto';
-      try{window.scrollTo({top:y,left:0,behavior:'instant'})}catch(e){window.scrollTo(0,y)}
+      window.scrollTo(0,y);
+      root.scrollTop=y;
+      if(d.body)d.body.scrollTop=y;
       if(Math.abs(pageScroll()-y)>1)window.scrollTo(0,y);
-      root.style.scrollBehavior=prev;
     }
     function cardFromHash(){
       var id=(location.hash||'').replace(/^#/,'');
@@ -406,8 +407,19 @@
     function clearSheetFit(){
       sheet.style.top=sheet.style.left=sheet.style.width=sheet.style.height=sheet.style.right=sheet.style.bottom='';
     }
+    function keepScroll(y){
+      restoreScroll(y);
+      requestAnimationFrame(function(){restoreScroll(y);requestAnimationFrame(function(){restoreScroll(y)})});
+      setTimeout(function(){restoreScroll(y)},0);
+      setTimeout(function(){restoreScroll(y)},50);
+      setTimeout(function(){restoreScroll(y); d.documentElement.style.scrollBehavior=''},120);
+    }
     function lockPage(){
       lockY=pageScroll();
+      if('scrollRestoration' in history){
+        prevRestoration=history.scrollRestoration;
+        history.scrollRestoration='manual';
+      }
       d.documentElement.classList.add('psheet-lock');
       d.body.style.top='-'+lockY+'px';
     }
@@ -415,8 +427,9 @@
       var y=lockY;
       d.documentElement.classList.remove('psheet-lock');
       d.body.style.top='';
-      restoreScroll(y);
-      requestAnimationFrame(function(){restoreScroll(y);requestAnimationFrame(function(){restoreScroll(y)})});
+      void d.body.offsetHeight;
+      keepScroll(y);
+      if(prevRestoration){history.scrollRestoration=prevRestoration;prevRestoration=null}
     }
     function open(card, fromHash){
       if(!card)return;
@@ -435,7 +448,9 @@
         history.pushState({psheet:card.id},'',sheetUrl(card.id));
         pushedHash=true;
       }
-      requestAnimationFrame(function(){requestAnimationFrame(function(){sheet.classList.add('open'); fitSheet()})});
+      function showSheet(){if(!sheet.hidden){sheet.classList.add('open'); fitSheet()}}
+      requestAnimationFrame(function(){requestAnimationFrame(showSheet)});
+      setTimeout(showSheet,40);
       setTimeout(function(){xBtn.focus({preventScroll:true})},60);
     }
     function close(fromHistory){
@@ -445,14 +460,14 @@
       closeT=setTimeout(function(){sheet.hidden=true; clearSheetFit(); restoreScroll(lockY); closing=false},340);
       if(last){try{last.focus({preventScroll:true})}catch(e){} last=null}
       if(!fromHistory){
-        if(pushedHash){pushedHash=false;history.back()}
-        else if(cardFromHash())history.replaceState(null,'',sheetUrl(''));
+        pushedHash=false;
+        if(location.hash)history.replaceState(history.state,'',sheetUrl(''));
       }else pushedHash=false;
     }
     function openFromHash(){
       var card=cardFromHash();
       if(!card)return;
-      if(!sheet.hidden&&last===card)return;
+      if(!sheet.hidden&&last===card){sheet.classList.add('open'); fitSheet(); return}
       open(card,true);
     }
     if(window.visualViewport){
@@ -485,7 +500,7 @@
       if(card)open(card,true);
       else{
         if(!sheet.hidden)close(true);
-        restoreScroll(lockY);
+        keepScroll(lockY);
       }
     });
     window.addEventListener('hashchange',function(){
@@ -493,6 +508,9 @@
       if(card)openFromHash();
       else if(!sheet.hidden)close(true);
     });
-    if(cardFromHash())requestAnimationFrame(function(){requestAnimationFrame(openFromHash)});
+    if(cardFromHash()){
+      requestAnimationFrame(function(){requestAnimationFrame(openFromHash)});
+      window.addEventListener('load',openFromHash);
+    }
   })();
 })();
