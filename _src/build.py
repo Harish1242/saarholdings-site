@@ -107,6 +107,8 @@ def page(fname, title, desc, body, extra_head='', body_class=''):
 <html lang="en-GB" class="no-js">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://os.saarholdings.co.uk; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self' https://os.saarholdings.co.uk; form-action 'self' https://os.saarholdings.co.uk; base-uri 'self'; object-src 'none'; frame-src 'none'">
+<script>if(self!==top){try{top.location.replace(self.location.href)}catch(e){document.documentElement.style.display='none'}}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{desc}">
@@ -590,6 +592,8 @@ priv_body = f'''
 <p>SAAR Holdings Ltd handles all personal and business information strictly in accordance with the UK Data Protection Act 2018 and UK GDPR. Your data and any optional documents or photos you choose to upload are stored privately inside our encrypted internal system (never on public URLs) and are accessible only to authorised SAAR directors.</p>
 <h2>What we collect</h2>
 <p>When you submit an enquiry or intake form through this website, we collect your contact details (name, email address, phone number and preferred contact time), the business information you provide, your consent timestamp, and any optional documents, photos or notes you choose to attach. You never have to upload documents upfront — you are welcome to leave a note and share them only after an NDA is signed or when we speak.</p>
+<h2>Visitor analytics</h2>
+<p>This website uses a cookieless SAAR OS visitor analytics beacon (<a href="https://os.saarholdings.co.uk/api/analytics/beacon.js">os.saarholdings.co.uk/api/analytics/beacon.js</a>). It records page views, time on page, and whether an enquiry or intake form was started or left unfinished. The beacon sets no cookies. SAAR Holdings Ltd holds this data on its own server. We rely on legitimate interests to understand how the site is used and to improve it. Questions: <a href="mailto:director@saarholdings.co.uk">director@saarholdings.co.uk</a>.</p>
 <h2>How we use it</h2>
 <p>We use enquiry data solely to read and respond to enquiries, evaluate potential business acquisitions, operational management mandates or partnerships, and manage follow-up discussions. We do not sell this information, share it with third parties, or use it for unrelated marketing.</p>
 <h2>How long we keep it</h2>

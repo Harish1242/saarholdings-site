@@ -13,8 +13,7 @@ window.SAAR_CONFIG = {
     endpoint: "https://os.saarholdings.co.uk/api/public/enquiry"
   },
 
-  /* Achievement Board.
-     TODO (Harish): please confirm the 2027 targets below before relying on them publicly. */
+  /* Achievement Board. */
   board: {
     "2026": {
       note: "Position at December 2026",

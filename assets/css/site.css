@@ -98,7 +98,8 @@ p{text-wrap:pretty}
 /* hero */
 .hero{position:relative;padding:clamp(70px,11vw,140px) 0 clamp(60px,8vw,100px);overflow:hidden;isolation:isolate}
 .hero-media{position:absolute;inset:0;z-index:-1;overflow:hidden}
-.hero-media img,.hero-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-media picture,.hero-media img,.hero-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-media picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--hero1) 0%,var(--hero2) 48%,var(--hero3) 100%)}
 .hero-media::before{content:"";position:absolute;left:0;right:0;bottom:0;height:120px;background:linear-gradient(0deg,var(--bg),transparent);z-index:1}
 .hero h1{max-width:13ch}
@@ -156,6 +157,7 @@ a.chip,a.chip:hover,a.chip:focus,a.chip:focus-visible,a.chip:active,a.chip:visit
 .mini{list-style:none;display:grid;gap:5px;font-size:.88rem;color:var(--ink2)}
 .mini li{padding-left:16px;position:relative}.mini li::before{content:"";position:absolute;left:0;top:.66em;width:8px;height:1.5px;background:var(--gold)}
 .photo{position:relative;border-radius:calc(var(--r) + 4px);overflow:hidden;box-shadow:var(--sh2);background:var(--tint2)}
+.photo picture,.sector-photo picture{display:block;width:100%;height:100%}
 .photo img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
 .photo:hover img{transform:scale(1.04)}
 .photo figcaption{position:absolute;left:14px;bottom:14px;font-size:.75rem;font-weight:600;letter-spacing:.06em;background:var(--capbg);color:var(--ink);padding:6px 12px;border-radius:999px}

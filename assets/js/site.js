@@ -1,6 +1,27 @@
 (function(){
   var d=document,C=window.SAAR_CONFIG||{};
   d.documentElement.classList.remove('no-js');
+  /* clickjacking: GitHub Pages cannot send X-Frame-Options, so break out of frames in-page */
+  if(window.top!==window.self){
+    try{window.top.location.replace(window.self.location.href)}
+    catch(e){d.documentElement.style.display='none'}
+  }
+  /* hero video: poster only on phones and when the visitor prefers reduced motion */
+  (function(){
+    var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var phone=window.matchMedia('(max-width: 768px)').matches;
+    d.querySelectorAll('.hero-video').forEach(function(vid){
+      if(reduce||phone){vid.remove();return}
+      [['webm','video/webm'],['mp4','video/mp4']].forEach(function(t){
+        var src=vid.getAttribute('data-'+t[0]);
+        if(!src)return;
+        var s=d.createElement('source');s.src=src;s.type=t[1];vid.appendChild(s);
+      });
+      vid.muted=true;vid.playsInline=true;vid.loop=true;
+      vid.load();
+      var p=vid.play();if(p&&p.catch)p.catch(function(){});
+    });
+  })();
   /* nav */
   var nav=d.querySelector('.nav'),btn=d.querySelector('.menu-btn'),menu=d.getElementById('menu');
   if(btn){btn.addEventListener('click',function(){var o=menu.classList.toggle('open');btn.setAttribute('aria-expanded',o)});}
