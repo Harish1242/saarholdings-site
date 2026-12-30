@@ -1310,6 +1310,7 @@ body.page-form .sec,body.page-form .intake-sec,body.page-doc .sec{padding-top:cl
 .sec-directors .people-grid,.sec-partners .people-grid{width:100%}
 /* profile sheet */
 html.psheet-lock,html.psheet-lock body{overflow:hidden}
+html.psheet-lock{scroll-behavior:auto}
 html.psheet-lock body{position:fixed;left:0;right:0;width:100%}
 .psheet{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:clamp(12px,3vw,32px)}
 .psheet[hidden]{display:none!important}
